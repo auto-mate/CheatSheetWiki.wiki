@@ -1,11 +1,11 @@
 # Welcome to the CheatSheetWiki Menu Page
 
 * [CSS](CSS)
-* HTML
-* JavaScript
-* JQuery
-* PHP
-* SQL
-* VBA
+* [HTML](HTML)
+* [JavaScript](JavaScript)
+* [JQuery](JQuery)
+* [PHP](PHP)
+* [SQL](SQL)
+* [VBA](VBA)
 
 
