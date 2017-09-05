@@ -6,6 +6,7 @@
 * [JavaScript](JavaScript)
 * [JQuery](JQuery)
 * [PHP](PHP)
+* [Powershell](Powershell)
 * [SQL](SQL)
 * [VBA](VBA)
 
