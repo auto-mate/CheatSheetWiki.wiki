@@ -3,116 +3,136 @@
 
 ## Open A File And Read Lines
 
-  $file='C:\temp\file.txt'  
-  $reader = New-Object -TypeName System.IO.StreamReader -ArgumentList $file  
-  while ($x=$reader.readline()) {  
-  echo $x   #  "OR" Write-Host $x  
-}  
+    $file='C:\temp\file.txt'  
+    $reader = New-Object -TypeName System.IO.StreamReader -ArgumentList $file  
+    while ($x=$reader.readline()) {  
+      echo $x   #  "OR" Write-Host $x  
+    }  
+
+## Open File and Read (Skip N Lines)
+
+    Function Read-File-SkipFirstrows {  
+    
+    Param([string]$fileName,[int]$skipRows)      
+
+    Process  
+    {  
+        $FileReader = New-Object System.IO.StreamReader($fileName)  
+        [int]$rowNo = 1  
+
+        while (($row = $FileReader.Readline()) -ne $null)  
+        {  
+            if ($rowNo -ge $skipRows)  
+            {  
+                Write-Host $rowNo.ToString() $row  
+            }  
+            $rowNo=$rowNo + 1  
+        }  
+    
+        $FileReader.Dispose()  
+      }  
+    }  
+
+    Read-File-SkipFirstrows -file "C:\temp\xxxxxxx.txt" -skip 2
 
 ## Close all ie browsers 
 
 
-  <#
-  Close all ie browsers 
-  #>
+    <#
+    Close all ie browsers 
+    #>
 
-  $signature = @"
-    [DllImport("user32.dll")] 
-    public static extern IntPtr FindWindow(string lpClassName, string lpWindowName);
-  "@
+    $signature = @"
+      [DllImport("user32.dll")] 
+      public static extern IntPtr FindWindow(string lpClassName, string lpWindowName);
+    "@
 
-  $FindWindowAPI   = Add-Type -memberDefinition $signature -name "Win32FindWindow"      -namespace Win32Functions -passThru
+    $FindWindowAPI   = Add-Type -memberDefinition $signature -name "Win32FindWindow"      -namespace Win32Functions -passThru
 
 
-  Write-Host "Killing IE"
+    Write-Host "Killing IE"
 
-  $ieProcs=Get-Process iexplore
-
-  while ($ieProcs -ne $null) {
-    if((Get-Process iexplore).count -gt 1 ){
-      Write-Debug "Stopping " $ieProcs[0].Id  
-      Stop-Process -Id $ieProcs[0].Id}
-    else {
-      Write-Debug "Stopping " $ieProcs.Id  
-      Stop-Process -Id $ieProcs.Id}
     $ieProcs=Get-Process iexplore
-  }
 
-  Write-Host "Killed IE(s)"
+    while ($ieProcs -ne $null) {
+      if((Get-Process iexplore).count -gt 1 ){
+        Write-Debug "Stopping " $ieProcs[0].Id  
+        Stop-Process -Id $ieProcs[0].Id}
+      else {
+        Write-Debug "Stopping " $ieProcs.Id  
+        Stop-Process -Id $ieProcs.Id}
+      $ieProcs=Get-Process iexplore
+    }
+
+    Write-Host "Killed IE(s)"
 
 
-  start-process "Powershell" -ArgumentList  "-ExecutionPolicy Bypass -file C:\.....\Close_JS_Message.ps1"
+    start-process "Powershell" -ArgumentList  "-ExecutionPolicy Bypass -file C:\.....\Close_JS_Message.ps1"
 
-  $ie = new-object -ComObject "InternetExplorer.Application"
-  $ie.visible = $false
-  $requestUrl = "http://webaddress...."
-  $ie.navigate2($requestUrl)
+    $ie = new-object -ComObject "InternetExplorer.Application"
+    $ie.visible = $false
+    $requestUrl = "http://webaddress...."
+    $ie.navigate2($requestUrl)
 
-  start-sleep -seconds 5
+    start-sleep -seconds 5
 
-  $ie | Get-Member
+    $ie | Get-Member
 
-  start-sleep -seconds 5
+    start-sleep -seconds 5
 
-  $ie.visible = $true
+    $ie.visible = $true
 
-  return
+    return
 
   
-  \# while($ie.Busy) { Start-Sleep -Milliseconds 100 }  
-  \# $doc = $ie.Document  
-  \# $doc.getElementsByTagName("input") | % {  
-  \#    if ($_.id -ne $null){  
-  \#        if ($_.id.Contains($buttonIdFragment)) { $btn = $_ }  
-  \#        if ($_.id.Contains($acceptTermsInputFragment)) { $at = $_ }  
-  \#        if ($_.id.Contains($passwordIdFragment)) { $pwd = $_ }  
-  \#        if ($_.id.Contains($userIdFragment)) { $user = $_ }  
-  \#    }  
-  \# }  
-  \# $user.value = "<user name="" here="">"  
-  \# $pwd.value = "<password here="">"  
-  \# $at.checked = "checked"  
-  \# $btn.disabled = $false  
-  \# $btn.click()  
+    # while($ie.Busy) { Start-Sleep -Milliseconds 100 }  
+    # $doc = $ie.Document  
+    # $doc.getElementsByTagName("input") | % {  
+    #    if ($_.id -ne $null){  
+    #        if ($_.id.Contains($buttonIdFragment)) { $btn = $_ }  
+    #        if ($_.id.Contains($acceptTermsInputFragment)) { $at = $_ }  
+    #        if ($_.id.Contains($passwordIdFragment)) { $pwd = $_ }  
+    #        if ($_.id.Contains($userIdFragment)) { $user = $_ }  
+    #    }  
+    # }  
+    # $user.value = "<user name="" here="">"  
+    # $pwd.value = "<password here="">"  
+    # $at.checked = "checked"  
+    # $btn.disabled = $false  
+    # $btn.click()  
   
-
-
 ## Close_JS_Message
 
-\<\#
+    <#
 
-Waits until
-Dialog With Title "Message from webpage" is found and closes it!
+    Waits until
+    Dialog With Title "Message from webpage" is found and closes it!
 
-\#\>
+    #>
 
 
-$sig1=@'
-[DllImport("user32.dll")]
-public static extern IntPtr FindWindow(String sClassName, String sAppName);
-'@
+    $sig1=@'
+    [DllImport("user32.dll")]
+    public static extern IntPtr FindWindow(String sClassName, String sAppName);
+    '@
 
-$sig2=@'
-[DllImport("user32.dll", SetLastError=true)]
-public static extern IntPtr SetForegroundWindow(IntPtr hWnd);
-'@
+    $sig2=@'
+    [DllImport("user32.dll", SetLastError=true)]
+    public static extern IntPtr SetForegroundWindow(IntPtr hWnd);
+    '@
 
-$SS1 = Add-Type -Namespace Win32 -Name Funcs3 -MemberDefinition $sig1 -PassThru
-$SS2 = Add-Type -Namespace Win32 -Name Funcs4 -MemberDefinition $sig2 -PassThru
+    $SS1 = Add-Type -Namespace Win32 -Name Funcs3 -MemberDefinition $sig1 -PassThru
+    $SS2 = Add-Type -Namespace Win32 -Name Funcs4 -MemberDefinition $sig2 -PassThru
   
-$hwnd = $SS1::FindWindow('#32770', "Message from webpage") 
-
-While ($SS1::FindWindow('#32770', "Message from webpage") -eq 0) {
     $hwnd = $SS1::FindWindow('#32770', "Message from webpage") 
-}
+
+    While ($SS1::FindWindow('#32770', "Message from webpage") -eq 0) {
+        $hwnd = $SS1::FindWindow('#32770', "Message from webpage") 
+    }
 
 
-Add-Type -AssemblyName System.Windows.Forms
+    Add-Type -AssemblyName System.Windows.Forms
+    $SS2::SetForegroundWindow($hwnd -as [long]);
 
-
-$SS2::SetForegroundWindow($hwnd -as [long]);
-
-[System.Windows.Forms.SendKeys]::SendWait('~');
-
-`
+    [System.Windows.Forms.SendKeys]::SendWait('~');
 
