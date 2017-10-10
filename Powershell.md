@@ -1,5 +1,13 @@
 # Powershell
 
+## Parse Text
+
+    $toParse = "123,45,OK,31,70,FAIL,2"
+    $l=$toParse.split(",")
+
+    for ($n = 0 ;$n -lt $l.length;$n++) {
+      Write-Host $l[$n]
+    }
 
 ## Open A File And Read Lines
 
