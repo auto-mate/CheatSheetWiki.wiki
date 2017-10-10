@@ -1,7 +1,7 @@
 # Powershell
 
-[[Drive Space|drive_space]]
-[Functions](functions)
+* [Drive Space](#drive_space)
+* [Functions](#functions)
 
 ## Drive Space
 
