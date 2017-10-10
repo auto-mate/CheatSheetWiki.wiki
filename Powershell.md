@@ -6,10 +6,10 @@
 * [Form - Simple](#form---simple )
 * [Functions](#functions)
 * [Open A File And Read Lines](#open-a-file-and-read-lines)
-* [Open File and Read (Skip N Lines)](#open-file-and-read-(skip-n-lines))
-* [Open File and Read (Skip X Lines :: Read Only First Y Lines)](#)
-* [Open File and Read (Skip X Lines :: Read Only First Y Lines :: Ignore Lines Matching a Simple Pattern)](#)
-* [Parse Text](#)
+* [Open File and Read (Skip N Lines)](#open-file-and-read-skip-n-lines)
+* [Open File and Read (Skip X Lines :: Read Only First Y Lines)](#open-file-and-read-skip-x-lines--read-only-first-y-lines)
+* [Open File and Read (Skip X Lines :: Read Only First Y Lines :: Ignore Lines Matching a Simple Pattern)](#open-file-and-read-skip-x-lines--read-only-first-y-lines--ignore-lines-matching-a-simple-pattern)
+* [Parse Text](#parse-text)
 
 ## Drive Space
 
