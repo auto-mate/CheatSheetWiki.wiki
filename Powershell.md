@@ -62,6 +62,35 @@
 
     Read-File-SkipFirst_X_Rows_ShowFirst_Y_YRows -file "C:\temp\xxxxx.txt" -skip 10 -first 20
 
+
+##  Open File and Read (Skip X Lines :: Read Only First Y Lines :: Ignore Lines Matching a Simple Pattern)
+
+    Function Read-File-SkipFirst_X_Rows_ShowFirst_Y_YRows {
+    
+        Param([string]$fileName,[int]$skipRows,[int]$first,[String]$StringToExclude)
+    
+        Process
+        {
+            $FileReader = New-Object System.IO.StreamReader($fileName)
+            [int]$rowNo = 1
+    
+            while (($row = $FileReader.Readline()) -ne $null)
+            {
+                if ($rowNo -ge $skipRows -and  ($row | select-string -pattern  $StringToExclude -simplematch) -eq $null  )
+                {
+                    Write-Host $rowNo.ToString() $row
+                }
+                $rowNo=$rowNo + 1
+                if ($rowNo -gt $first) {break;}
+            }
+        
+        }
+    }
+
+    Read-File-SkipFirst_X_Rows_ShowFirst_Y_YRows -file "C:\temp\xxxxxxxx.txt" -skip 10 -first 100 -StringToExclude "|------------------------------"
+
+
+
 ## Close all ie browsers 
 
 
