@@ -5,14 +5,29 @@
     $z=[system.io.driveinfo]("C:\")
     $z.TotalFreeSpace/(1024*1024*1024) # OR write-host  ($z.TotalFreeSpace/(1024*1024*1024))
 
-## Parse Text
+## Form - Simple 
 
-    $toParse = "123,45,OK,31,70,FAIL,2"
-    $l=$toParse.split(",")
 
-    for ($n = 0 ;$n -lt $l.length;$n++) {
-      Write-Host $l[$n]
-    }
+    # Create New Form
+    $frm= New-Object system.windows.forms.form
+
+    # Create New Button
+    $button=New-Object system.windows.forms.button
+
+    # Set Button Features
+    $button.top=50
+    $button.left=50
+    $button.text="Close"
+    $button.name="Button_No_01"
+
+    # Add Button To Form
+    $frm.controls.add($button)
+
+    # Add Click Action To Button
+    $Button.Add_Click({[System.Windows.Forms.MessageBox]::Show("Hello World." , "Dialog Box")})
+
+    # Display Form
+    $frm.showdialog()
 
 ## Open A File And Read Lines
 
@@ -169,6 +184,17 @@
     # $at.checked = "checked"  
     # $btn.disabled = $false  
     # $btn.click()  
+
+## Parse Text
+
+    $toParse = "123,45,OK,31,70,FAIL,2"
+    $l=$toParse.split(",")
+
+    for ($n = 0 ;$n -lt $l.length;$n++) {
+      Write-Host $l[$n]
+    }
+
+
   
 ## Close_JS_Message
 
