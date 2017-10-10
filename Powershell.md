@@ -1,81 +1,90 @@
 # Powershell
 
+
+## Open A File And Read Lines
+
+  $file='C:\temp\file.txt'  
+  $reader = New-Object -TypeName System.IO.StreamReader -ArgumentList $file  
+  while ($x=$reader.readline()) {  
+  echo $x   #  "OR" Write-Host $x  
+}  
+
 ## Close all ie browsers 
 
-`
-<#
-Close all ie browsers 
-#>
 
-$signature = @"
-  [DllImport("user32.dll")] 
-  public static extern IntPtr FindWindow(string lpClassName, string lpWindowName);
-"@
+  <#
+  Close all ie browsers 
+  #>
 
-$FindWindowAPI   = Add-Type -memberDefinition $signature -name "Win32FindWindow"      -namespace Win32Functions -passThru
+  $signature = @"
+    [DllImport("user32.dll")] 
+    public static extern IntPtr FindWindow(string lpClassName, string lpWindowName);
+  "@
+
+  $FindWindowAPI   = Add-Type -memberDefinition $signature -name "Win32FindWindow"      -namespace Win32Functions -passThru
 
 
-Write-Host "Killing IE"
+  Write-Host "Killing IE"
 
-$ieProcs=Get-Process iexplore
-
-while ($ieProcs -ne $null) {
-  if((Get-Process iexplore).count -gt 1 ){
-    Write-Debug "Stopping " $ieProcs[0].Id  
-    Stop-Process -Id $ieProcs[0].Id}
-  else {
-    Write-Debug "Stopping " $ieProcs.Id  
-    Stop-Process -Id $ieProcs.Id}
   $ieProcs=Get-Process iexplore
-}
 
-Write-Host "Killed IE(s)"
+  while ($ieProcs -ne $null) {
+    if((Get-Process iexplore).count -gt 1 ){
+      Write-Debug "Stopping " $ieProcs[0].Id  
+      Stop-Process -Id $ieProcs[0].Id}
+    else {
+      Write-Debug "Stopping " $ieProcs.Id  
+      Stop-Process -Id $ieProcs.Id}
+    $ieProcs=Get-Process iexplore
+  }
+
+  Write-Host "Killed IE(s)"
 
 
-start-process "Powershell" -ArgumentList  "-ExecutionPolicy Bypass -file C:\.....\Close_JS_Message.ps1"
+  start-process "Powershell" -ArgumentList  "-ExecutionPolicy Bypass -file C:\.....\Close_JS_Message.ps1"
 
-$ie = new-object -ComObject "InternetExplorer.Application"
-$ie.visible = $false
-$requestUrl = "http://webaddress...."
-$ie.navigate2($requestUrl)
+  $ie = new-object -ComObject "InternetExplorer.Application"
+  $ie.visible = $false
+  $requestUrl = "http://webaddress...."
+  $ie.navigate2($requestUrl)
 
-start-sleep -seconds 5
+  start-sleep -seconds 5
 
-$ie | Get-Member
+  $ie | Get-Member
 
-start-sleep -seconds 5
+  start-sleep -seconds 5
 
-$ie.visible = $true
+  $ie.visible = $true
 
-return
+  return
 
-<#
-#while($ie.Busy) { Start-Sleep -Milliseconds 100 }
-#$doc = $ie.Document
-#$doc.getElementsByTagName("input") | % {
-#    if ($_.id -ne $null){
-#        if ($_.id.Contains($buttonIdFragment)) { $btn = $_ }
-#        if ($_.id.Contains($acceptTermsInputFragment)) { $at = $_ }
-#        if ($_.id.Contains($passwordIdFragment)) { $pwd = $_ }
-#        if ($_.id.Contains($userIdFragment)) { $user = $_ }
-#    }
-#}
-#$user.value = "<user name="" here="">"
-#$pwd.value = "<password here="">"
-#$at.checked = "checked"
-#$btn.disabled = $false
-#$btn.click()
-#>
-`
+  
+  \# while($ie.Busy) { Start-Sleep -Milliseconds 100 }  
+  \# $doc = $ie.Document  
+  \# $doc.getElementsByTagName("input") | % {  
+  \#    if ($_.id -ne $null){  
+  \#        if ($_.id.Contains($buttonIdFragment)) { $btn = $_ }  
+  \#        if ($_.id.Contains($acceptTermsInputFragment)) { $at = $_ }  
+  \#        if ($_.id.Contains($passwordIdFragment)) { $pwd = $_ }  
+  \#        if ($_.id.Contains($userIdFragment)) { $user = $_ }  
+  \#    }  
+  \# }  
+  \# $user.value = "<user name="" here="">"  
+  \# $pwd.value = "<password here="">"  
+  \# $at.checked = "checked"  
+  \# $btn.disabled = $false  
+  \# $btn.click()  
+  
+
 
 ## Close_JS_Message
 
-<#
+\<\#
 
 Waits until
 Dialog With Title "Message from webpage" is found and closes it!
 
-#>
+\#\>
 
 
 $sig1=@'
