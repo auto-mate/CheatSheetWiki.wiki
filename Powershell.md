@@ -1,5 +1,8 @@
 # Powershell
 
+[[Drive Space|drive_space]]
+[[Functions |functions]]
+
 ## Drive Space
 
     $z=[system.io.driveinfo]("C:\")
@@ -28,6 +31,20 @@
 
     # Display Form
     $frm.showdialog()
+
+## functions
+
+    function SquareIt($x) {
+        return $x * $x;
+    }
+
+    function DoubleIt($x) {
+        return $x + $x;
+    }
+
+
+    SquareIt(4)
+    DoubleIt(16)
 
 ## Open A File And Read Lines
 
