@@ -54,6 +54,31 @@
     SquareIt(4)
     DoubleIt(16)
 
+## User Input - Simple
+
+    $z=[System.Windows.MessageBox]::Show("Form Body Text", "Form Title", "YesNo", "Question")
+    Write-Output $z
+
+    #Alternatives to YesNo
+    #=====================
+    #OK          The message box displays an OK button. 
+    #OKCancel    The message box displays OK and Cancel buttons.
+    #YesNo       The message box displays Yes and No buttons.
+    #YesNoCancel The message box displays Yes, No, and Cancel buttons#
+
+    #Alternatives to Question
+    #========================
+    #Question
+    #Asterisk 
+    #Error 
+    #Exclamation 
+    #Hand 
+    #Information 
+    #None  
+    #Stop 
+    #Warning 
+
+
 ## Open A File And Read Lines
 
     $file='C:\temp\file.txt'  
@@ -255,4 +280,112 @@
     $SS2::SetForegroundWindow($hwnd -as [long]);
 
     [System.Windows.Forms.SendKeys]::SendWait('~');
+
+
+
+## General Reference
+
+    # single line comment
+
+    <# 
+       multi line 
+       comment
+    #>
+
+    verb-noun naming convention
+
+    tab to auto complete
+
+    variables start with $
+
+    write to console with "Write-Output" or "Write-Host" "Out-Host" NB -paging (flag)
+    write to other "Out-Null","Out-Printer -Name 'printername' ","Out-File -Filepath C:\etc..."
+
+    Windows Management Instrumentation listing "Get-WmiObject -List"
+
+    -? after command shows help
+
+    > writes to file
+    | pipes
+
+    Operators
+    =========
+     -eq             Equal
+     -ne             Not equal
+     -ge             Greater than or equal
+     -gt             Greater than
+     -lt             Less than
+     -le             Less than or equal
+     -like           Wildcard comparison
+     -notlike        Wildcard comparison
+     -match          Regular expression comparison
+     -notmatch       Regular expression comparison
+     -replace        Replace operator
+     -contains       Containment operator
+     -notcontains    Containment operator
+     -shl            Shift bits left (PowerShell 3.0)
+     -shr            Shift bits right – preserves sign for signed values.(PowerShell 3.0)
+     -in             Like –contains, but with the operands reversed.(PowerShell 3.0)
+     -notin          Like –notcontains, but with the operands reversed.(PowerShell 3.0)
+
+
+
+    Version Info=$PSVersionTable.psversion
+
+
+    Static Class Access
+    ===================
+    [System.Environment]::  (tab/tab)
+    [System.Math]::   (tab/tab)
+    [System.Math]|Get-Member -Static -MemberType Methods (more math info than just Get_Member)
+    [System.Math]::Round(120.44444,2)=120.44 etc...
+
+    arrays
+    ======
+    # create array
+        $arr=@{}
+        $arr["ARR"] = @{}
+        $arr["ARR"]["ITEM"] = @{}
+    # add value item
+        $arr["ARR"]["ITEM"]["SIZE"] ="M"
+    # retrieve value
+        $arr.arr.item.size
+
+    Bypass the execution policy for a particular file 
+    =================================================
+    ExecutionPolicy bypass -file myFile.ps
+
+    In batch file example
+    =====================
+    @echo off
+    Start /MIN "PS Form" powershell -WindowStyle Minimized -ExecutionPolicy Bypass -file "C:\Users\andrew.harper\Desktop\Local Work\Powershell\DetailedForm.ps1"
+
+    OTHER
+    =====
+    Get-Childitem e.g. Get-Childitem C:\Windows\*.log
+
+    Get-Command = Full List of commands
+    Get-Command some-command | Get-Member
+
+
+    "Format" Pipe info to Format then Format-Wide, Format-List, and Format-Table  (specific items can be selected see MS pages https://msdn.microsoft.com/powershell/scripting/topic/getting-started-with-windows-powershell)
+
+    using com objects
+    =================
+    New-Object -ComObject WScript.Shell
+    New-Object -ComObject WScript.Network
+    New-Object -ComObject Scripting.Dictionary
+    New-Object -ComObject Scripting.FileSystemObject
+
+    using ie
+    ========
+    $ie = New-Object -ComObject InternetExplorer.Application
+    $ie | Get-Member to show all methods/properties
+    $ie.visible = $true (use a member from the list NB true=$true)
+    $ie.quit()
+
+    ForEach-Object Example
+    ======================
+    Sx=Get-WmiObject -Class Win32_LogicalDisk | ForEach-Object -Process {($_.FreeSpace)/1024.0/1024.0}
+    $x[1]=value of object 1
 
