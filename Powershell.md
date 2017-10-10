@@ -1,5 +1,10 @@
 # Powershell
 
+## Drive Space
+
+    $z=[system.io.driveinfo]("C:\")
+    $z.TotalFreeSpace/(1024*1024*1024) # OR write-host  ($z.TotalFreeSpace/(1024*1024*1024))
+
 ## Parse Text
 
     $toParse = "123,45,OK,31,70,FAIL,2"
