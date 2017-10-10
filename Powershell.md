@@ -1,7 +1,7 @@
 # Powershell
 
 * [Close all ie browsers](#close-all-ie-browsers)
-* [Close_JS_Message](#close-js-message)
+* [Close JS Message](#close-js-message)
 * [Drive Space](#drive_space)
 * [Form - Simple](#form---simple )
 * [Functions](#functions)
@@ -221,7 +221,7 @@
 
 
   
-## Close_JS_Message
+## Close JS Message
 
     <#
 
