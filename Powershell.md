@@ -57,29 +57,39 @@
     DoubleIt(16)
 
 ## User Input - Simple
+### Yes/No
 
     $z=[System.Windows.MessageBox]::Show("Form Body Text", "Form Title", "YesNo", "Question")
     Write-Output $z
 
-    #Alternatives to YesNo
-    #=====================
-    #OK          The message box displays an OK button. 
-    #OKCancel    The message box displays OK and Cancel buttons.
-    #YesNo       The message box displays Yes and No buttons.
-    #YesNoCancel The message box displays Yes, No, and Cancel buttons#
+  #Alternatives to YesNo  
+  #=====================  
+  #OK          The message box displays an OK button.   
+  #OKCancel    The message box displays OK and Cancel buttons.  
+  #YesNo       The message box displays Yes and No buttons.  
+  #YesNoCancel The message box displays Yes, No, and Cancel buttons  
 
-    #Alternatives to Question
-    #========================
-    #Question
-    #Asterisk 
-    #Error 
-    #Exclamation 
-    #Hand 
-    #Information 
-    #None  
-    #Stop 
-    #Warning 
+  #Alternatives to Question  
+  #========================  
+  #Question  
+  #Asterisk   
+  #Error   
+  #Exclamation  
+  #Hand  
+  #Information  
+  #None   
+  #Stop  
+  #Warning   
 
+### Text Input
+
+    [void][Reflection.Assembly]::LoadWithPartialName('Microsoft.VisualBasic')  
+
+    $title = 'Some Title'
+    $msg   = 'Some Info:'
+
+    $text = [Microsoft.VisualBasic.Interaction]::InputBox($msg, $title)
+    Write-Output $text
 
 ## Open A File And Read Lines
 
