@@ -1,15 +1,15 @@
 # Powershell
 
-* [Close all ie browsers](close-all-ie-browsers)
-* [Close_JS_Message](close-js-message)
+* [Close all ie browsers](#close-all-ie-browsers)
+* [Close_JS_Message](#close-js-message)
 * [Drive Space](#drive_space)
 * [Form - Simple](#form---simple )
 * [Functions](#functions)
-* [Open A File And Read Lines](open-a-file-and-read-lines)
-* [Open File and Read (Skip N Lines)](open-file-and-read-(skip-n-lines))
-* [Open File and Read (Skip X Lines :: Read Only First Y Lines)]()
-* [Open File and Read (Skip X Lines :: Read Only First Y Lines :: Ignore Lines Matching a Simple Pattern)]()
-* [Parse Text]()
+* [Open A File And Read Lines](#open-a-file-and-read-lines)
+* [Open File and Read (Skip N Lines)](#open-file-and-read-(skip-n-lines))
+* [Open File and Read (Skip X Lines :: Read Only First Y Lines)](#)
+* [Open File and Read (Skip X Lines :: Read Only First Y Lines :: Ignore Lines Matching a Simple Pattern)](#)
+* [Parse Text](#)
 
 ## Drive Space
 
