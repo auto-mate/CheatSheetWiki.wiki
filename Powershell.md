@@ -11,6 +11,7 @@
 * [Open File and Read (Skip X Lines :: Read Only First Y Lines :: Ignore Lines Matching a Simple Pattern)](#open-file-and-read-skip-x-lines--read-only-first-y-lines--ignore-lines-matching-a-simple-pattern)
 * [Parse Text](#parse-text)
 * [General Reference](#general-reference)
+* [User Input - Simple](#user-input---simple)
 
 ## Drive Space
 
