@@ -2,6 +2,7 @@
 
 [Functions and Globals](#functions-and-globals)  
 [If and $_GET](#if-and-_get)  
+[Number Format](#number-format)  
 [PHP Tags](#php-tags)  
 [Run Function](#run-function)  
 [Switch](#switch)  
@@ -128,3 +129,8 @@ example uses Globals in function to close SQL Server Connection
     //==========
     echo "<table>";
     }  
+
+## Number Format
+example show var $rowTot as a decimal.   Where point is a "." thou separator is "," to 0 decimal places [prefix with \$]
+
+    echo "\$ ".number_format($rowTot,0,'.',',');  
