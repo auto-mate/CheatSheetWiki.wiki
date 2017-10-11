@@ -23,7 +23,7 @@
   * [Find Element](#find-element)
   * [General Functions](#general-functions)
   * [Grab session already opened](#grab-session-already-opened)
-* 
+* [UI in VBA (nameOfYourChoice)](#ui-in-vba-nameofyourchoice)
   * [Required Reference](#required-reference)
   * [Create Automation Object](#create-automation-object)
   * [Get Root Element](#get-root-element)
