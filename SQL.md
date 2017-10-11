@@ -11,6 +11,7 @@
 [MAKE TABLE](#make-table)  
 [UNION](#union)  
 [IF](#if)  
+[TABLE Exits And Drop](#table-exits-and-drop)  
 
 ## CREATE
 
@@ -115,3 +116,19 @@ Basic SQL Server IF
     END;
 
     SELECT 'OK';
+
+## TABLE Exits And Drop
+
+In a batch file using sqlcmd
+
+    SET TEMPTABLE=table1  
+
+    SET SQL=USE [databaseName];  
+    SET SQL=%SQL% if (EXISTS(SELECT * FROM INFORMATION_SCHEMA.TABLES WHERE TABLE_SCHEMA = 'dbo' AND  TABLE_NAME = '%TEMPTABLE%')) DROP TABLE [databaseName].[dbo].%TEMPTABLE%;  
+
+    sqlcmd -S SERVER\SQLINSTANCE -E -Q "%SQL%"
+
+In SQL
+
+    USE [databaseName];  
+    if (EXISTS(SELECT * FROM INFORMATION_SCHEMA.TABLES WHERE TABLE_SCHEMA = 'dbo' AND  TABLE_NAME = 'table1')) DROP TABLE [databaseName].[dbo].[table1];  
