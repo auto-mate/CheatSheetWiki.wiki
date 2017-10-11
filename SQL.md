@@ -1,5 +1,5 @@
 # SQL
-
+[@](#at-variable)  
 [CREATE](#create)  
 [SELECT](#select)  
 [APPEND](#append)  
@@ -12,6 +12,14 @@
 [UNION](#union)  
 [IF](#if)  
 [TABLE Exits And Drop](#table-exits-and-drop)  
+[Indexing](#indexing)
+
+## At Variable
+
+    DECLARE @MyVar int
+    SET @MyVar=20
+
+    SELECT @MyVar
 
 ## CREATE
 
@@ -132,3 +140,21 @@ In SQL
 
     USE [databaseName];  
     if (EXISTS(SELECT * FROM INFORMATION_SCHEMA.TABLES WHERE TABLE_SCHEMA = 'dbo' AND  TABLE_NAME = 'table1')) DROP TABLE [databaseName].[dbo].[table1];  
+
+## Indexing 
+
+Drop_Existing to Rebuild  
+
+    -- Create nonclustered index for table or view   
+    CREATE INDEX myIndex ON table1 (field1);   
+
+    -- Create nonclustered unique index   
+    -- multi column and sort order  
+    CREATE UNIQUE INDEX myIndex ON table1 (Field1 DESC, Field2 ASC);  
+
+Drop Index to Remove  
+
+    DROP INDEX myIndex  
+        ON table1;  
+    GO  
+
