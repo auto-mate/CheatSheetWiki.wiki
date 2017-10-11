@@ -7,6 +7,7 @@
 [Echo](#echo)  
 [Excel](#excel)  
 [Executable EXE file](#executable)  
+[File Collection](#file-collection)  
 [File Exists Test](#file-exists-test)  
 [Read File All](#read-file-all)  
 [Read Text Lines](#read-text-lines)  
@@ -23,8 +24,21 @@
 
 ## Array
 
+Version 1
+
     SomeArray = Array("A", "B", "C")
     SomeArrayLen = UBound(SomeArray)
+
+Version 2
+
+    dim FnameAndBat(2,2)
+    FnameAndBat(0,0)="A"
+    FnameAndBat(0,1)="AA"
+
+    FnameAndBat(1,0)="B"
+    FnameAndBat(1,1)="BB"
+
+    wscript.echo  FnameAndBat(1,1)
 
 ## Common Classes
 
@@ -213,4 +227,17 @@ NB See Wait option 1 wait or 2 continue
     Set fso = nothing  
 
 
+
+## File Collection
+
+
+    Set fso = CreateObject("Scripting.FileSystemObject")
+    set WrkFolder=fso.getfolder(FolderName)
+
+    For each foundFile in  wrkfolder.files        
+        wscript.echo  foundFile.name 
+    next
+
+    Set WrkFolder = nothing  
+    Set fso = nothing  
 
