@@ -16,6 +16,7 @@
 [Split](#split)  
 [Terminate Process](#terminate-process)  
 [Write To File](#write-to-file)  
+[Use External Script as Part of Current Script](#use-external-script-as-part-of-current-script)
 
 ## Arguments  
 
@@ -240,4 +241,23 @@ NB See Wait option 1 wait or 2 continue
 
     Set WrkFolder = nothing  
     Set fso = nothing  
+
+## Use External Script as Part of Current Script
+
+Execute StringVar
+
+
+    FileName="SomePathAndFile"
+
+    Set fso = CreateObject("Scripting.FileSystemObject")  
+    Set fsoTS=fso.openTextFile(FileName)  
+
+    ScriptText=fsoTS.readAll()     
+
+    '// Run the Script copied to "ScriptText" from "SomePathAndFile"
+    '// ============================================================
+    Execute ScriptText
+
+    Set fsoTS=nothing    
+    set fso=nothing  
 
