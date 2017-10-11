@@ -1,11 +1,23 @@
 # VBS  
+[Arguments or Parameters](#arguments)
 [Array](#array)  
 [Common Classes](#common-classes)  
+[Delete File](#delete-file)
 [Echo](#echo)  
 [Excel](#excel)  
 [Executable EXE file](#executable)  
+[File Exists Test](#file-exists-test)
+[Read File All](#read-file-all)  
+[Read Text Lines](#read-text-lines)  
+[Shell](#shell)  
 [Sleep](#sleep)  
+[Terminate Process](#terminate-process)  
 [Write To File](#write-to-file)  
+
+## Arguments  
+
+    wscript.arguments.count  
+    wscript.arguments(1)
 
 ## Array
 
@@ -74,3 +86,75 @@ e.g. 2 Seconds
     Set file = Nothing
     Set filesys = Nothing
 
+## File Exists Test
+
+    FileName="SomePathAndFile"
+
+    Set fso = CreateObject("Scripting.FileSystemObject")
+
+    if not fso.FileExists(FileName) then 
+      wscript.echo "# " & FileName & "does not exist!"
+      set fso=nothing
+      exit sub
+    end if
+
+    set fso=nothing
+
+## Read File All
+
+Read Text Stream
+
+    FileName="SomePathAndFile"
+
+    Set fso = CreateObject("Scripting.FileSystemObject")  
+    Set fsoTS=fso.openTextFile(FileName)  
+
+    FileTxt=fsoTS.readAll()     
+    wscript.echo "# File Read to var FileTxt"  
+
+    Set fsoTS=nothing    
+    set fso=nothing  
+
+## Delete File
+
+    Set fso = CreateObject("Scripting.FileSystemObject")  
+    fso.DeleteFile("C:\temp\temp.tmp")  
+    set fso=nothing  
+
+## Shell
+
+NB See Wait option 1 wait or 2 continue 
+
+    Set objShell = WScript.CreateObject("WScript.Shell")
+    objShell.Run "cmd /c wmic process get name > ""C:\temp\someProc.tmp""",2,true '1=wait
+
+
+
+
+
+## Read Text Lines 
+
+    Set fso = CreateObject("Scripting.FileSystemObject")    
+    Set f = fso.GetFile("C:\temp\temp.tmp")  
+    Set ts = F.OpenAsTextStream(1,-2)  
+
+    '## look at each line for "Test String"  
+    do while ts.atendofStream=false  
+      checkStr=TS.ReadLine  
+      if(instr(checkStr,"Test String")>0) then     
+        TestStringFound=True   
+        exit do  
+      else 
+        TestStringFound=false   
+      end if  
+    loop  
+    
+    ts.close  
+
+    set ts = nothing  
+    set f = nothing  
+    set fso = nothing  
+
+## Terminate Process
+
+    objShell.Run "wmic process where name=""process name"" call terminate"
