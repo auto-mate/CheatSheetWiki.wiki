@@ -6,6 +6,7 @@
 [Run Function](#run-function)  
 [Switch](#switch)  
 [Variables](#variables)  
+[Using Data From SQL Server](#using-data-from-sql-server)    
 
 ## PHP Tags
     <?php
@@ -79,3 +80,51 @@ example uses Globals in function to close SQL Server Connection
                 $SomeVar="Value2";
                 break;
         }
+
+
+## Using Data From SQL Server
+
+    $sql = "select * from table " . $sFilter . " order by Field1,Field2...";   
+    
+    // SEE EXAMPLE FUNCTION getSQLOpen  
+    //================================  
+    if (getSQLOpen($sql))  {  
+
+         // Create Table With BOOTSTRAP classes  
+         //=====================================  
+         echo "<table class=\"table table-hover\">";		    
+
+         // Write Header Row  
+         //=================  
+         echo "<tr>";  
+         // Add Field Names To Headers	[SEE EXAMPLE FUNCTION getSQLOpen for WHERE $fld_dta is sourced from]	  
+         //=================================================================================================  
+        for ($i=0;$i<$fld_cnt-1;$i++) {  
+          echo "<th>".$fld_dta[$i]["Name"]."</th>";   
+        }  
+
+        // End Header ROW  
+        //===============  
+        echo "</tr>";  
+
+        //Write Data Rows [For $fld_cnt SEE EXAMPLE FUNCTION getSQLOpen]  
+        //==============================================================  
+           // * SQLSRV_FETCH_NUMERIC gets fields by Number a Named Option is Available too
+           //=============================================================================
+        While ($row = sqlsrv_fetch_array($stmt, SQLSRV_FETCH_NUMERIC)) {  
+           // START ROW
+           //==========
+           echo "<tr>";  
+           // FILL ROW
+           //==========
+           for ($i=0;$i<$fld_cnt-1;$i++) {  
+             echo "<td>".$row[i]."</td>";  
+           }  
+           // END ROW
+           //==========
+           echo "</tr>";
+        }  
+    //END TABLE
+    //==========
+    echo "<table>";
+    }  
