@@ -4,6 +4,7 @@
 [ADO - USE MSAccess in IE Javascript](#ado-use-msaccess-in-ie-javascript)  
 [Concatanate](#Concatanate)  
 [Common Commands](#common-commands)  
+[onclick](#onclick)  
 [Run Script That Belongs to a Frame](#run-existing-script)  
 
 ### Run Existing Script
@@ -73,3 +74,9 @@ operators
     !  Not
     == Equals
     
+##  onclick
+
+e.g. in <button 
+
+    onclick="function('Value For function')" 
+    onclick="Alert('Hello World')" 
