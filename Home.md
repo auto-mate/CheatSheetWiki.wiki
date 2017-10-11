@@ -1,10 +1,8 @@
 # Welcome to the CheatSheetWiki Menu Page
 
-|Menu||
+|Menu|Choices|
 |-|-|
 [CMD](CMD)
-[VB VBA](VBA)
-[VBS](VBS)
 [CSS](CSS)
 [HTML](HTML)
 [JavaScript](JavaScript)
@@ -12,6 +10,6 @@
 [PHP](PHP)
 [Powershell](Powershell)
 [SQL](SQL)
-
+[VB VBA](VBA)|[VBS](VBS)
 
 
