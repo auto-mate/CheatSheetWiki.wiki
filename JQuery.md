@@ -14,24 +14,21 @@ The data is posted to "dataSourceFile.php" with $.post().
 	 //       dataSourceFile 	as the filename of the php file to return data from
 	 // NB	 
 	 // Field Names for $_POST[''] are $_POST['f0'],$_POST['f1']..... 
+ 
+         //Build Post Data in the correct format  
+         //=====================================  	 	
+         $postData={};		
+         for (i=0;i<inputIDs.length;i++)	{  
+           $postData["f"+i]=  $("#" + inputIDs[i]).val();  
+         }	 	 	  
 	 
+         $postFile=dataSourceFile;  
 
-	
-         //Build Post Data in the correct format
-         //===================================== 	 	
+         // returned data [e.g. HTML Table] is returned to the Tag with the "outputID" and its HTML replaced with the returned "Data"  
+         // =========================================================================================================================  
+         $.post($postFile,$postData,  
+            function(data, status){  
+              $("#" + outputID).html(data);  
+            });  
 
-	 $postData={};		
-	 for (i=0;i<inputIDs.length;i++)	{
-	 	$postData["f"+i]=  $("#" + inputIDs[i]).val();
-		}	 	 	 
-	 
-	 $postFile=dataSourceFile;
-
-    // returned data [e.g. HTML Table] is returned to the Tag with the "outputID" and its HTML replaced with the returned "Data"
-
-    $.post($postFile,$postData,
-    function(data, status){
-        $("#" + outputID).html(data);
-    });
-
-    }
+    }  
