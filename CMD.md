@@ -5,6 +5,7 @@
 * [Joining Commands](#multipart_commands)
 * [Prompt - Changing](#prompt)
 * [Redirect Output](#redirect)
+* [Substring](#substring)
 
 ### FOR List
 NB Single % at prompt %% in bat file  
@@ -45,3 +46,10 @@ NB Single % at prompt %% in bat file
     SET X=SOMETHING
     REM Substitue as follows
     ECHO %X%
+
+### Substring
+
+    REM Echos THING
+    SET X=SOMETHING
+    ECHO %X:~4,5%
+
