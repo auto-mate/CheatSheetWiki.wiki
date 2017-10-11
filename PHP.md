@@ -26,7 +26,7 @@
     loadGlobals();
 
 ## If and $_GET
-e.g. Checks for "https://someaddress.php?sFilter=SomeDataPassedToThePage" OR "https://someaddress.php  
+e.g. Checks for "https://someaddress.php?sFilter=SomeDataPassedToThePage" OR "https://someaddress.php"  
 
     if(ISSET($_GET["sFilter"])) {$someVar=$_GET["sFilter"];} else {$someVar="";}   
    
