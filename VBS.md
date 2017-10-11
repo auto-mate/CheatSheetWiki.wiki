@@ -2,6 +2,7 @@
 [Arguments or Parameters](#arguments)
 [Array](#array)  
 [Common Classes](#common-classes)  
+[Create and write to File](#create-and-write-to-file)  
 [Delete File](#delete-file)
 [Echo](#echo)  
 [Excel](#excel)  
@@ -191,6 +192,25 @@ NB See Wait option 1 wait or 2 continue
     Set fsoTS = nothing
     set file = nothing
     Set fso = nothing
+
+
+
+## Create and write to File
+
+    Set fso = CreateObject("Scripting.FileSystemObject")  
+    Set OutFolder=fso.getfolder(OutFolderName)  
+        OutFolder.CreateTextFile(OutFileName)  
+
+    Set OutFile=fso.getfile(OutFileFullName)  
+    Set fsoOUT=fso.openTextFile(OutFileFullName,8)   
+
+      fsoOut.write "Text Or Var" & vbnewline  
+      fsoOut.close  
+
+    set fsoOut = nothing  
+    Set OutFile = nothing  
+    Set OutFolder = nothing  
+    Set fso = nothing  
 
 
 
