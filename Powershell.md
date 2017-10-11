@@ -1,5 +1,6 @@
 # Powershell
 
+* [Bypass Policy](#bypass-policy)
 * [Close all ie browsers](#close-all-ie-browsers)
 * [Close JS Message](#close-js-message)
 * [Drive Space](#drive-space)
@@ -12,6 +13,19 @@
 * [Parse Text](#parse-text)
 * [Reference](#general-reference)
 * [User Input - Simple](#user-input---simple)
+
+
+## Bypass Policy
+
+Run From a batch file.
+
+    REM Use -WindowStyle Minimized in this bat file and
+
+    REM $Form.Visible()=$true; 
+    REM In the PS1 file if using GUI forms
+
+    @echo off
+    Start /MIN "PS Form" powershell  -ExecutionPolicy Bypass -file "fullPathAndScriptName"
 
 ## Drive Space
 
