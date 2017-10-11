@@ -1,1 +1,99 @@
 # SQL
+
+[CREATE](#create)  
+[SELECT](#select)  
+[APPEND](#append) 
+ [TABLE INTO TABLE](#table-into-table)  
+ [APPEND VALUE](#append-value)  
+[UPDATE](#update)   
+[DELETE](#delete)  
+[DROP](#drop)  
+[MAKE TABLE](#make-table)  
+[UNION](#union)  
+
+## CREATE
+
+    /*
+    SQL SERVER MULTI LINE COMMENT
+    */
+
+    USE database; 
+    
+    CREATE TABLE database.dbo.table (
+      [FieldNameX] Varchar(MAX),
+      [FieldNameY] Varchar(MAX)
+    )
+
+    /* FIELD TYPES  
+    bigint numeric  
+    bit smallint  
+    decimal smallmoney  
+    int tinyint  
+    money   
+    float real  
+    Date and time  
+    date datetimeoffset   
+    datetime2 smalldatetime   
+    datetime time    
+    char varchar  
+    text  
+    nchar nvarchar   
+    ntext   
+    binary varbinary   
+    image   
+    cursor rowversion  
+    hierarchyid uniqueidentifier  
+    sql_variant xml  
+    Spatial Geometry Types Spatial Geography Types  
+    table  
+
+
+
+## SELECT
+
+## APPEND 
+### TABLE INTO TABLE
+
+    -- SQL SERVER TYPE [includes conversion from "uk date text" to "date" AND adds CURRENT Timestamp 
+
+    USE Database
+
+    INSERT INTO database.dbo.tableInto  ([Field1_Name], [Field2_Name],.......[Fieldn_Name],[TimestampField])
+    SELECT [tmpField1_Name], [tmpField2_Name],CONVERT(date,[9],103)..........[tmpFieldn_Name],CURRENT_TIMESTAMP
+    FROM database.dbo.tableFrom
+
+
+### APPEND VALUE
+
+    INSERT INTO database.dbo.table ( Field1,Field2 )
+    SELECT m AS Expr1,n AS Expr2;
+
+
+## UPDATE
+
+    -- HERE VALE SET TO PREVIOUS VALUE WITH " REMOVED (CAN BE ONE QUERY)  
+
+    USE Database  
+    UPDATE [database].[dbo].[table] SET [FieldX]=REPLACE([FieldX],'"','')  
+    UPDATE [database].[dbo].[table] SET [FieldY]=REPLACE([FieldY],'"','')  
+
+
+## DELETE
+
+    USE Database  
+    DELETE  FROM [database].[dbo].[table] WHERE [FieldX] IS NULL OR [FieldY] IS NULL OR [FieldZ]='string'  
+
+## DROP
+
+    USE Database  
+    DROP TABLE [database].[dbo].[table] 
+
+## MAKE TABLE
+
+    SELECT 1 AS Field1,'String' AS Field2 INTO NEW;  
+
+## UNION 
+
+    SELECT STATEMENT1  
+    UNION ALL  
+    SELECT STATEMENT2  
