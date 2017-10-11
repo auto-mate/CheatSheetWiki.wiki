@@ -14,7 +14,7 @@
 
 ## Common Classes
 
-[Common Classes](https://github.com/auto-mate/CheatSheetWiki/wiki/VBA#common-classes)  
+See Excel below for usage.  Click to see other [common classes](https://github.com/auto-mate/CheatSheetWiki/wiki/VBA#common-classes)  
 
 ## Echo
 
