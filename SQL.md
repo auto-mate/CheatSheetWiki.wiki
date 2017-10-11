@@ -2,7 +2,7 @@
 
 [CREATE](#create)  
 [SELECT](#select)  
-[APPEND](#append) 
+[APPEND](#append)  
  [TABLE INTO TABLE](#table-into-table)  
  [APPEND VALUE](#append-value)  
 [UPDATE](#update)   
@@ -10,6 +10,7 @@
 [DROP](#drop)  
 [MAKE TABLE](#make-table)  
 [UNION](#union)  
+[IF](#if)  
 
 ## CREATE
 
@@ -97,3 +98,20 @@
     SELECT STATEMENT1  
     UNION ALL  
     SELECT STATEMENT2  
+
+## IF
+
+Basic SQL Server IF
+
+    IF 1=2
+    BEGIN
+     SELECT * FROM [databaseName].[dbo].[Table1];  
+     SELECT '1';
+    END;
+    ELSE
+    BEGIN
+     SELECT * FROM [databaseName].[dbo].[Table2];
+     SELECT '2';
+    END;
+
+    SELECT 'OK';
