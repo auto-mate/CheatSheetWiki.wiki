@@ -1,5 +1,6 @@
 # VBS  
 [Array](#array)  
+[Common Classes](#common-classes)  
 [Echo](#echo)  
 [Excel](#excel)  
 [Executable EXE file](#executable)  
@@ -10,6 +11,10 @@
 
     SomeArray = Array("A", "B", "C")
     SomeArrayLen = UBound(SomeArray)
+
+## Common Classes
+
+[Common Classes](https://github.com/auto-mate/CheatSheetWiki/wiki/VBA#common-classes)  
 
 ## Echo
 
