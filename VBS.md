@@ -11,6 +11,7 @@
 [Read Text Lines](#read-text-lines)  
 [Shell](#shell)  
 [Sleep](#sleep)  
+[Split](#split)  
 [Terminate Process](#terminate-process)  
 [Write To File](#write-to-file)  
 
@@ -158,3 +159,38 @@ NB See Wait option 1 wait or 2 continue
 ## Terminate Process
 
     objShell.Run "wmic process where name=""process name"" call terminate"
+
+## Split
+
+    Set fso = CreateObject("Scripting.FileSystemObject")
+    set file =fso.getfile(SourceFile)
+    Set fsoTS=fso.openTextFile(SourceFile)     
+      
+    '#Read Input File
+    FileTxt=fsoTS.readAll()    
+
+
+    'Split file at line end
+    '======================
+    newout=split(FileTxt,vbnewline) 
+    
+    for n=1 to ubound(newout)
+
+      'Split line at comma ","
+      '========================
+      lineout=split(newout(n),",") 
+
+      for p=1 to ubound(lineout)
+        wscript.echo lineout(p)
+      next
+
+    next
+
+
+
+    Set fsoTS = nothing
+    set file = nothing
+    Set fso = nothing
+
+
+
