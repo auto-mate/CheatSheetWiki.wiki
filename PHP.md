@@ -1,1 +1,81 @@
 # PHP
+
+[Functions and Globals](#functions-and-globals)  
+[If and $_GET](#if-and-_get)  
+[PHP Tags](#php-tags)  
+[Run Function](#run-function)  
+[Switch](#switch)  
+[Variables](#variables)  
+
+## PHP Tags
+    <?php
+    // LINE COMMENT
+    /*
+    MULITLINE COMMENT
+    All php wrapped in <?php ?> Tag set
+    */
+    ?>
+
+## Run Function
+    loadGlobals();
+
+## If and $_GET
+e.g. Checks for "https://someaddress.php?sFilter=SomeDataPassedToThePage" OR "https://someaddress.php  
+
+    if(ISSET($_GET["sFilter"])) {$someVar=$_GET["sFilter"];} else {$someVar="";}   
+   
+## Variables
+All Start with \$  
+
+## Functions and Globals
+
+example loads Login Details to Globals..
+
+    function loadGlobals() {  
+       //This File = GLOBALS.php   
+       $GLOBALS['serverName'] = 'LOCATION\SERVER';  
+       $GLOBALS['UID']="uid";  
+       $GLOBALS['PWD']="password";  
+       $GLOBALS['Database']="dbName";  
+    }
+
+example uses Globals in function to open SQL Server Connection
+
+    function getSQLOpen($sql) {  
+ 
+        $GLOBALS['connection'] = array( "UID"=>$GLOBALS['UID'], "PWD"=>$GLOBALS['PWD'], "Database"=>$GLOBALS['Database']);        
+        $GLOBALS['conn'] = sqlsrv_connect( $GLOBALS['serverName'] ,  $GLOBALS['connection']);
+
+    	 //CHECK CONNECTION IS OK
+        if ($GLOBALS['conn'] === false) {
+            echo "error!";
+            die( print_r( sqlsrv_errors(), true));
+            return false;  
+        }
+        else
+        {        
+        	  $GLOBALS['stmt'] = sqlsrv_query($GLOBALS['conn'], $sql);	  		  		      
+    		  $GLOBALS['fld_cnt']=sqlsrv_num_fields($GLOBALS['stmt']);
+    		  $GLOBALS['fld_dta']=sqlsrv_field_metadata( $GLOBALS['stmt']);
+		  return true; 
+	 }
+    }
+
+example uses Globals in function to close SQL Server Connection
+
+    function getSQLClose() {
+ 
+        sqlsrv_free_stmt($GLOBALS['stmt']);                
+        sqlsrv_close($GLOBALS['conn']);       
+
+    }
+
+## Switch
+    switch ($Var_Name) {         			
+        case 'A':
+        	$SomeVar="Value1";
+    		break;
+        case 'B':
+                $SomeVar="Value2";
+                break;
+        }
