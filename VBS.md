@@ -2,6 +2,7 @@
 [Array](#array)  
 [Echo](#echo)  
 [Excel](#excel)  
+[Executable EXE file](#executable)  
 [Sleep](#sleep)  
 [Write To File](#write-to-file)  
 
@@ -34,6 +35,22 @@
     Set xlwb = Nothing
     Set xlap = Nothing
     
+## Executable
+
+To Create an exe file  
+1. Find current vbc.exe   
+2. Go To vbc.exe path  
+3. Execute the command line below  
+
+swapping   
+
+\\SomePathandInFile.vb for the vb script file  
+
+and   
+
+\\SomePathandOutFile.exe for the exe file you want to create  
+
+    vbc.exe /t:exe /debug+ /optionstrict+ /out:\\SomePathandOutFile.exe \\SomePathandInFile.vb
 
 ## Sleep
 
