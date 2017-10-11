@@ -2,7 +2,9 @@
 
 |Menu||
 |-|-|
-[CMD](CMD)|[VB VBA](VBA)
+[CMD](CMD)
+[VB VBA](VBA)
+[VBS](VBS)
 [CSS](CSS)
 [HTML](HTML)
 [JavaScript](JavaScript)
