@@ -1,8 +1,10 @@
 # JavaScript
 
-[Run Script That Belongs to a Frame](#run-existing-script)  
 [ADO in JS](#ado-in-js)  
 [ADO - USE MSAccess in IE Javascript](#ado-use-msaccess-in-ie-javascript)  
+[Concatanate](#Concatanate)  
+[Common Commands](#common-commands)  
+[Run Script That Belongs to a Frame](#run-existing-script)  
 
 ### Run Existing Script
 ### Run Javascript that exists in a named frame  
@@ -47,3 +49,27 @@
 
       return ds;
       }  
+
+## Concatanate
+
+Use +
+
+## Common Commands
+
+alert  
+
+    alert('SomeText');
+
+getElementById  
+
+    document.getElementById("idName").innerHTML="New Value";
+    var SomeVar1=document.getElementById("idName").innerHTML;
+    var SomeVar2=document.getElementById("idName");
+
+operators  
+
+    && And
+    || Or
+    !  Not
+    == Equals
+    
