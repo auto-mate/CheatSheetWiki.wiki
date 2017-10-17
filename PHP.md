@@ -139,6 +139,27 @@ example show var $rowTot as a decimal.   Where point is a "." thou separator is 
 
     echo "\$ ".number_format($rowTot,0,'.',',');  
 
+    OR
+
+    For Zero fill - just use the sprintf() function
+
+    $pr_id = 1;
+    $pr_id = sprintf("%03d", $pr_id);
+    echo $pr_id;
+
+    //outputs 001
+    -----------------
+
+    $pr_id = 10;
+    $pr_id = sprintf("%03d", $pr_id);
+    echo $pr_id;
+
+    //outputs 010
+    -----------------
+
+    You can change %03d to %04d, etc. 
+
+
 ## Dates
 
 example format date in $row[$i] as [YYYY]-[01 to 12]-[01 to 31]   
