@@ -11,6 +11,7 @@
   * [IF](#if)  
   * [TABLE Exits And Drop](#table-exits-and-drop)  
   * [Indexing](#indexing)
+* [Procedures](#procedures)
 * [SELECT](#select)  
 * [UPDATE](#update)   
 * [UNION](#union)  
@@ -57,6 +58,33 @@
     sql_variant xml  
     Spatial Geometry Types Spatial Geography Types  
     table  
+
+
+## Procedures
+
+Drop a Procedure  
+
+    drop PROCEDURE ProcedureName;  
+
+Create a Procedure 
+
+    CREATE PROCEDURE ProcedureName 
+	@Param1 varchar(max) =  '0',   
+	@Param2 varchar(max) =  '0'  
+    AS  
+    BEGIN  
+	-- SET NOCOUNT ON added to prevent extra result sets from  
+	-- interfering with SELECT statements.  
+	SET NOCOUNT ON;  
+
+	INSERT INTO databaseName.dbo.table ([Field1],[Field2] )  SELECT @Param1 as A, @Param2 as B  
+    END  
+   GO  
+
+Run a Procedure with 1 Parameter Set AND One using Default Value
+
+    DECLARE @Param1 varchar(max)='50';  
+    EXECUTE ProcedureName @Param1;  
 
 
 
