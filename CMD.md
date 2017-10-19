@@ -12,6 +12,32 @@ NB Single % at prompt %% in bat file
 
     FOR %%t IN (a b c d) DO (Echo %%t & Echo OK)  
 
+Update SET Variable From Counter Loop and In List Loop (Sends Value TO Subroutine) [In a bat file]
+
+    REM Counts FROM 2 to 56 interval of 1 & Calls :SubroutineOne with variable %%x OR %1 when it is in the sub
+    REM ######################################################################################################
+    FOR /L %%x IN (2,1,56) DO CALL :SubroutineOne %%x
+    SET SQL=USE Database; CREATE TABLE Database.dbo.%TEMPTABLE% ([1] Varchar(MAX) %SQL% )
+
+    REM Chooses Items in List & Calls :SubroutineTwo with variable %%i OR %1 when it is in the sub
+    REM ##########################################################################################
+    FOR %%i in (6,7,8,35,36,39,40,48,49,50,51,52,53,54,55) DO CALL :SubroutineNegVals %%i
+
+    goto:eof
+
+    :SubroutineOne
+       SET SQL=%SQL% ,[%1] varchar(max)
+       ::  goto:eof is like end of file or end of subroutine!
+       goto:eof
+
+    :SubroutineTwo
+       sqlcmd -S SERVER\SQLEXPRESS -E -Q "update Database.dbo.TABLEname SET [%1]='A Value' WHERE [%1]='Some Criteria'"
+       sqlcmd -S SERVER\SQLEXPRESS -E -Q "update Database.dbo.TABLEname	SET [%1]= replace([%1],' ','')"
+       goto:eof
+
+
+
+
 ## IF
 
     IF [NOT] string1==string2 (  
