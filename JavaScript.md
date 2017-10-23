@@ -6,6 +6,7 @@
 [Common Commands](#common-commands)  
 [onclick](#onclick)  
 [Run Script That Belongs to a Frame](#run-existing-script)  
+[Scroll and Set Interval](#scroll-and-set-interval)  
 
 ### Run Existing Script
 ### Run Javascript that exists in a named frame  
@@ -80,3 +81,17 @@ e.g. in <button
 
     onclick="function('Value For function')" 
     onclick="Alert('Hello World')" 
+
+### Scroll And Set Interval
+
+     function StartScroll() {
+           scrollTimer=setInterval(function() {
+           var n=window.pageYOffset;
+           window.scrollBy(0, 1);
+           if (n==window.pageYOffset)
+	     {window.scrollTo(0, 0);}},100);
+        }
+
+        function ClearScroll() {
+           clearInterval(scrollTimer);
+        }
