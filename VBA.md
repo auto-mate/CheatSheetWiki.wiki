@@ -1,3 +1,46 @@
+# VB
+
+* [Get Data Directly From Web Page Via Proxy](#get-data-directly-from-web-page-via-proxy)  
+
+## Get Data Directly From Web Page Via Proxy  
+
+
+    Imports System  
+    Imports System.IO.File  
+    Imports System.Net  
+
+    Module MyMod  
+
+        Sub Main()  
+
+            Dim mActWebPage As WebRequest = WebRequest.Create("http://www.bbc.co.uk")  
+            Dim mWebProxy As New WebProxy("http://proxyServer.com:8080")  
+            Dim mContent As WebResponse  
+            Dim mStream As IO.Stream  
+
+            Dim x, y, z  
+
+            mWebProxy.Credentials() = New Net.NetworkCredential("UID Details", "Password")  
+            mActWebPage.Proxy = mWebProxy  
+
+            mContent = mActWebPage.GetResponse()  
+            mStream = mActWebPage.GetResponse.GetResponseStream  
+
+            y = ""  
+
+            For z = 1 To mContent.ContentLength  
+                x = mStream.ReadByte  
+                y = y & Chr(x)  
+            Next  
+
+            MsgBox(y)  
+
+        End Sub  
+
+    End Module  
+
+
+
 # VBA
 
 # Snippets 
