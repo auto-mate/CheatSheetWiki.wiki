@@ -43,17 +43,16 @@
 ## Move and Click Mouse  
 
     Imports System.Runtime.InteropServices  
-Imports System.Threading  
-Imports Microsoft.VisualBasic.Interaction  
+    Imports System.Threading  
+    Imports Microsoft.VisualBasic.Interaction  
 
-Public Class Form1  
+    Public Class Form1  
 
-    Const MOUSEEVENTF_LEFTDOWN As UInteger = &H2 '0x0002  
-    Const MOUSEEVENTF_LEFTUP As UInteger = &H4 '0x0004  
+        Const MOUSEEVENTF_LEFTDOWN As UInteger = &H2 '0x0002  
+        Const MOUSEEVENTF_LEFTUP As UInteger = &H4 '0x0004  
 
-    <DllImport("user32.dll")>  
-    Private Shared Sub mouse_event(ByVal dwFlags As UInteger, ByVal dx As UInteger, ByVal dy As UInteger, ByVal dwData As  
- UInteger, ByVal dwExtraInfo As Integer)  
+        <DllImport("user32.dll")>  
+        Private Shared Sub mouse_event(ByVal dwFlags As UInteger, ByVal dx As UInteger, ByVal dy As UInteger, ByVal dwData As UInteger, ByVal dwExtraInfo As Integer)  
     End Sub  
 
     Private Sub Form1_Load(sender As Object, e As EventArgs) Handles MyBase.Load  
