@@ -12,6 +12,7 @@
 [Read File All](#read-file-all)  
 [Read Text Lines](#read-text-lines)  
 [Shell](#shell)  
+[Sleep Stop](#sleep-stop)
 [Sleep](#sleep)  
 [Split](#split)  
 [Terminate Process](#terminate-process)  
@@ -260,4 +261,6 @@ Execute StringVar
 
     Set fsoTS=nothing    
     set fso=nothing  
+
+## Sleep Stop  
 
