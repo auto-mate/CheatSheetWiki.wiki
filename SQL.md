@@ -12,6 +12,7 @@
   * [TABLE Exits And Drop](#table-exits-and-drop)  
   * [Indexing](#indexing)
 * [Procedures](#procedures)
+* [ROW NUMBER SELECTION](#row-number-selection)
 * [SELECT](#select)  
 * [UPDATE](#update)   
 * [UNION](#union)  
@@ -192,3 +193,12 @@ Drop Index to Remove
         ON table1;  
     GO  
 
+## ROW NUMBER SELECTION
+
+e.g. Rows 11 to 20
+
+    SELECT * FROM   
+    (SELECT ROW_NUMBER() OVER (ORDER BY [anyfield]) AS RW,* FROM [database].dbo.[table])  
+    WITHROWCOUNTER  
+    WHERE  
+    RW > 10 and RW <=20  
