@@ -5,17 +5,35 @@
 * [Loop While Error](#loop-while-error)
 * [Move and Click Mouse](#move-and-click-mouse)
 * [Read and Write From Console](#read-and-write-from-console)
+* [Read Stream](#read-stream)
 * [Sleep](#sleep)
 * [Write bulk text to file](#write-bulk-text-to-file)
 * [Write lines to file](#write-lines-to-file)
 
 To Add Hex(crypt).ToString
 
+## Read Stream
+
+    Sub main()  
+
+        Dim inReader As IO.StreamReader, myStr As String  
+
+        inReader = FileIO.FileSystem.OpenTextFileReader("C:\temp\temp.txt")  
+
+        Do While inReader.EndOfStream = False  
+            myStr = inReader.ReadLine()  
+            Console.Write(myStr)  
+        Loop  
+
+        inReader.Close()  
+
+    End Sub  
+
 ## Write lines to file
 
         Dim FO As System.IO.StreamWriter  
 
-        FO = FileIO.FileSystem.OpenTextFileWriter(path, False)  
+        FO = FileIO.FileSystem.OpenTextFileWriter(path, False)  'False = Overwrite | True = Append
         FO.WriteLine("SomeText")  
         FO.Close()  
 
