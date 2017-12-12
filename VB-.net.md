@@ -1,5 +1,58 @@
+* [Add to Clipboard](#add-to-clipboard)
+* [Command Line Args](#command-line-args)
 * [Get Data Directly From Web Page Via Proxy](#get-data-directly-from-web-page-via-proxy)  
+* [Loop through Characters of a string](#loop-through-characters-of-a-string)
+* [Loop While Error](#loop-while-error)
 * [Move and Click Mouse](#move-and-click-mouse)
+* [Read and Write From Console](#read-and-write-from-console)
+* [Sleep](#sleep)
+* [Write bulk text to file](#write-bulk-text-to-file)
+
+To Add Hex(crypt).ToString
+
+## Write bulk text to file
+
+    FileIO.FileSystem.WriteAllText(outputDir & "\" & outFileNm, StringToWriteToFile, False)  
+
+## Loop While Error
+
+        Do
+            Err.Clear()
+            A Statement that may raise an error until a certain time
+
+        Loop While Err.Number <> 0
+
+
+## Command Line Args
+
+      argcount = My.Application.CommandLineArgs.Count  
+      someVar  = My.Application.CommandLineArgs(0)
+      
+
+
+## Add to Clipboard
+
+    My.Computer.Clipboard.SetText(MyString)  
+
+## Sleep
+
+    System.Threading.Thread.Sleep(60000) 'Wait 60secs
+
+## Read and Write From Console
+        Console.WriteLine("Enter Data")  
+        x = Console.ReadLine()  
+
+## Loop through Characters of a string
+
+        Dim ch as Char, demString as String
+
+        demString="Hello"
+
+        For Each ch In demString
+            .....            
+        Next
+
+
 
 ## Get Data Directly From Web Page Via Proxy  
 
