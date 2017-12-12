@@ -1,5 +1,3 @@
-# VBA
-
 # Snippets 
 
 * [API in VB](#api-in-vb)
