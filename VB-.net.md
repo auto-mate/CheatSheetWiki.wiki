@@ -7,8 +7,18 @@
 * [Read and Write From Console](#read-and-write-from-console)
 * [Sleep](#sleep)
 * [Write bulk text to file](#write-bulk-text-to-file)
+* [Write lines to file](#write-lines-to-file)
 
 To Add Hex(crypt).ToString
+
+## Write lines to file
+
+        Dim FO As System.IO.StreamWriter  
+
+        FO = FileIO.FileSystem.OpenTextFileWriter(path, False)  
+        FO.WriteLine("SomeText")  
+        FO.Close()  
+
 
 ## Write bulk text to file
 
