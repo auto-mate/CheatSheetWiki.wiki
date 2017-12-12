@@ -1,5 +1,3 @@
-# VB
-
 * [Get Data Directly From Web Page Via Proxy](#get-data-directly-from-web-page-via-proxy)  
 * [Move and Click Mouse](#move-and-click-mouse)
 
