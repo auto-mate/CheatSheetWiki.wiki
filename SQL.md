@@ -9,6 +9,7 @@
 * [CONVERT](#convert)
 * [DELETE](#delete)  
 * [DROP](#drop)  
+* [FORMAT](#format)
 * [MAKE TABLE](#make-table)  
 * [OTHER](#other)  
   * [IF](#if)  
@@ -278,3 +279,12 @@ Gives 202
 
 Gives 20.2  
 
+## FORMAT
+
+    SELECT FORMAT(1000.12345,'#,###.00')  
+
+Gives 1,000.12 
+
+    SELECT FORMAT(CURRENT_TIMESTAMP,'yyyy-MM-dd')
+
+Gives 2020-12-31  If its 31/12/2020
