@@ -3,6 +3,7 @@
 * [APPEND](#append)  
   * [TABLE INTO TABLE](#table-into-table)  
   * [APPEND VALUE](#append-value)  
+* [CASE](#case)  
 * [CREATE](#create)  
 * [DELETE](#delete)  
 * [DROP](#drop)  
@@ -236,3 +237,13 @@ e.g. Rows 11 to 20
 
         SET @N=@N+1;  
     END   
+
+
+## CASE
+
+    SELECT           
+      CASE [SHOP NAME]    
+        WHEN 'Bakers'    Then 'Food'    
+        WHEN 'Butchers'  Then 'Food'    
+        WHEN 'Clothes'   Then 'Other'    
+      END AS [GroupIng]    
