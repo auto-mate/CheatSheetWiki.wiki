@@ -16,6 +16,7 @@
 * [SELECT](#select)  
 * [UPDATE](#update)   
 * [UNION](#union)  
+* [WHILE LOOP](#while-loop)  
 
 ## At Variable
 
@@ -202,3 +203,36 @@ e.g. Rows 11 to 20
     WITHROWCOUNTER  
     WHERE  
     RW > 10 and RW <=20  
+
+## WHILE LOOP
+
+    /* LOOP THROUGH 4 SHOPS*/
+    /*#####################*/
+    DECLARE @Shop int;  
+    DECLARE @N int;  
+    SET @N=1;  
+
+    WHILE @N< 5  
+    BEGIN  
+        IF @N=1  
+          BEGIN  
+          SET @Shop='Company';  
+        END  
+        IF @N=2  
+          BEGIN  
+          SET @Shop='Bakery';  
+        END   
+        IF @N=3  
+          BEGIN
+          SET @Shop='Butchers';  
+        END  
+        IF @N=4  
+          BEGIN  
+          SET @Shop='Clothes';  
+        END  
+
+        INSERT INTO [Reporting].[dbo].[Sales] (Shop,value)   
+        SELECT Sum(sales) as [value], FROM TAKINGS WHERE [TakingsType] = @Shop ;  
+
+        SET @N=@N+1;  
+    END   
