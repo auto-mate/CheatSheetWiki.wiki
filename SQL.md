@@ -3,6 +3,7 @@
 * [APPEND](#append)  
   * [TABLE INTO TABLE](#table-into-table)  
   * [APPEND VALUE](#append-value)  
+* [BCP SQLSERVER](#bcp-sqlserver)
 * [CASE](#case)  
 * [CREATE](#create)  
 * [DELETE](#delete)  
@@ -247,3 +248,14 @@ e.g. Rows 11 to 20
         WHEN 'Butchers'  Then 'Food'    
         WHEN 'Clothes'   Then 'Other'    
       END AS [GroupIng]    
+
+
+## BCP SQLSERVER
+
+Import All RECORDS TO SQL SERVER   
+using -T (Windows Authentication)  
+using -t , (comma delimiter)  
+using -c (character not native transfer)  
+using -e C:\temp\temp.log  (errors to log file)
+
+    bcp MyDatabase.dbo.MyTable in c:\temp\FileForImport.csv -S MY_SERVER_NAME\SQLEXPRESS -T -t , -c  -e C:\temp\temp.log
