@@ -6,6 +6,7 @@
 * [BCP SQLSERVER](#bcp-sqlserver)
 * [CASE](#case)  
 * [CREATE](#create)  
+* [CONVERT](#convert)
 * [DELETE](#delete)  
 * [DROP](#drop)  
 * [MAKE TABLE](#make-table)  
@@ -259,3 +260,21 @@ using -c (character not native transfer)
 using -e C:\temp\temp.log  (errors to log file)
 
     bcp MyDatabase.dbo.MyTable in c:\temp\FileForImport.csv -S MY_SERVER_NAME\SQLEXPRESS -T -t , -c  -e C:\temp\temp.log
+
+## CONVERT
+    SELECT CONVERT(date,'01/12/2017',103)  
+
+Gives 2017-12-01  
+
+    SELECT CONVERT(datetime,'01/12/2017',103)  
+
+Gives 2017-12-01 00:00:00.000  
+
+    SELECT CONVERT(int,'101')*2  
+
+Gives 202  
+
+    SELECT CONVERT(float,'10.1')*2  
+
+Gives 20.2  
+
