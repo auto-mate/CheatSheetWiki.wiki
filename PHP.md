@@ -1,6 +1,7 @@
 # PHP
 
 [Arrays](#arrays)  
+[Cookies](#cookies)  
 [Dates](#dates)  
 [Functions and Globals](#functions-and-globals)  
 [If and $_GET](#if-and-_get)  
@@ -234,4 +235,15 @@ session variables set with $_SESSION
 ## Include Once
 
     include_once("..\.......\FileName.php");   
+
+## Cookies
+
+Write  
+ 
+    setcookie("nameOfCookie","valueToStore",<expire as int e.g. "time()+(60*60*24*365*5)" for 5 years from now>);  
+ 
+Read  
+
+    echo $_COOKIE["nameOfCookie"];  
+
 
