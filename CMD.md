@@ -3,6 +3,7 @@
 * [FOR List](#for_list)
 * [IF](#if)
 * [Joining Commands](#multipart-commands)
+* [Pipes](#pipes)
 * [Prompt - Changing](#prompt)
 * [Redirect Output](#redirect)
 * [Substring](#substring)
@@ -82,3 +83,8 @@ Update SET Variable From Counter Loop and In List Loop (Sends Value TO Subroutin
     SET X=SOMETHING
     ECHO %X:~4,5%
 
+## Pipes  
+
+Below will return all lines in directory listing containing "txt"
+
+    DIR | FINDSTR /C:"txt"
