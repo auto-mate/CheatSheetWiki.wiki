@@ -8,6 +8,7 @@
 * [Redirect Output](#redirect)
 * [Substring](#substring)
 * [Taskkill](#taskkill)
+* [WMIC](#wmic)
 * [Variables Set](#variables-set)
 
 ### FOR List
@@ -99,3 +100,7 @@ Below will return all lines of tasks containing "iexplore"
 Kill a PID  with /T terminate child processes and /F Force
 
     Taskkill /PID 1234 /T /F
+
+## WMIC  
+
+Additional Info Data Source and Actions
