@@ -87,4 +87,8 @@ Update SET Variable From Counter Loop and In List Loop (Sends Value TO Subroutin
 
 Below will return all lines in directory listing containing "txt"
 
-    DIR | FINDSTR /C:"txt"
+    DIR | FINDSTR /C:"txt"  
+
+Below will return all lines of tasks containing "iexplore"  
+
+    TASKLIST | find "iexplore"  
