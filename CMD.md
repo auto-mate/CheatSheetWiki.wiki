@@ -2,7 +2,7 @@
 
 * [FOR List](#for_list)
 * [IF](#if)
-* [Joining Commands](#multipart_commands)
+* [Joining Commands](#multipart-commands)
 * [Prompt - Changing](#prompt)
 * [Redirect Output](#redirect)
 * [Substring](#substring)
@@ -55,7 +55,9 @@ Update SET Variable From Counter Loop and In List Loop (Sends Value TO Subroutin
     
 ### Multipart Commands  
 
-    & (Runs multiple commands eg "DIR & PAUSE")  
+    & (Runs multiple commands e.g. "DIR & PAUSE")  
+    ^ (Allows multiple lines  e.g. "DIR & ^"   )
+      (2nd line..................  "more? DIR" )  [Runs 2 Dir Listings]
 
 ### Prompt  
 
