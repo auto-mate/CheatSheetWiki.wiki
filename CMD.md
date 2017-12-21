@@ -6,6 +6,7 @@
 * [Prompt - Changing](#prompt)
 * [Redirect Output](#redirect)
 * [Substring](#substring)
+* [Variables Set](#variables-set)
 
 ### FOR List
 NB Single % at prompt %% in bat file  
@@ -69,7 +70,7 @@ Update SET Variable From Counter Loop and In List Loop (Sends Value TO Subroutin
 
     _COMMAND_ 2> errfile.txt = STDERR to errfile.txt
 
-### SET
+### VARIABLES SET
 
     SET X=SOMETHING
     REM Substitue as follows
