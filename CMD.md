@@ -7,6 +7,7 @@
 * [Prompt - Changing](#prompt)
 * [Redirect Output](#redirect)
 * [Substring](#substring)
+* [Sleep](#sleep)
 * [Taskkill](#taskkill)
 * [WMIC](#wmic)
 * [Variables Set](#variables-set)
@@ -101,6 +102,16 @@ Kill a PID  with /T terminate child processes and /F Force
 
     Taskkill /PID 1234 /T /F
 
+Kill all where FI (filter) equals 'iexplore.exe*'  
+
+taskkill /F /FI "Imagename eq iexplore.exe*"  
+
 ## WMIC  
 
-Additional Info Data Source and Actions
+Additional Info Data Source and Actions  
+
+## Sleep  
+
+Sleep for 15 Seconds  [NB May need to use START For Prior Command to get command to run as Sync]
+
+    C:\Windows\...\sleep.exe 15  
