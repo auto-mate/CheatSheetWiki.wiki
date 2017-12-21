@@ -17,6 +17,7 @@
   * [TABLE Exits And Drop](#table-exits-and-drop)  
   * [Indexing](#indexing)
 * [Procedures](#procedures)
+* [Recursive Queries](#recursive-queries)
 * [ROW NUMBER SELECTION](#row-number-selection)
 * [SELECT](#select)  
 * [SQLCMD](#sqlcmd)
@@ -305,3 +306,20 @@ Run an SQL Query from the command line [-S = SERVER; -E = windows credentials -Q
     sqlcmd -S SERVER_NAME\SQLEXPRESS -E -Q "DELETE FROM [database].[dbo].[table]"  
 
 
+## Recursive Queries  
+
+Example from Northwind listing.  Taken from mssqltips.com.   The final query is one query called Managers.   It is made from 2 queries.   Query 1 the initial query being the top of the hierarchy or ROOT [Reports to = Null].   Query 2 The recursive bit, this links the data to the current position of the Managers file and loops until nor more data is returned. Known as [CTE Common Table Expression Queries].
+
+    WITH Managers AS  
+    ( 
+    --initialization 
+    SELECT EmployeeID, LastName, ReportsTo  
+    FROM Employees 
+    WHERE ReportsTo IS NULL 
+    UNION ALL 
+    --recursive execution 
+    SELECT e.employeeID,e.LastName, e.ReportsTo 
+    FROM Employees e INNER JOIN Managers m  
+    ON e.ReportsTo = m.employeeID 
+    ) 
+    SELECT * FROM Managers  
