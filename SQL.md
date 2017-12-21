@@ -19,6 +19,7 @@
 * [Procedures](#procedures)
 * [ROW NUMBER SELECTION](#row-number-selection)
 * [SELECT](#select)  
+* [SQLCMD](#sqlcmd)
 * [UPDATE](#update)   
 * [UNION](#union)  
 * [WHILE LOOP](#while-loop)  
@@ -296,3 +297,11 @@ Gives 2020-12-31  If its 31/12/2020
 Record a password as a SHA256 Hash with salt  
 
     select convert(sql_variant,HASHBYTES('SHA2_256','salt' +'password'))
+
+## SQLCMD
+
+Run an SQL Query from the command line [-S = SERVER; -E = windows credentials -Q = Reun Query and Exit]  
+
+    sqlcmd -S SERVER_NAME\SQLEXPRESS -E -Q "DELETE FROM [database].[dbo].[table]"  
+
+
