@@ -300,7 +300,7 @@ Record a password as a SHA256 Hash with salt
 
 ## SQLCMD
 
-Run an SQL Query from the command line [-S = SERVER; -E = windows credentials -Q = Reun Query and Exit]  
+Run an SQL Query from the command line [-S = SERVER; -E = windows credentials -Q = Run Query and Exit]  
 
     sqlcmd -S SERVER_NAME\SQLEXPRESS -E -Q "DELETE FROM [database].[dbo].[table]"  
 
