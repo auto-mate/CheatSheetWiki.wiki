@@ -4,7 +4,13 @@
 [ADO - USE MSAccess in IE Javascript](#ado-use-msaccess-in-ie-javascript)  
 [Concatanate](#Concatanate)  
 [Common Commands](#common-commands)  
+* [Alert](#alert)  
+* [getElementById](#getelementbyid)
+* [getElementsByTagName](#getelementsbytagname)
+
+
 [onclick](#onclick)  
+[operators](#operators)  
 [Run Script That Belongs to a Frame](#run-existing-script)  
 [Scroll and Set Interval](#scroll-and-set-interval)  
 
@@ -58,17 +64,32 @@ Use +
 
 ## Common Commands
 
-alert  
+## alert  
 
     alert('SomeText');
 
-getElementById  
+## getElementById  
 
     document.getElementById("idName").innerHTML="New Value";
     var SomeVar1=document.getElementById("idName").innerHTML;
     var SomeVar2=document.getElementById("idName");
 
-operators  
+## getElementsByTagName  
+
+  Below returns and object of the styles in the first DIV
+
+    document.getElementsByTagName("DIV")[0].style  
+
+  Below returns how many DIV's
+
+    document.getElementsByTagName("DIV").length  
+
+  Below writes DIV's contents to console via debug  
+
+    for (i=0;i<document.getElementsByTagName("DIV").length;i++) {console.debug(document.getElementsByTagName("DIV")  [i].innerHTML);}
+
+
+## operators  
 
     && And
     || Or
