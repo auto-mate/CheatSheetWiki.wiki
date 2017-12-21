@@ -10,6 +10,7 @@
 * [DELETE](#delete)  
 * [DROP](#drop)  
 * [FORMAT](#format)
+* [Hash](#hash)
 * [MAKE TABLE](#make-table)  
 * [OTHER](#other)  
   * [IF](#if)  
@@ -288,3 +289,10 @@ Gives 1,000.12
     SELECT FORMAT(CURRENT_TIMESTAMP,'yyyy-MM-dd')
 
 Gives 2020-12-31  If its 31/12/2020
+
+
+## Hash
+
+Record a password as a SHA256 Hash with salt  
+
+    select convert(sql_variant,HASHBYTES('SHA2_256','salt' +'password'))
