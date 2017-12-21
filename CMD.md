@@ -7,6 +7,7 @@
 * [Prompt - Changing](#prompt)
 * [Redirect Output](#redirect)
 * [Substring](#substring)
+* [Taskkill](#taskkill)
 * [Variables Set](#variables-set)
 
 ### FOR List
@@ -92,3 +93,9 @@ Below will return all lines in directory listing containing "txt"
 Below will return all lines of tasks containing "iexplore"  
 
     TASKLIST | find "iexplore"  
+
+##  Taskkill
+
+Kill a PID  with /T terminate child processes and /F Force
+
+    Taskkill /PID 1234 /T /F
