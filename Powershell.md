@@ -1,8 +1,8 @@
 # Powershell
 
+* [API Calls to Close JS Message](#close-js-message)
 * [Bypass Policy](#bypass-policy)
 * [Close all ie browsers](#close-all-ie-browsers)
-* [Close JS Message](#close-js-message)
 * [Drive Space](#drive-space)
 * [Form - Simple](#form---simple )
 * [Functions](#functions)
