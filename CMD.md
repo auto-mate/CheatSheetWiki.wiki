@@ -1,5 +1,6 @@
 # CMD
 
+* [Clip](#clip)
 * [FOR List](#for_list)
 * [IF](#if)
 * [Joining Commands](#multipart-commands)
@@ -115,3 +116,14 @@ Additional Info Data Source and Actions
 Sleep for 15 Seconds  [NB May need to use START For Prior Command to get command to run as Sync]
 
     C:\Windows\...\sleep.exe 15  
+
+## Clip
+
+Copies to clipboard  
+
+    clip < file.txt  
+
+Or  
+
+    dir | clip    
+
