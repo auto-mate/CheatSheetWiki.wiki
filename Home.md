@@ -13,3 +13,8 @@
 [VB VBA](VBA)|[VBS](VBS)
 
 
+NB Windows Search Examples...
+1. date:>‎13/‎01/‎2018 date:<16/01/2018 name:*.pdf size:<16MB size:>2MB   
+2. type:.pdf  
+3. name:Em* kind:=folder   
+4. name:Da type:.pdf  
