@@ -1,5 +1,6 @@
 # SQL
 * [@](#at-variable)  
+* [ALTER TABLE](#alter-table)
 * [APPEND](#append)  
   * [TABLE INTO TABLE](#table-into-table)  
   * [APPEND VALUE](#append-value)  
@@ -323,3 +324,10 @@ Example from Northwind listing.  Taken from mssqltips.com.   The final query is 
     ON e.ReportsTo = m.employeeID 
     ) 
     SELECT * FROM Managers  
+
+## Alter Table
+
+e.g. Change Column Type 
+
+    ALTER TABLE [databaseName].[dbo].[tableName]  
+    ALTER COLUMN [columnName] [nchar](3) NULL  
