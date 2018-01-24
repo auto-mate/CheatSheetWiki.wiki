@@ -163,6 +163,13 @@ example show var $rowTot as a decimal.   Where point is a "." thou separator is 
 
 ## Dates
 
+example make $d as current date time take off 7 days and show as previous week number.
+
+    $d=new  DateTime();
+    date_modify($d, '-7 day');
+    echo date_format($d,"W");
+
+
 example format date in $row[$i] as [YYYY]-[01 to 12]-[01 to 31]   
 
     echo date_format($row[$i],'Y-m-d');
