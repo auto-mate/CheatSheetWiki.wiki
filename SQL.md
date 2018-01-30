@@ -342,3 +342,9 @@ ADD Computed Column
     ALTER TABLE  [Test].[dbo].[Test]  
     ADD [New Col Name] as Colx*Coly  
 
+Remove Column
+
+    ALTER TABLE [databaseName].[dbo].[tableName]  
+    DROP COLUMN [columnName] 
+
+
