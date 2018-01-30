@@ -331,3 +331,14 @@ e.g. Change Column Type
 
     ALTER TABLE [databaseName].[dbo].[tableName]  
     ALTER COLUMN [columnName] [nchar](3) NULL  
+
+ADD Column  
+
+    ALTER TABLE  [Test].[dbo].[Test]  
+    ADD [New Col Name] float/varchar(max) etc..  
+
+ADD Computed Column  
+
+    ALTER TABLE  [Test].[dbo].[Test]  
+    ADD [New Col Name] as Colx*Coly  
+
