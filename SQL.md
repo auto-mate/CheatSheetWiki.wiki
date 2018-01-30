@@ -187,6 +187,20 @@ In SQL
 
 ## Indexing 
 
+Un-indexable Field LOB Types  
+
+NB N Prefix = Unichar (use for multi language support)  
+
+1. TEXT  
+2. NTEXT  
+3. IMAGE  
+4. VARCHAR(MAX)  
+5. NVARCHAR(MAX)  
+6. FILESTREAM  
+7. XML   
+8. VARBINARY  
+
+
 Drop_Existing to Rebuild  
 
     -- Create nonclustered index for table or view   
@@ -341,6 +355,8 @@ ADD Computed Column
 
     ALTER TABLE  [Test].[dbo].[Test]  
     ADD [New Col Name] as Colx*Coly  
+
+NB add PERSISTED (after Colx*Coly) to hold the value as text else it is calculated each time used.
 
 Remove Column
 
