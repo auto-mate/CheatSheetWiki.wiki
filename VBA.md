@@ -236,7 +236,7 @@
 
         Dim n, mFrom, mTo  
 
-        '// # Get SAP Obects of SAP Logged in at Menu Screen  #
+        '// # Get SAP Obects WHERE SAP Logged in and at Menu Screen  #
         Set SapGuiAuto = GetObject("SAPGUI")  
         Set SAPplication = SapGuiAuto.GetScriptingEngine  
         Set Connection = SAPplication.Connections(0)  
