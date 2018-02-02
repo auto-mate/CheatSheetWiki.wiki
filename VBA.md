@@ -21,6 +21,7 @@
   * [Find Element](#find-element)
   * [General Functions](#general-functions)
   * [Grab session already opened](#grab-session-already-opened)
+  * [Download Spool By Append Pages](#download-spool-by-append-pages)
 * [UI in VBA (nameOfYourChoice)](#ui-in-vba-nameofyourchoice)
   * [Required Reference](#required-reference)
   * [Create Automation Object](#create-automation-object)
@@ -222,6 +223,83 @@
     Set SapApplication = SapGuiAuto.GetScriptingEngine  
     Set Connection = SapApplication.OpenConnection("Your Systems Name", True)  
     Set sessionN = Connection.Children(0)
+
+
+
+  ### Download Spool By Append Pages
+
+
+    Sub GetSapSpoolByAppendingPages()  
+
+        '// # Assumptions #
+        '// # 1. Std Page View of 1-10 exists as initial default #
+
+        Dim n, mFrom, mTo  
+
+        '// # Get SAP Obects of SAP Logged in at Menu Screen  #
+        Set SapGuiAuto = GetObject("SAPGUI")  
+        Set SAPplication = SapGuiAuto.GetScriptingEngine  
+        Set Connection = SAPplication.Connections(0)  
+        Set session = Connection.Children(0)  
+
+        '// # Open Spool List #
+        session.findbyid("wnd[0]/tbar[0]/okcd").Text = "SP02"  
+        session.findbyid("wnd[0]/tbar[0]/btn[0]").press  
+
+        '// # Select Top Item In List # 
+        session.findbyid("wnd[0]/usr/chk[1,3]").Selected = True  
+
+        '// # Get Page Count #
+        pPages = session.findbyid("wnd[0]/usr/lbl[43,3]").Text  
+
+       '// # Display Spool pages 1-10 (See Assumptions) #
+        session.findbyid("wnd[0]").SendvKey ("16")  
+
+
+        '// # Get Pages In Chunks of 10 Pages # 
+        For n = 1 To pPages Step 10  
+          mFrom = n  
+          mTo = n + 9  
+    
+        '// # If First time round select to ovwerwrite file [Append on Subsequent passes] # 
+        If n = 1 Then  
+          OW_or_Append = "OW"  
+        Else  
+          OW_or_Append = "Append"  
+        End If  
+    
+        '// # Set Pages to Show # 
+        session.findbyid("wnd[0]").SendvKey ("46")  
+        session.findbyid("wnd[1]/usr/txtDIS_FROM").Text = mFrom  
+        session.findbyid("wnd[1]/usr/txtDIS_TO").Text = mTo  
+        session.findbyid("wnd[1]/tbar[0]/btn[0]").press      
+    
+        '// # Download Option Open # 
+        session.findbyid("wnd[0]").SendvKey ("48")  
+    
+        '// # Select Default Format (Unconverted) and enter Save File Details # 
+        session.findbyid("wnd[1]/tbar[0]/btn[0]").press  
+        session.findbyid("wnd[1]/usr/ctxtDY_PATH").Text = "C:\temp"  
+        session.findbyid("wnd[1]/usr/ctxtDY_FILENAME").Text = "PageTest.txt"  
+    
+        '// # Press Overwrite or Append Button # 
+        If OW_or_Append = "Append" Then session.findbyid("wnd[1]/tbar[0]/btn[7]").press  
+        If OW_or_Append = "OW" Then session.findbyid("wnd[1]/tbar[0]/btn[11]").press  
+        
+        Next  
+
+        '// # Return to Main Menu # 
+        session.findbyid("wnd[0]").SendvKey ("3")  
+        session.findbyid("wnd[0]").SendvKey ("3")  
+
+        '// # Release Memory Variables #  
+        Set session = Nothing  
+        Set Connection = Nothing  
+        Set SAPplication = Nothing  
+        Set SapGuiAuto = Nothing  
+
+     End Sub  
+
 
     
 ##  UI in VBA [nameOfYourChoice]
