@@ -261,30 +261,30 @@
           mFrom = n  
           mTo = n + 9  
     
-        '// # If First time round select to ovwerwrite file [Append on Subsequent passes] # 
-        If n = 1 Then  
-          OW_or_Append = "OW"  
-        Else  
-          OW_or_Append = "Append"  
-        End If  
+          '// # If First time round select to ovwerwrite file [Append on Subsequent passes] # 
+          If n = 1 Then  
+            OW_or_Append = "OW"  
+          Else  
+            OW_or_Append = "Append"  
+          End If  
     
-        '// # Set Pages to Show # 
-        session.findbyid("wnd[0]").SendvKey ("46")  
-        session.findbyid("wnd[1]/usr/txtDIS_FROM").Text = mFrom  
-        session.findbyid("wnd[1]/usr/txtDIS_TO").Text = mTo  
-        session.findbyid("wnd[1]/tbar[0]/btn[0]").press      
+          '// # Set Pages to Show # 
+          session.findbyid("wnd[0]").SendvKey ("46")  
+          session.findbyid("wnd[1]/usr/txtDIS_FROM").Text = mFrom  
+          session.findbyid("wnd[1]/usr/txtDIS_TO").Text = mTo  
+          session.findbyid("wnd[1]/tbar[0]/btn[0]").press      
     
-        '// # Download Option Open # 
-        session.findbyid("wnd[0]").SendvKey ("48")  
+          '// # Download Option Open # 
+          session.findbyid("wnd[0]").SendvKey ("48")  
     
-        '// # Select Default Format (Unconverted) and enter Save File Details # 
-        session.findbyid("wnd[1]/tbar[0]/btn[0]").press  
-        session.findbyid("wnd[1]/usr/ctxtDY_PATH").Text = "C:\temp"  
-        session.findbyid("wnd[1]/usr/ctxtDY_FILENAME").Text = "PageTest.txt"  
+          '// # Select Default Format (Unconverted) and enter Save File Details # 
+          session.findbyid("wnd[1]/tbar[0]/btn[0]").press  
+          session.findbyid("wnd[1]/usr/ctxtDY_PATH").Text = "C:\temp"  
+          session.findbyid("wnd[1]/usr/ctxtDY_FILENAME").Text = "PageTest.txt"  
     
-        '// # Press Overwrite or Append Button # 
-        If OW_or_Append = "Append" Then session.findbyid("wnd[1]/tbar[0]/btn[7]").press  
-        If OW_or_Append = "OW" Then session.findbyid("wnd[1]/tbar[0]/btn[11]").press  
+          '// # Press Overwrite or Append Button # 
+          If OW_or_Append = "Append" Then session.findbyid("wnd[1]/tbar[0]/btn[7]").press  
+          If OW_or_Append = "OW" Then session.findbyid("wnd[1]/tbar[0]/btn[11]").press  
         
         Next  
 
@@ -298,7 +298,7 @@
         Set SAPplication = Nothing  
         Set SapGuiAuto = Nothing  
 
-     End Sub  
+    End Sub  
 
 
     
