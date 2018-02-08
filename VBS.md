@@ -17,6 +17,7 @@
 [Split](#split)  
 [Terminate Process](#terminate-process)  
 [Write To File](#write-to-file)  
+[Web Use In IE](#web-use-in-ie)  
 [Use External Script as Part of Current Script](#use-external-script-as-part-of-current-script)
 
 ## Arguments  
@@ -270,3 +271,90 @@ Execute StringVar
       objResult = objShell.sendkeys("{NUMLOCK}{NUMLOCK}")  
       Wscript.Sleep (6000)  
     Loop  
+
+
+
+## Web Use In IE
+
+Ensure IE 9 is set as VBScript not supported in later versions  
+
+    <!doctype html>  
+    <html>  
+    <head>   
+    <meta http-equiv="x-ua-compatible" content="IE=9">      
+    <script Language="VBScript">  
+    
+    Sub myButton_OnClick()  
+
+        '// # Filesystem manipulation' #  
+
+        '// # On Error Goto NOT SUPPORTED #  
+        On Error Resume Next  
+        
+        if 1=0 then '// # Unused but has details of how to use Scripting.FileSystemObject #  
+            set fileSys = CreateObject("Scripting.FileSystemObject")  
+
+            fileSys.CreateTextFile "C:\temp\tempScript.txt",true '// # true forces overwrite #  
+
+            set file = fileSys.openTextFile("C:\temp\tempScript.txt", 8)  
+            file.writeline ("Writing To Local File From WebPage")  
+            set file=Nothing  
+            set filesys=Nothing  
+
+        end if  
+
+
+        '// # SHOW DATA IN <P id="PID"> #  
+        msgbox(me.document.getElementById("PID").innerHTML)  
+
+        '// # SHOW DATA IN <INPUT name="textP" value="THIS TEXT"> #  
+        msgbox(textP.value)  
+
+        '// Using SAP .........  
+        If Not IsObject(application) Then  
+            Set SapGuiAuto  = GetObject("SAPGUI")  
+            Set application = SapGuiAuto.GetScriptingEngine  
+        End If  
+
+        If Not IsObject(connection) Then  
+            Set connection = application.Children(0)  
+        End If  
+
+        If Not IsObject(session) Then  
+            Set session    = connection.Children(0)  
+        End If    
+
+        If Err.number <> 0 Then   
+            MsgBox "Error " & Err.Number & ": " & Err.Description & " Detected"  
+            Exit Sub  
+        End If        
+
+        '// Check Title is Menu Screen  
+        If session.findById("wnd[0]/titl").text <> "MENU TEXT DETAILS" Then  
+            MsgBox "SAP Must Be Logged in at the Menu Screen!"  
+            Exit Sub       
+        End If          
+
+        If connection.Children.count <> 1 Then  
+            MsgBox "Please Ensure Only ONE Session Is Open!" & vbNewLine & "SAP Must Be Logged in at the Menu Screen!"  
+            Exit Sub        
+        End If  
+
+        session.findById("wnd[0]").maximize  
+
+        '// # OPEN A T-CODE #  
+        session.findById("wnd[0]/tbar[0]/okcd").text = "A SAP T_CODE"  
+        session.findById("wnd[0]/tbar[0]/btn[0]").press  
+
+        Exit Sub      
+    
+    End Sub  
+
+    </script>  
+    </head>   
+    <Body>  
+    <p id="PID">SOME TEST TEXT</p>  
+    <input  name="textP" type="text" value="OK"></input>       
+    <button type="button" name="myButton">Run</button>  
+    </Body>  
+    </html>  
