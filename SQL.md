@@ -5,6 +5,7 @@
   * [TABLE INTO TABLE](#table-into-table)  
   * [APPEND VALUE](#append-value)  
 * [BCP SQLSERVER](#bcp-sqlserver)
+* [Backup](#backup)
 * [CASE](#case)  
 * [CREATE](#create)  
 * [CONVERT](#convert)
@@ -364,3 +365,20 @@ Remove Column
     DROP COLUMN [columnName] 
 
 
+## Backup
+
+Simple Backup (NB Can use shrink option if required).  COPY_ONLY stops it interfering with incremental backups.  
+
+    -- For Backup
+    BACKUP DATABASE [databasename] 
+    TO  DISK = 'C:\path\filename.bak' 
+    WITH  
+    COPY_ONLY , 
+    NOFORMAT, 
+    SKIP, 
+    NOREWIND, 
+    NOUNLOAD,  
+    STATS = 10
+
+    -- For Restore [Can be on different server]
+    RESTORE DATABASE [databasename] FROM DISK = 'C:\path\filename.bak'
