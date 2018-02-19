@@ -84,158 +84,187 @@ bzip2    |Compress or decompresss named file(s)
   dmesg    |Print kernel & driver messages 
   du       |Estimate file space usage
 
-e
-  echo     Display message on screen •
-  egrep    Search file(s) for match to extended expression
-  eject    Eject removable media
-  enable   Enable and disable builtin shell commands •
-  env      Environment variables
-  ethtool  Ethernet card settings
-  eval     Evaluate several commands/arguments
-  exec     Execute a command
-  exit     Exit the shell
-  expect   Automate applications accessed over a terminal
-  expand   Convert tabs to spaces
-  export   Set an environment variable
-  expr     Evaluate expressions
+## e  
+| cmd | desc |
+|-|-|
+  echo     |Display message on screen •
+  egrep    |Search file(s) for match to extended expression
+  eject    |Eject removable media
+  enable   |Enable and disable builtin shell commands •
+  env      |Environment variables
+  ethtool  |Ethernet card settings
+  eval     |Evaluate several commands/arguments
+  exec     |Execute a command
+  exit     |Exit the shell
+  expect   |Automate applications accessed over a terminal
+  expand   |Convert tabs to spaces
+  export   |Set an environment variable
+  expr     |Evaluate expressions
 
-f
-  false    Do nothing, unsuccessfully
-  fdformat Low-level format a floppy disk
-  fdisk    Partition table manipulator for Linux
-  fg       Send job to foreground 
-  fgrep    Search file(s) for lines that match a fixed string
-  file     Determine file type
-  find     Search for files that meet a desired criteria
-  fmt      Reformat paragraph text
-  fold     Wrap text to fit a specified width.
-  for      Expand words, and execute commands
-  format   Format disks or tapes
-  free     Display memory usage
-  fsck     File system consistency check and repair
-  ftp      File Transfer Protocol
-  function Define Function Macros
-  fuser    Identify/kill the process that is accessing a file
+## f  
+| cmd | desc |
+|-|-|
+  false    |Do nothing, unsuccessfully
+  fdformat |Low-level format a floppy disk
+  fdisk    |Partition table manipulator for Linux
+  fg       |Send job to foreground 
+  fgrep    |Search file(s) for lines that match a fixed string
+  file     |Determine file type
+  find     |Search for files that meet a desired criteria
+  fmt      |Reformat paragraph text
+  fold     |Wrap text to fit a specified width.
+  for      |Expand words, and execute commands
+  format   |Format disks or tapes
+  free     |Display memory usage
+  fsck     |File system consistency check and repair
+  ftp      |File Transfer Protocol
+  function |Define Function Macros
+  fuser    |Identify/kill the process that is accessing a file
 
-g
-  gawk     Find and Replace text within file(s)
-  getopts  Parse positional parameters
-  grep     Search file(s) for lines that match a given pattern
-  groupadd Add a user security group
-  groupdel Delete a group
-  groupmod Modify a group
-  groups   Print group names a user is in
-  gzip     Compress or decompress named file(s)
+## g  
+| cmd | desc |
+|-|-|
+  gawk     |Find and Replace text within file(s)
+  getopts  |Parse positional parameters
+  grep     |Search file(s) for lines that match a given pattern
+  groupadd |Add a user security group
+  groupdel |Delete a group
+  groupmod |Modify a group
+  groups   |Print group names a user is in
+  gzip     |Compress or decompress named file(s)
 
-h
-  hash     Remember full pathname of a name argument
-  head     Output the first part of file(s)
-  help     Display help for a built-in command •
-  history  Command History
-  hostname Print or set system name
-  htop     Interactive process viewer
+## h  
+| cmd | desc |
+|-|-|
+  hash     |Remember full pathname of a name argument
+  head     |Output the first part of file(s)
+  help     |Display help for a built-in command •
+  history  |Command History
+  hostname |Print or set system name
+  htop     |Interactive process viewer
 
-i
-  iconv    Convert the character set of a file
-  id       Print user and group id's
-  if       Conditionally perform a command
-  ifconfig Configure a network interface
-  ifdown   Stop a network interface 
-  ifup     Start a network interface up
-  import   Capture an X server screen and save to file
-  install  Copy files and set attributes
-  ip       Routing, devices and tunnels
+## I  
+| cmd | desc |
+|-|-|
+  iconv    |Convert the character set of a file
+  id       |Print user and group id's
+  if       |Conditionally perform a command
+  ifconfig |Configure a network interface
+  ifdown   |Stop a network interface 
+  ifup     |Start a network interface up
+  import   |Capture an X server screen and save to file
+  install  |Copy files and set attributes
+  ip       |Routing, devices and tunnels
 
-j
-  jobs     List active jobs •
-  join     Join lines on a common field
+## j  
+| cmd | desc |
+|-|-|
+  jobs     |List active jobs •
+  join     |Join lines on a common field
 
-k
-  kill     Kill a process by specifying its PID
-  killall  Kill processes by name
-l
-  less     Display output one screen at a time
-  let      Perform arithmetic on shell variables •
-  link     Create a link to a file 
-  ln       Create a symbolic link to a file
-  local    Create variables •
-  locate   Find files
-  logname  Print current login name
-  logout   Exit a login shell •
-  look     Display lines beginning with a given string
-  lpc      Line printer control program
-  lpr      Off line print
-  lprint   Print a file
-  lprintd  Abort a print job
-  lprintq  List the print queue
-  lprm     Remove jobs from the print queue
-  ls       List information about file(s)
-  lsof     List open files
+## k  
+| cmd | desc |
+|-|-|
+  kill     |Kill a process by specifying its PID
+  killall  |Kill processes by name
 
-m
-  make     Recompile a group of programs
-  man      Help manual
-  mkdir    Create new folder(s)
-  mkfifo   Make FIFOs (named pipes)
-  mkisofs  Create an hybrid ISO9660/JOLIET etc
-  mknod    Make block or character special files
-  more     Display output one screen at a time
-  most     Browse or page through a text file
-  mount    Mount a file system
-  mtools   Manipulate MS-DOS files
-  mtr      Network diagnostics (traceroute/ping)
-  mv       Move or rename files or directories
-  mmv      Mass Move and rename (files)
+## l  
+| cmd | desc |
+|-|-|
+  less     |Display output one screen at a time
+  let      |Perform arithmetic on shell variables •
+  link     |Create a link to a file 
+  ln       |Create a symbolic link to a file
+  local    |Create variables •
+  locate   |Find files
+  logname  |Print current login name
+  logout   |Exit a login shell •
+  look     |Display lines beginning with a given string
+  lpc      |Line printer control program
+  lpr      |Off line print
+  lprint   |Print a file
+  lprintd  |Abort a print job
+  lprintq  |List the print queue
+  lprm     |Remove jobs from the print queue
+  ls       |List information about file(s)
+  lsof     |List open files
 
-n
-  netstat  Networking information
-  nice     Set the priority of a command or job
-  nl       Number lines and write files
-  nohup    Run a command immune to hangups
-  notify-send  Send desktop notifications
-  nslookup Query Internet name servers interactively
+## m  
+| cmd | desc |
+|-|-|
+  make     |Recompile a group of programs
+  man      |Help manual
+  mkdir    |Create new folder(s)
+  mkfifo   |Make FIFOs (named pipes)
+  mkisofs  |Create an hybrid ISO9660/JOLIET etc
+  mknod    |Make block or character special files
+  more     |Display output one screen at a time
+  most     |Browse or page through a text file
+  mount    |Mount a file system
+  mtools   |Manipulate MS-DOS files
+  mtr      |Network diagnostics (traceroute/ping)
+  mv       |Move or rename files or directories
+  mmv      |Mass Move and rename (files)
 
-o
-  open     Open a file in its default application
-  op       Operator access 
+## n  
+| cmd | desc |
+|-|-|
+  netstat  |Networking information
+  nice     |Set the priority of a command or job
+  nl       |Number lines and write files
+  nohup    |Run a command immune to hangups
+  notify-send  |Send desktop notifications
+  nslookup Query |Internet name servers interactively
 
-p
-  passwd   Modify a user password
-  paste    Merge lines of files
-  pathchk  Check file name portability
-  ping     Test a network connection
-  pkill    Kill processes by a full or partial name.
-  popd     Restore previous value of the current directory
-  pr       Prepare files for printing
-  printcap Printer capability database
-  printenv Print environment variables
-  printf   Format and print data •
-  ps       Process status
-  pushd    Save and then change the current directory
-  pv       Monitor the progress of data through a pipe 
-  pwd      Print Working Directory
+## o  
+| cmd | desc |
+|-|-|
+  open     |Open a file in its default application
+  op       |Operator access 
 
-q
-  quota    Display disk usage and limits
-  quotacheck Scan a file system for disk usage
-  quotactl Set disk quotas
+## p  
+| cmd | desc |
+|-|-|
+  passwd   |Modify a user password
+  paste    |Merge lines of files
+  pathchk  |Check file name portability
+  ping     |Test a network connection
+  pkill    |Kill processes by a full or partial name.
+  popd     |Restore previous value of the current directory
+  pr       |Prepare files for printing
+  printcap |Printer capability database
+  printenv |Print environment variables
+  printf   |Format and print data •
+  ps       |Process status
+  pushd    |Save and then change the current directory
+  pv       |Monitor the progress of data through a pipe 
+  pwd      |Print Working Directory
 
-r
-  ram      ram disk device
-  rar      Archive files with compression
-  rcp      Copy files between two machines
-  read     Read a line from standard input •
-  readarray Read from stdin into an array variable •
-  readonly Mark variables/functions as readonly
-  reboot   Reboot the system
-  rename   Rename files
-  renice   Alter priority of running processes 
-  remsync  Synchronize remote files via email
-  return   Exit a shell function
-  rev      Reverse lines of a file
-  rm       Remove files
-  rmdir    Remove folder(s)
-  rsync    Remote file copy (Synchronize file trees)
+## q  
+| cmd | desc |
+|-|-|
+  quota    |Display disk usage and limits
+  quotacheck |Scan a file system for disk usage
+  quotactl |Set disk quotas
+
+## r  
+| cmd | desc |
+|-|-|
+  ram      |ram disk device
+  rar      |Archive files with compression
+  rcp      |Copy files between two machines
+  read     |Read a line from standard input •
+  readarray |Read from stdin into an array variable •
+  readonly |Mark variables/functions as readonly
+  reboot   |Reboot the system
+  rename   |Rename files
+  renice   |Alter priority of running processes 
+  remsync  |Synchronize remote files via email
+  return   |Exit a shell function
+  rev      |Reverse lines of a file
+  rm       |Remove files
+  rmdir    |Remove folder(s)
+  rsync    |Remote file copy (Synchronize file trees)
 
 s
   screen   Multiplex terminal, run remote shells via ssh
