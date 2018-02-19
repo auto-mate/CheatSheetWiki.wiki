@@ -1,16 +1,12 @@
 # Welcome to the CheatSheetWiki Menu Page
 
-|Menu|Choices|
+| Language | Menu |
 |-|-|
-[CMD](CMD)
-[CSS](CSS)
-[HTML](HTML)
-[JavaScript](JavaScript)
-[JQuery](JQuery)
-[PHP](PHP)
-[Python](Python)
-[Powershell](Powershell)
-[SQL](SQL)
+[Bash](Bash)|[CMD](CMD)
+[CSS](CSS)|[HTML](HTML)
+[JavaScript](JavaScript)|[JQuery](JQuery)
+[PHP](PHP)|[Python](Python)
+[Powershell](Powershell)|[SQL](SQL)
 [VB VBA](VBA)|[VBS](VBS)
 
 
