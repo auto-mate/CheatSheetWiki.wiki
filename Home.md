@@ -3,11 +3,12 @@
 | Language | Menu |
 |-|-|
 [Bash](Bash)|[CMD](CMD)
-[CSS](CSS)|[HTML](HTML)
-[JavaScript](JavaScript)|[JQuery](JQuery)
-[PHP](PHP)|[Python](Python)
-[Powershell](Powershell)|[SQL](SQL)
-[VB VBA](VBA)|[VBS](VBS)
+[CSS](CSS)|[GIT](GIT)
+[HTML](HTML)|[JavaScript](JavaScript)
+[JQuery](JQuery)|[PHP](PHP)
+[Python](Python)|[Powershell](Powershell)
+[SQL](SQL)|[VB VBA](VBA)
+|[VBS](VBS)
 
 
 NB Windows Search Examples...
