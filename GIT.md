@@ -41,10 +41,13 @@ NB change from ~0 to ~1 for one version back etc...
 
     git add -n .
 
-then add
+then add if required
 
     git add  .
 
+and commit if required
+
+    git commit  -m "Second_Commit_New_HEAD"  
 
 ### extract an old commit file in windows CMD
 
