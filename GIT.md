@@ -1,7 +1,7 @@
 # GIT
-[show a commit file in windows CMD](show_a_commit_file_in_windows_cmd)
+*[show a commit file in windows CMD](#show-a-commit-file-in-windows-cmd)
 
-## show a commit file in windows CMD
+### show a commit file in windows CMD
 
 from git directory
 
