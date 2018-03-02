@@ -47,6 +47,7 @@ from git directory
     git show HEAD~0:"Filename"  
 
 NB change from ~0 to ~1 for one version back etc...
+NB in "Bash" shows file contents in CMD shows comments and info
 
 ### show changed files
 
@@ -69,10 +70,10 @@ NB change from ~0 to ~1 for one version back etc...
 
 ### show diff
 
-   git diff --name-only Head~2 Head~3
+    git diff --name-only Head~2 Head~3
 
 Or
 
-   git diff  Head~2 Head~3
+    git diff  Head~2 Head~3
 
 for detail
