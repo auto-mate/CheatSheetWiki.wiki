@@ -1,7 +1,7 @@
 # GIT
-[start new repository in directory](#start-new-repository-in-directory)
-[show a commit file in windows CMD](#show-a-commit-file-in-windows-cmd)
-[extract an old commit file in windows CMD](#extract-an-old-commit-file-in-windows-cmd)
+* [start new repository in directory](#start-new-repository-in-directory)
+* [show a commit file in windows CMD](#show-a-commit-file-in-windows-cmd)
+* [extract an old commit file in windows CMD](#extract-an-old-commit-file-in-windows-cmd)
 
 ### start new repository in directory
 
