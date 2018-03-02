@@ -1,9 +1,11 @@
 # GIT
+
 * [status](#status)
 * [start new repository in directory](#start-new-repository-in-directory)
 * [add files pre commit](#add-files-pre-commit)
 * [commit](#commit) 
 * [show changed files](#show-changed-files)
+* [show diff](#show-diff)
 * [show a commit file in windows CMD](#show-a-commit-file-in-windows-cmd)
 * [extract an old commit file in windows CMD](#extract-an-old-commit-file-in-windows-cmd)
 
@@ -63,3 +65,14 @@ and commit if required
     git checkout Head~0 -- "Test Get"
 
 NB change from ~0 to ~1 for one version back etc...
+
+
+### show diff
+
+   git diff --name-only Head~2 Head~3
+
+Or
+
+   git diff  Head~2 Head~3
+
+for detail
