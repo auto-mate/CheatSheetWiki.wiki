@@ -1,10 +1,19 @@
 # GIT
+* [status](#status)
 * [start new repository in directory](#start-new-repository-in-directory)
 * [add files pre commit](#add-files-pre-commit)
 * [commit](#commit) 
 * [show changed files](#show-changed-files)
 * [show a commit file in windows CMD](#show-a-commit-file-in-windows-cmd)
 * [extract an old commit file in windows CMD](#extract-an-old-commit-file-in-windows-cmd)
+
+
+### status
+
+show any required add or commit
+details on recovering pre changed file
+
+    git status 
 
 ### start new repository in directory
 
