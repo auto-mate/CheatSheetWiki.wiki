@@ -1,5 +1,8 @@
 # GIT
 * [start new repository in directory](#start-new-repository-in-directory)
+* [add files pre commit](#add-files-pre-commit)
+* [commit](#commit) 
+* [show changed files](#show-changed-files)
 * [show a commit file in windows CMD](#show-a-commit-file-in-windows-cmd)
 * [extract an old commit file in windows CMD](#extract-an-old-commit-file-in-windows-cmd)
 
@@ -8,6 +11,23 @@
 in selected directory run
 
     git init
+### add files pre commit
+
+from git directory
+
+    git add .
+
+for ALL files or 
+
+    git add <filename>   
+
+for single file
+
+### commit
+
+e.g. an original commit
+
+    git commit  -m "Original_Commit_or_Original_HEAD"
 
 ### show a commit file in windows CMD
 
@@ -16,6 +36,15 @@ from git directory
     git show HEAD~0:"Filename"  
 
 NB change from ~0 to ~1 for one version back etc...
+
+### show changed files
+
+    git add -n .
+
+then add
+
+    git add  .
+
 
 ### extract an old commit file in windows CMD
 
