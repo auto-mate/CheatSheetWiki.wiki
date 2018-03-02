@@ -5,6 +5,6 @@
 
 from git directory
 
-    git show HEAD~0:"Filename"
+    git show HEAD~0:"Filename"  
 
 NB change from ~0 to ~1 for one version back etc...
