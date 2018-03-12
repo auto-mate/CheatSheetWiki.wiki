@@ -3,6 +3,7 @@
 [Arrays](#arrays)  
 [Cookies](#cookies)  
 [Dates](#dates)  
+[Documentor](#documentor.php)
 [Functions and Globals](#functions-and-globals)  
 [If and $_GET](#if-and-_get)  
 [Include Once](#include-once)  
