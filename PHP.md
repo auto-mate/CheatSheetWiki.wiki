@@ -254,3 +254,184 @@ Read
     echo $_COOKIE["nameOfCookie"];  
 
 
+<?php
+
+$fileDir=getcwd();
+$filelistphp=glob('*.php');
+$filelistjs=glob('*.js');
+$filelistsql=glob('*.sql');
+$filelist=array();
+
+array_push($filelist,$filelistphp);
+array_push($filelist,$filelistsql);
+array_push($filelist,$filelistsql);
+
+foreach($filelist as $fa){
+    foreach($fa as $fname){
+        $fc=file_get_contents($fname);
+        if ($fname != "Document.php") {
+            $docout = ripComment($fc,$fname);
+        }
+        //echo $fname;
+        //echo "<xmp>".$fc."</xmp>";
+        //echo "..A<br>";
+    }
+}
+
+
+function ripComment($fc,$fname) {
+    
+    $fcLine=explode(PHP_EOL,$fc);
+    
+    $out = template();
+    
+    $flinks = '';
+    $multilineFlag = false;
+    $replacements = array();
+    $linksflag = false;
+    $versionflag = false;
+
+    foreach($fcLine as $line) {
+    
+        $str_start=0;
+        $hiidencomment = false;    
+        $printFlag = false;
+        
+        if (substr(trim($line),0,9) == "#@links={") 
+        {
+                $linksflag = true;
+        }
+                
+        if (substr(trim($line),0,2) == "//" )
+        {
+            $printFlag = true;
+            $str_start = 2;
+        }    
+        
+        if (substr(trim($line),0,3) == "///")
+        {$hiidencomment = true;}
+
+        if (substr(trim($line),0,2) == "/*")
+        {
+            $printFlag = true;
+            $multilineFlag = true;
+            $str_start = 2;
+        }
+           
+        if (substr(trim($line),0,2) == "*/")
+        {
+            $printFlag = false;
+            $multilineFlag = false;
+            $str_start = 2;
+        }
+
+        if (($multilineFlag == true || 
+            $printFlag == true)     &&
+            $hiidencomment == false) {
+                
+            if (substr(trim($line),0,1) == "@" )  {
+                $atArray = explode("=",trim($line));
+                array_push($replacements,$atArray); 
+            }
+            elseif ($linksflag == true) {
+                $flinks  = $flinks . trim(substr($line,$str_start,1000));
+            }
+            else {
+                $out = $out . trim(substr($line,$str_start,1000))."<BR>";
+            }
+        
+        
+        
+        
+        }
+
+        if (substr(trim($line),0,8) == "}#@links") 
+        {
+            $linksflag = false;
+        }
+
+    }
+    foreach($replacements as $replacement) {
+        $out=str_replace($replacement[0],$replacement[1],$out);
+    }
+    echo "<h2><u>".$fname."</u></h2>";
+    echo "";
+    $flinks = tidyflinks($flinks);
+    $out= str_replace('@#links',$flinks,$out);
+    echo $out;
+    ///print_r($replacements);
+
+}
+
+
+function template() {
+    $outF =        "<table style=\"border:solid;\">
+                        <tr style=\"border:solid;\"><th style=\"border:solid;\">Author</th><th style=\"border:solid;\">Date</th><th style=\"border:solid;\">Description</th></tr>
+                        <tr><td>@author</td><td>@date</td><td>@procdesc</td></tr>
+                    </table>
+                    <br>
+                    <br>
+                    <h2>Links</h2>
+                    <table style=\"border:solid;\">
+                    <tr style=\"border:solid;\"><th style=\"border:solid;\">Source</th><th style=\"border:solid;\">From</th><th style=\"border:solid;\">To</th><th style=\"border:solid;\">Detils</th></tr></tr>
+                    @#links
+                    </table>
+                    ";
+    return $outF;
+}
+
+function tidyflinks($flinks) {
+    $flinks=str_replace('#@links={','<tr><td>', $flinks);
+    $flinks=str_replace(',','</td><td>', $flinks);;
+    $flinks=str_replace('}#@links','</td></tr>', $flinks);
+    return $flinks;    
+}
+
+///print_r($filelistphp);echo"..1<br>";
+///print_r($filelistsql);echo"..2<br>";
+///print_r($filelistjs);echo"..3<br>";
+///print_r($filelist);echo "..4<br>";
+///echo $fileDir;
+
+?>
+
+
+<?php    
+
+/*
+///Hidden Comment
+@author=AM
+@date=10/03/2018
+@procdesc=Set Up SQL Links
+/// 4 col version date author desc
+#@version={
+ version 1.0,
+ 10/03/2017,
+ AM,
+ Initial File Release
+}#@version
+#@version={
+ version 1.1,
+ 10/03/2017,
+ AM,
+ Minor Change,
+}#@version
+
+/// 4 col  LinkTo(file etc)  From(y/n) To(y/n)  Desc 
+#@links={
+ SQL2014,
+ Y,
+ Y,
+ Main Database Reuseable Connection
+}#@links
+
+#@links={
+ Table Test,
+ Y,
+ Y,
+ Main Database Table in SQL2014 
+}#@links
+
+*/
+
+//Documented Comment
