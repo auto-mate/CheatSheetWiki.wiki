@@ -254,6 +254,72 @@ Read
     echo $_COOKIE["nameOfCookie"];  
 
 
+##############################################################################################
+if (isset($_GET['adddir']))
+  {$addOK = true;} else {$addOK = false;}
+
+$path = getcwd();
+
+$objects = new RecursiveIteratorIterator(new RecursiveDirectoryIterator($path), RecursiveIteratorIterator::SELF_FIRST);
+foreach($objects as $name => $object){    
+  if (strlen($name)>4) 
+  {
+    if (substr($name,strlen($name)-4,4)=='.php' ||
+        substr($name,strlen($name)-3,3)=='.js'  ||
+        substr($name,strlen($name)-3,3)=='.sql')
+    {
+      echo "<a href=\"#$name\">$name</a>"."<BR>";
+      
+    }
+  }
+}
+
+if ($addOK == true) {
+
+  //NB ?adddir= as C:\dir1\dir2
+  $path = $_GET['adddir'];
+
+  $objects = new RecursiveIteratorIterator(new RecursiveDirectoryIterator($path), RecursiveIteratorIterator::SELF_FIRST);
+  foreach($objects as $name => $object){    
+    if (strlen($name)>4) 
+    {
+      if (substr($name,strlen($name)-4,4)=='.php' ||
+          substr($name,strlen($name)-4,4)=='.bat' ||
+          substr($name,strlen($name)-4,4)=='.vbs' ||
+          substr($name,strlen($name)-3,3)=='.js'  ||
+          substr($name,strlen($name)-3,3)=='.sql')
+      {
+        echo "<a href=\"#$name\">$name</a>"."<BR>";
+        
+      }
+    }
+  }
+
+}
+
+
+$path = getcwd();
+
+$objects = new RecursiveIteratorIterator(new RecursiveDirectoryIterator($path), RecursiveIteratorIterator::SELF_FIRST);
+foreach($objects as $name => $object){    
+  if (strlen($name)>4) 
+  {
+    if (substr($name,strlen($name)-4,4)=='.php' ||
+        substr($name,strlen($name)-3,3)=='.js'  ||
+        substr($name,strlen($name)-3,3)=='.sql')
+    {
+      echo "<p id=\"$name\">$name</p>"."<BR>";
+      
+    }
+  }
+}
+
+##############################################################################################
+
+
+
+
+
 <?php
 
 $fileDir=getcwd();
