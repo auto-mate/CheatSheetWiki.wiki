@@ -254,250 +254,250 @@ Read
     echo $_COOKIE["nameOfCookie"];  
 
 
-##############################################################################################
-if (isset($_GET['adddir']))
-  {$addOK = true;} else {$addOK = false;}
 
-$path = getcwd();
+## Documentor.php
 
-$objects = new RecursiveIteratorIterator(new RecursiveDirectoryIterator($path), RecursiveIteratorIterator::SELF_FIRST);
-foreach($objects as $name => $object){    
-  if (strlen($name)>4) 
-  {
-    if (substr($name,strlen($name)-4,4)=='.php' ||
-        substr($name,strlen($name)-3,3)=='.js'  ||
-        substr($name,strlen($name)-3,3)=='.sql')
-    {
-      echo "<a href=\"#$name\">$name</a>"."<BR>";
-      
-    }
-  }
-}
+    <?php
 
-if ($addOK == true) {
+    $root='C:\inetpub\wwwroot';
 
-  //NB ?adddir= as C:\dir1\dir2
-  $path = $_GET['adddir'];
+    echoHeader($root);
+    recglob($root,'list');
+    recglob($root,'report');
+    echo "</div></body></html>";
 
-  $objects = new RecursiveIteratorIterator(new RecursiveDirectoryIterator($path), RecursiveIteratorIterator::SELF_FIRST);
-  foreach($objects as $name => $object){    
-    if (strlen($name)>4) 
-    {
-      if (substr($name,strlen($name)-4,4)=='.php' ||
-          substr($name,strlen($name)-4,4)=='.bat' ||
-          substr($name,strlen($name)-4,4)=='.vbs' ||
-          substr($name,strlen($name)-3,3)=='.js'  ||
-          substr($name,strlen($name)-3,3)=='.sql')
-      {
-        echo "<a href=\"#$name\">$name</a>"."<BR>";
+    function recglob($path,$listORreport) {
         
-      }
-    }
-  }
+        if ($listORreport != "list" && $listORreport != "report" ) {$listORreport='list';}
 
-}
-
-
-$path = getcwd();
-
-$objects = new RecursiveIteratorIterator(new RecursiveDirectoryIterator($path), RecursiveIteratorIterator::SELF_FIRST);
-foreach($objects as $name => $object){    
-  if (strlen($name)>4) 
-  {
-    if (substr($name,strlen($name)-4,4)=='.php' ||
-        substr($name,strlen($name)-3,3)=='.js'  ||
-        substr($name,strlen($name)-3,3)=='.sql')
-    {
-      echo "<p id=\"$name\">$name</p>"."<BR>";
-      
-    }
-  }
-}
-
-##############################################################################################
-
-
-
-
-
-<?php
-
-$fileDir=getcwd();
-$filelistphp=glob('*.php');
-$filelistjs=glob('*.js');
-$filelistsql=glob('*.sql');
-$filelist=array();
-
-array_push($filelist,$filelistphp);
-array_push($filelist,$filelistsql);
-array_push($filelist,$filelistsql);
-
-foreach($filelist as $fa){
-    foreach($fa as $fname){
-        $fc=file_get_contents($fname);
-        if ($fname != "Document.php") {
-            $docout = ripComment($fc,$fname);
-        }
-        //echo $fname;
-        //echo "<xmp>".$fc."</xmp>";
-        //echo "..A<br>";
-    }
-}
-
-
-function ripComment($fc,$fname) {
-    
-    $fcLine=explode(PHP_EOL,$fc);
-    
-    $out = template();
-    
-    $flinks = '';
-    $multilineFlag = false;
-    $replacements = array();
-    $linksflag = false;
-    $versionflag = false;
-
-    foreach($fcLine as $line) {
-    
-        $str_start=0;
-        $hiidencomment = false;    
-        $printFlag = false;
+        $x=glob($path);
         
-        if (substr(trim($line),0,9) == "#@links={") 
+        foreach($x as $link)
         {
-                $linksflag = true;
+            
+            if (is_dir($link)) 
+            {
+                recglob($link . "\*",$listORreport);
+            }
+            else 
+            {
+                if ((substr($link, -3) == 'php'    ||
+                substr($link, -3) == 'htm'    ||
+                substr($link, -4) == 'html')  &&
+                substr($link,-12) != 'Document.php')
+            {
+                if ($listORreport == "list")
+                {
+                    echo "<a href=\"#$link\">$link</a><br>";
+                }
+                else
+                {
+                    ripComment(file_get_contents($link) ,$link);
+                }
+            }
+            }
         }
-                
-        if (substr(trim($line),0,2) == "//" )
-        {
-            $printFlag = true;
-            $str_start = 2;
-        }    
-        
-        if (substr(trim($line),0,3) == "///")
-        {$hiidencomment = true;}
+    }
 
-        if (substr(trim($line),0,2) == "/*")
-        {
-            $printFlag = true;
-            $multilineFlag = true;
-            $str_start = 2;
-        }
-           
-        if (substr(trim($line),0,2) == "*/")
-        {
+
+    function ripComment($fc,$fname) {
+        
+        $fcLine=explode(PHP_EOL,$fc);
+        
+        $out = template();
+        
+        $flinks = '';
+        $version='';
+        $multilineFlag = false;
+        $replacements = array();
+        $linksflag = false;
+        $versionflag = false;
+
+        foreach($fcLine as $line) {
+        
+            $str_start=0;
+            $hiidencomment = false;    
             $printFlag = false;
-            $multilineFlag = false;
-            $str_start = 2;
-        }
+            
+            if (substr(trim($line),0,9) == "#@links={") 
+            {
+                    $linksflag = true;
+            }
+            if (substr(trim($line),0,11) == "#@version={") 
+            {
+                    $versionflag = true;
+            } 
+            
+            if (substr(trim($line),0,2) == "//" )
+            {
+                $printFlag = true;
+                $str_start = 2;
+            }    
+            
+            if (substr(trim($line),0,3) == "///")
+            {$hiidencomment = true;}
 
-        if (($multilineFlag == true || 
-            $printFlag == true)     &&
-            $hiidencomment == false) {
-                
-            if (substr(trim($line),0,1) == "@" )  {
-                $atArray = explode("=",trim($line));
-                array_push($replacements,$atArray); 
+            if (substr(trim($line),0,2) == "/*")
+            {
+                $printFlag = true;
+                $multilineFlag = true;
+                $str_start = 2;
             }
-            elseif ($linksflag == true) {
-                $flinks  = $flinks . trim(substr($line,$str_start,1000));
+            
+            if (substr(trim($line),0,2) == "*/")
+            {
+                $printFlag = false;
+                $multilineFlag = false;
+                $str_start = 2;
             }
-            else {
-                $out = $out . trim(substr($line,$str_start,1000))."<BR>";
-            }
-        
-        
-        
-        
-        }
 
-        if (substr(trim($line),0,8) == "}#@links") 
-        {
-            $linksflag = false;
+            if (($multilineFlag == true || 
+                $printFlag == true)     &&
+                $hiidencomment == false) {
+                    
+                if (substr(trim($line),0,1) == "@" )  {
+                    $atArray = explode("=",trim($line));
+                    array_push($replacements,$atArray); 
+                }
+                elseif ($linksflag == true) {
+                    $flinks  = $flinks . trim(substr($line,$str_start,1000));
+                }
+                elseif ($versionflag == true) {
+                    $version  = $version . trim(substr($line,$str_start,1000));
+                }
+                else {
+                    $out = $out ."<p>". trim(substr($line,$str_start,1000))."</p>";
+                }
+            }
+
+            if (substr(trim($line),0,8) == "}#@links") 
+            {
+                $linksflag = false;
+            }
+
+            if (substr(trim($line),0,10) == "}#@version") 
+            {
+                $versionflag = false;
+            }
+
         }
+        foreach($replacements as $replacement) {
+            $out=str_replace($replacement[0],$replacement[1],$out);
+        }
+        echo "<h2 id=\"$fname\"><u>".$fname."</u></h2>";
+        echo "";
+        $flinks  = tidyflinks($flinks);
+        $version = tidyversion($version);
+        $out= str_replace('@#links',$flinks,$out);
+        $out= str_replace('@#version',$version,$out);
+        echo $out;
+        ///print_r($replacements);
 
     }
-    foreach($replacements as $replacement) {
-        $out=str_replace($replacement[0],$replacement[1],$out);
+
+
+    function template() {
+        $outF =        
+        "
+        <h2>Details</h2> 
+        <table class=\"table table-striped\">
+        <tr><th>Author</th><th>Date</th><th>Description</th></tr>
+        <tr><td>@author</td><td>@date</td><td>@procdesc</td></tr>
+        </table>
+        <br>
+        <h2>Links</h2>
+        <table class=\"table table-striped\">
+            <tr><th>Source</th><th>From</th><th>To</th><th>Details</th></tr>
+            @#links
+        </table>
+        <br>
+        <h2>Version Info</h2>
+        <table class=\"table table-striped\">
+            <tr><th>Version</th><th>Date</th><th>By</th><th>Comment</th></tr></tr>
+            @#version
+        </table>
+        <br>";
+        return $outF;
     }
-    echo "<h2><u>".$fname."</u></h2>";
-    echo "";
-    $flinks = tidyflinks($flinks);
-    $out= str_replace('@#links',$flinks,$out);
-    echo $out;
-    ///print_r($replacements);
 
-}
+    function tidyflinks($flinks) {
+        $flinks=str_replace('#@links={','<tr><td>', $flinks);
+        $flinks=str_replace(',','</td><td>', $flinks);
+        $flinks=str_replace('}#@links','</td></tr>', $flinks);
+        return $flinks;    
+    }
 
-
-function template() {
-    $outF =        "<table style=\"border:solid;\">
-                        <tr style=\"border:solid;\"><th style=\"border:solid;\">Author</th><th style=\"border:solid;\">Date</th><th style=\"border:solid;\">Description</th></tr>
-                        <tr><td>@author</td><td>@date</td><td>@procdesc</td></tr>
-                    </table>
-                    <br>
-                    <br>
-                    <h2>Links</h2>
-                    <table style=\"border:solid;\">
-                    <tr style=\"border:solid;\"><th style=\"border:solid;\">Source</th><th style=\"border:solid;\">From</th><th style=\"border:solid;\">To</th><th style=\"border:solid;\">Detils</th></tr></tr>
-                    @#links
-                    </table>
-                    ";
-    return $outF;
-}
-
-function tidyflinks($flinks) {
-    $flinks=str_replace('#@links={','<tr><td>', $flinks);
-    $flinks=str_replace(',','</td><td>', $flinks);;
-    $flinks=str_replace('}#@links','</td></tr>', $flinks);
-    return $flinks;    
-}
-
-///print_r($filelistphp);echo"..1<br>";
-///print_r($filelistsql);echo"..2<br>";
-///print_r($filelistjs);echo"..3<br>";
-///print_r($filelist);echo "..4<br>";
-///echo $fileDir;
-
-?>
+    function tidyversion($version) {
+        $version=str_replace('#@version={','<tr><td>', $version);
+        $version=str_replace(',','</td><td>', $version);
+        $version=str_replace('}#@version','</td></tr>', $version);
+        return $version;    
+    }
 
 
-<?php    
+    function echoHeader($root)
+    {
+        echo "<!doctype html>";
+        echo "<head>
+            <!-- Latest compiled and minified CSS -->
+            <link rel=\"stylesheet\" href=\"https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css\">
+        
+            <!-- jQuery library -->
+            <script src=\"https://ajax.googleapis.com/ajax/libs/jquery/3.3.1/jquery.min.js\"></script>
+        
+            <!-- Latest compiled JavaScript -->
+            <script src=\"https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js\"></script>
+            </head>";
+        echo "<body>
+            <div style=\"margin-left:5%;margin-right:5%;\">";
+        echo "<h2>Documentor For <i>$root</i></h2>";
+        echo "<h3>File List</h3>";
+    }
 
-/*
-///Hidden Comment
-@author=AM
-@date=10/03/2018
-@procdesc=Set Up SQL Links
-/// 4 col version date author desc
-#@version={
- version 1.0,
- 10/03/2017,
- AM,
- Initial File Release
-}#@version
-#@version={
- version 1.1,
- 10/03/2017,
- AM,
- Minor Change,
-}#@version
+    ?>
 
-/// 4 col  LinkTo(file etc)  From(y/n) To(y/n)  Desc 
-#@links={
- SQL2014,
- Y,
- Y,
- Main Database Reuseable Connection
-}#@links
+    /* SAMPLE TEXT FOR DOCUMENTATION*/
 
-#@links={
- Table Test,
- Y,
- Y,
- Main Database Table in SQL2014 
-}#@links
+    <?php    
 
-*/
+    /*
+    ///Hidden Comment
+    @author=AM
+    @date=10/03/2018
+    @procdesc=Set Up SQL Links
+    /// 4 col version date author desc
+    #@version={
+     version 1.0,
+     10/03/2017,
+     AM,
+     Initial File Release
+    }#@version
+    #@version={
+     version 1.1,
+     10/03/2017,
+     AM,
+     Minor Change,
+    }#@version
 
-//Documented Comment
+    /// 4 col  LinkTo(file etc)  From(y/n) To(y/n)  Desc 
+    #@links={
+     SQL2014,
+     Y,
+     Y,
+     Main Database Reuseable Connection
+    }#@links
+
+    #@links={
+     Table Test,
+     Y,
+     Y,
+     Main Database Table in SQL2014 
+    }#@links
+
+    */
+
+    // <h3>Documented Comment</h3>
+    // <span style="color:blue;">Comment Detail</span>
+    // <h3>2nd Documented Comment</h3>
+    // <span style="color:blue;">2nd Comment Detail</span>
+
