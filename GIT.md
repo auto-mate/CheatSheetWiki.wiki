@@ -84,7 +84,7 @@ for detail
 
 #### git SET UP
 
-    1. Make Locations  
+    1. Make 3 Folders Suggested Names  
      a, Creator  
      b, Archive  
      c, Helper  
@@ -94,68 +94,68 @@ for detail
 
 #### ADD FILES TO CREATOR FOLDER and record in GIT
 
-    4. in Creator make something e.g. new text file  
+    4. in folder Creator make something e.g. new text file  
     5. in cmd/bash cd into folder Creator run "git add ."  
     6. in cmd/bash cd into folder Creator run "git commit -m "some message text" "  
 
-TELL GIT IN CREATOR FOLDER TO USE ARCHIVE FOLDER AS A REMOTE MASTER
-=================================================================== 
-7. in cmd/bash folder Creator "git remote add "NameForArchive" pathTo/Archive"
-8. "git push --set-upstream OurArchive master"
+#### TELL GIT IN CREATOR FOLDER TO USE ARCHIVE FOLDER AS A REMOTE MASTER
 
-LOAD CURRENT DATA FROM ARCHIVE TO OUR HELPER LOCATION
-=====================================================
-9. in cmd/bash folder Helper "git pull pathTo/Archive" 
+    7. in cmd/bash folder Creator "git remote add "NameForArchive" pathTo/Archive"  
+    8. "git push --set-upstream OurArchive master"  
 
-HELPER EDITS FILE
-=================
-10.Write something in pulled in text file in HELPER folder
+#### LOAD CURRENT DATA FROM ARCHIVE TO OUR HELPER LOCATION
 
-CREATOR ADDS NEW FILE
-=====================
-11.Add new file in CREATOR folder.
+    9. in cmd/bash folder Helper "git pull pathTo/Archive"   
 
-HELPER and CREATOR Commit
-=========================
-12. in cmd/bash cd into folder Creator run "git add ." (same in folder HELPER)
-13. in cmd/bash cd into folder Creator run "git commit -m "some message text" " (same in folder HELPER)
+#### HELPER EDITS FILE
+
+    10.Write something in pulled in text file in HELPER folder  
+
+#### CREATOR ADDS NEW FILE
+
+    11.Add new file in CREATOR folder.  
+
+#### HELPER and CREATOR Commit
+
+    12. in cmd/bash cd into folder Creator run "git add ." (same in folder HELPER)  
+    13. in cmd/bash cd into folder Creator run "git commit -m "some message text" " (same in folder HELPER)  
 
 
-TRY PUSH FROM HELPER
-====================
-14. Ensure you run "git remote add "NameForArchive" pathTo/Archive" in folder HELPER
-15. Run "git push --set-upstream OurArchive master"
+#### TRY PUSH FROM HELPER
 
-TRY PUSH FROM CREATOR FOLDER
-============================
-16. "git push" [rejects as out of date]
-17. try "git pull" [goes into vim] type ": for command f1 help :w to save :q to quit"
-18. "git push" now updates into OurArchive
+    14. Ensure you run "git remote add "NameForArchive" pathTo/Archive" in folder HELPER  
+    15. Run "git push --set-upstream OurArchive master"  
 
-HELPER OUT OF DATE - FIX
-========================
-19. try "git pull"
+#### TRY PUSH FROM CREATOR FOLDER
 
-CHECK BRANCH IN HELPER
-======================
-20. type "git branch" 
+    16. "git push" [rejects as out of date]  
+    17. try "git pull" [goes into vim] type ": for command f1 help :w to save :q to quit"  
+    18. "git push" now updates into OurArchive  
 
-NEW BRANCH IN HELPER
-====================
-21. type "git branch "dev"" makes a new dev branch
+#### HELPER OUT OF DATE - FIX
 
-SWITCH BRANCH IN HELPER
-=======================
-21. type "git checkout "dev"" changes to dev branch
+    19. try "git pull"  
 
-UPDATE BRANCH IN HELPER
-=======================
-22. make a new file and type "git add ." followed by "git commit -m "updadeDevMessage""
+#### CHECK BRANCH IN HELPER
 
-SEND BRANCH TO ARCHIVE
-======================
-23. "git push -u OurArchive "dev".  Pushes the branch NB -u IS THE SAME AS --set-upstream
+    20. type "git branch"   
 
-GET BRANCH DEV FROM ARCHIVE [remote name OurArchive]
-====================================================
-24 In CREATOR run "git pull OurArchive dev" [should work with just git pull but might not be visible in git-branch??]
+#### NEW BRANCH IN HELPER
+
+    21. type "git branch "dev"" makes a new dev branch  
+
+#### SWITCH BRANCH IN HELPER
+
+    21. type "git checkout "dev"" changes to dev branch  
+
+#### UPDATE BRANCH IN HELPER
+
+    22. make a new file and type "git add ." followed by "git commit -m "updadeDevMessage""  
+
+#### SEND BRANCH TO ARCHIVE
+
+    23. "git push -u OurArchive "dev".  Pushes the branch NB -u IS THE SAME AS --set-upstream  
+
+#### GET BRANCH DEV FROM ARCHIVE [remote name OurArchive]
+
+    24 In CREATOR run "git pull OurArchive dev" [should work with just git pull but might not be visible in git-branch??]  
