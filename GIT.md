@@ -6,6 +6,7 @@
 * [commit](#commit) 
 * [show changed files](#show-changed-files)
 * [show diff](#show-diff)
+* [make actual files (working copy) reflect a branch](#make-actual-files-(working-copy)-reflect-a-branch)
 * [show a commit file in windows CMD](#show-a-commit-file-in-windows-cmd)
 * [extract an old commit file in windows CMD](#extract-an-old-commit-file-in-windows-cmd)
 * [shared network walkthrough](#shared-network-walkthrough)
@@ -159,3 +160,9 @@ for detail
 #### GET BRANCH DEV FROM ARCHIVE [remote name OurArchive]
 
     24 In CREATOR run "git pull OurArchive dev" [should work with just git pull but might not be visible in git-branch??]  
+
+
+### make actual files (working copy) reflect a branch
+
+    use "git branch" to show branches  
+    use "git checkout branchName" to make actual files reflect repository content for the selected branch  
