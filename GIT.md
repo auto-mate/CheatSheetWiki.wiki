@@ -6,7 +6,7 @@
 * [commit](#commit) 
 * [show changed files](#show-changed-files)
 * [show diff](#show-diff)
-* [make actual files (working copy) reflect a branch](#make-actual-files-(working-copy)-reflect-a-branch)
+* [make actual files or the working copy reflect a branch](#make-actual-files-or-the-working-copy-reflect-a-branch)
 * [show a commit file in windows CMD](#show-a-commit-file-in-windows-cmd)
 * [extract an old commit file in windows CMD](#extract-an-old-commit-file-in-windows-cmd)
 * [shared network walkthrough](#shared-network-walkthrough)
