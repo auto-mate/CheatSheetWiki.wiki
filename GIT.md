@@ -7,6 +7,7 @@
 * [show changed files](#show-changed-files)
 * [show diff](#show-diff)
 * [make actual files or the working copy reflect a branch](#make-actual-files-or-the-working-copy-reflect-a-branch)
+* [merge](#merge)
 * [show a commit file in windows CMD](#show-a-commit-file-in-windows-cmd)
 * [extract an old commit file in windows CMD](#extract-an-old-commit-file-in-windows-cmd)
 * [shared network walkthrough](#shared-network-walkthrough)
@@ -181,3 +182,14 @@ choose sha of required version
 to return e.g. in master  
 
     git checkout master  
+
+### merge
+
+to merge fix into master
+ensure you are in master
+
+    git checkout master
+
+now merge fix
+
+    git merge fix
