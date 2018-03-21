@@ -10,6 +10,7 @@
 * [show a commit file in windows CMD](#show-a-commit-file-in-windows-cmd)
 * [extract an old commit file in windows CMD](#extract-an-old-commit-file-in-windows-cmd)
 * [shared network walkthrough](#shared-network-walkthrough)
+* [roll back and return](#roll-back-and-return)
 
 ### status
 
@@ -166,3 +167,17 @@ for detail
 
     use "git branch" to show branches  
     use "git checkout branchName" to make actual files reflect repository content for the selected branch  
+
+### roll back and return
+
+to roll back to an earlier commit  
+
+    git log
+
+choose sha of required version
+
+    git checkout shaNumber[enough of to id]
+
+to return e.g. in master  
+
+    git checkout master  
