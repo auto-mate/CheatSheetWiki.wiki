@@ -540,6 +540,8 @@ Read
        sqlsrv_close($GLOBALS['conn']);       
     }
 
+    loadGlobals();
+
     $ViewName="";
 
     if (isset($_GET['sFilter'])) {
