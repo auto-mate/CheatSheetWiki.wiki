@@ -5,6 +5,7 @@
 [Dates](#dates)  
 [Documentor](#documentor)  
 [Show SqlView TSQL](#show-sqlview-tsql)  
+[Any File As <xmp>](#any-file-as-xmp)  
 [Functions and Globals](#functions-and-globals)  
 [If and $_GET](#if-and-_get)  
 [Include Once](#include-once)  
@@ -558,4 +559,25 @@ Read
 
     getSQLClose();
 
+    ?>
+
+## Any File As xmp  
+
+    <?php 
+    
+    // ### Exremely Insecure !!! ###
+    
+    $FileName="NoFile";
+
+    if (isset($_GET['sFilter'])) {
+        $FileName=$_GET['sFilter'];
+    }
+
+    echo "<title>".$FileName."</title>";
+
+    if (file_exists($FileName)) {
+       $fc=file_get_contents($FileName);
+       echo "<xmp>".$fc."</xmp>";
+    }
+     
     ?>
