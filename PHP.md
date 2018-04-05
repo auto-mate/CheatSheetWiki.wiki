@@ -4,6 +4,7 @@
 [Cookies](#cookies)  
 [Dates](#dates)  
 [Documentor](#documentor)  
+[Show SqlView TSQL](#show-sqlview-tsql)
 [Functions and Globals](#functions-and-globals)  
 [If and $_GET](#if-and-_get)  
 [Include Once](#include-once)  
@@ -502,3 +503,59 @@ Read
     // <h3>2nd Documented Comment</h3>
     // <span style="color:blue;">2nd Comment Detail</span>
 
+## Show SqlView TSQL
+
+    <?php 
+
+    function loadGlobals() {
+      $GLOBALS['serverName'] = "Server";
+      $GLOBALS['UID']="User";
+      $GLOBALS['PWD']="password";
+      $GLOBALS['Database']="Database";
+    }
+
+    function getSQLOpen($sql) {  
+ 
+    $GLOBALS['connection'] = array( "UID"=>$GLOBALS['UID'], "PWD"=>$GLOBALS['PWD'], "Database"=>$GLOBALS['Database']);        
+    $GLOBALS['conn'] = sqlsrv_connect( $GLOBALS['serverName'] ,  $GLOBALS['connection']);
+
+    ///CHECK CONNECTION IS OK
+    if ($GLOBALS['conn'] === false) {
+        echo "error!";
+        die( print_r( sqlsrv_errors(), true));
+        return false;  
+    }
+    else
+    {        
+        $GLOBALS['stmt'] = sqlsrv_query($GLOBALS['conn'], $sql);	  		  		  	    
+        $GLOBALS['fld_cnt']=sqlsrv_num_fields($GLOBALS['stmt']);
+        $GLOBALS['fld_dta']=sqlsrv_field_metadata( $GLOBALS['stmt']);
+       return true; 		  
+     }
+    }
+
+    function getSQLClose() {
+       sqlsrv_free_stmt($GLOBALS['stmt']);                
+       sqlsrv_close($GLOBALS['conn']);       
+    }
+
+    $ViewName="";
+
+    if (isset($_GET['sFilter'])) {
+        $ViewName=$_GET['sFilter'];
+    }
+
+    echo "<title>".$ViewName."</title>";
+
+    $sql="select [definition] from [database].sys.sql_modules where object_id = object_id('".$ViewName."')"; 
+
+    getSQLOpen($sql);
+
+    While ($row = sqlsrv_fetch_array($stmt, SQLSRV_FETCH_ASSOC)) {
+        echo "<xmp>".$row['definition']."</xmp>";
+    }
+
+
+    getSQLClose();
+
+    ?>
