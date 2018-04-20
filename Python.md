@@ -1,5 +1,8 @@
 # Python
-# Calculator calculator
+
+[Calculator](#calculator)  
+[if](#if)
+[print](#print)  
 
 ## Calculator
 
@@ -153,3 +156,19 @@ pycalc.py file
     myButton_Cl.place(x=c1, y=rm1, height=40, width=200)
 
     root.mainloop()
+
+## if  
+
+    if 1==2:
+        print "1=2"
+    elif 1==4:
+        print "1=4"
+    else:
+        print "1<>2 AND 1<>4"
+
+## Print  
+
+    Print "OK"
+    x=20
+    Print x
+    # COMMENT x Not X
