@@ -1,5 +1,11 @@
+[GET](#get)  
 [XMP](#xmp)  
 [Mermaid Example](#mermaid-example)  
+
+## Get
+    http://...... or 
+    http://.....?x=y or 
+    http://.....?x=y&a=b or 
 
 ## xmp
     <xmp> For Code! </xmp>  
