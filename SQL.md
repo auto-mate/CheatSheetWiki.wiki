@@ -348,6 +348,10 @@ e.g. Change Column Type
     ALTER TABLE [databaseName].[dbo].[tableName]  
     ALTER COLUMN [columnName] [nchar](3) NULL  
 
+Change Column Name  
+
+    ALTER TABLE [TableName] RENAME COLUMN [OldColName] TO [NewColName];  
+
 ADD Column  
 
     ALTER TABLE  [Test].[dbo].[Test]  
