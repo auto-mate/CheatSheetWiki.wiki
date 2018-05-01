@@ -8,6 +8,7 @@
 * [Backup](#backup)
 * [CASE](#case)  
 * [CREATE](#create)  
+* [Cursor Example](cursor-example)
 * [CONVERT](#convert)
 * [DELETE](#delete)  
 * [DROP](#drop)  
@@ -382,3 +383,17 @@ Simple Backup (NB Can use shrink option if required).  COPY_ONLY stops it interf
 
     -- For Restore [Can be on different server]
     RESTORE DATABASE [databasename] FROM DISK = 'C:\path\filename.bak'
+
+## Cursor Example
+
+    DECLARE @TEST Varchar(max)  
+    DECLARE my_cursor CURSOR FOR SELECT * FROM MyTable  
+    OPEN my_cursor  
+    FETCH NEXT FROM my_cursor INTO @TEST  
+    WHILE @@FETCH_STATUS=0  
+    BEGIN  
+	SELECT @TEST;  
+	FETCH NEXT FROM my_cursor INTO @TEST  
+    END  
+    CLOSE my_cursor  
+    DEALLOCATE my_cursor  
