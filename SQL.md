@@ -12,8 +12,10 @@
 * [CONVERT](#convert)
 * [DELETE](#delete)  
 * [DROP](#drop)  
+* [Exists](#exists)
 * [FORMAT](#format)
 * [Hash](#hash)
+* [In](#in)
 * [MAKE TABLE](#make-table)  
 * [OTHER](#other)  
   * [IF](#if)  
@@ -401,3 +403,27 @@ Simple Backup (NB Can use shrink option if required).  COPY_ONLY stops it interf
     END  
     CLOSE my_cursor  
     DEALLOCATE my_cursor  
+
+## Exists  
+
+  Exists Example  
+
+    SELECT * FROM SHOPS AS A  
+    WHERE EXISTS   
+      (SELECT AREA FROM AREAS AS B   
+       WHERE A.Country=B.Country AND   
+             [REGION] = 'North')  
+
+## In  
+
+  In Example  
+
+    SELECT * FROM SHOPS
+    WHERE Country IN
+      (SELECT Country FROM AREAS 
+       WHERE [REGION] = 'North')  
+
+    SELECT * FROM SHOPS
+    WHERE Country IN
+      ('UK','France','Germany')  
+
