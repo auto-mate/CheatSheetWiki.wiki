@@ -404,6 +404,40 @@ Simple Backup (NB Can use shrink option if required).  COPY_ONLY stops it interf
     CLOSE my_cursor  
     DEALLOCATE my_cursor  
 
+
+Example 2  
+ Dynamic SQL Finds Tables with field called 'Updated' Loops through writing Table Name to @TBLNAME.  
+ Creates SQL Text that gets Max 'Updated' from Server1 and Server2. If Server 1 'Update' is newer then  
+ prompts for Copy Required and Names Table.
+
+    DECLARE @TBLNAME varchar(max);  
+    DECLARE @SQLTXT varchar(max);  
+    DECLARE my_cursor CURSOR FOR select TABLE_NAME from INFORMATION_SCHEMA.COLUMNS where COLUMN_NAME='Updated' GROUP BY TABLE_NAME
+
+    OPEN my_cursor   
+	FETCH NEXT FROM my_cursor INTO @TBLNAME;  
+	WHILE @@FETCH_STATUS=0  		 
+	BEGIN  	    
+
+	  SET @SQLTXT=
+              'DECLARE @SVR1 datetime;
+	       DECLARE @SVR2 datetime;
+               SET @SVR1 =(SELECT MAX([Updated]) FROM '+ @TBLNAME + ');
+	       SET @SVR2 =(SELECT MAX([Updated]) FROM [SVR2_LINK_NAME].[dataBaseName].[dbo].['+ @TBLNAME + ']);		
+ 	       IF @SVR1 > @SVR2 
+		 BEGIN  
+		    SELECT ''COPY FROM SERVER FOR '+ @TBLNAME +'''  
+		 END';  
+
+		EXEC (@SQLTXT);		
+		FETCH NEXT FROM my_cursor INTO @TBLNAME;  
+	END  
+
+    CLOSE my_cursor    
+    DEALLOCATE my_cursor  
+
+
+
 ## Exists  
 
   Exists Example  
