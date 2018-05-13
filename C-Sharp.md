@@ -6,6 +6,9 @@
 Start a new console project and run NuGet Install-Package Selenium.WebDriver -Version 3.12.0   
 Load ChromeDriver For Relevent version of Chrome See details on ChromeDriver web page.  
 Example opens BBC and Clicks list item for Weather... Nb Thread.Sleep
+
+NB Run in comand line as  C:\...\dotnet projectname.dll  
+
     using System;  
     using OpenQA.Selenium;  
     using OpenQA.Selenium.Chrome;  
