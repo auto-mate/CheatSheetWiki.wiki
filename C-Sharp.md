@@ -1,5 +1,38 @@
 ## C Sharp
+
+### [Excel Example](#excel-example)
 ### [Selenium Example](#selenium-example)
+
+### Excel Example
+
+    using System;  
+    using System.Collections.Generic;  
+    using System.Linq;  
+    using System.Text;  
+    using System.Threading.Tasks;  
+    using Microsoft.Office.Core;  
+    using Microsoft.Office.Interop;  
+    using Microsoft.Vbe.Interop;  
+
+    namespace CS_Excel  
+    {  
+        class Program  
+        {  
+            static void Main(string[] args)  
+            {  
+
+                Microsoft.Office.Interop.Excel.Application xls = new Microsoft.Office.Interop.Excel.Application();  
+                xls.Application.Visible = true;  
+                System.Threading.Thread.Sleep(7000);  
+                xls.Application.Workbooks.Open("C:\\users\\username\\desktop\\someFile.xlsx");  
+                xls.Workbooks.Close();  
+                xls.Application.Quit();  
+
+            }  
+        }  
+    }  
+
+
 
 ### Selenium Example
 
