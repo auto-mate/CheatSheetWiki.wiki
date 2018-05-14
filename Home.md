@@ -3,7 +3,7 @@
 | Language | Menu |
 |-|-|
 [Bash](Bash)|[CMD](CMD)
-[C Sharp](C Sharp)|
+[CSharp](C-Sharp)|
 [CSS](CSS)|[GIT](GIT)
 [HTML](HTML)|[JavaScript](JavaScript)
 [JQuery](JQuery)|[PHP](PHP)
