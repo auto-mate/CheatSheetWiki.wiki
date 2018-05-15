@@ -1,8 +1,8 @@
 ## C Sharp
 
-## [Basic DLL](#basic-dll)
-## [Excel Example](#excel-example)
-## [Selenium Example](#selenium-example)
+[Basic DLL](#basic-dll)  
+[Excel Example](#excel-example)  
+[Selenium Example](#selenium-example)  
 
 ## Basic DLL
 
