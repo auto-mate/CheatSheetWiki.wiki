@@ -1,10 +1,10 @@
 ## C Sharp
 
-### [Basic DLL](#basic-dll)
-### [Excel Example](#excel-example)
-### [Selenium Example](#selenium-example)
+## [Basic DLL](#basic-dll)
+## [Excel Example](#excel-example)
+## [Selenium Example](#selenium-example)
 
-### Basic DLL
+## Basic DLL
 
 VS2015
 
@@ -58,7 +58,7 @@ VS2015
     }  
 
 
-### Excel Example
+## Excel Example
 
     using System;  
     using System.Collections.Generic;  
@@ -89,7 +89,7 @@ VS2015
 
 
 
-### Selenium Example
+## Selenium Example
 
 Start a new console project and run NuGet Install-Package Selenium.WebDriver -Version 3.12.0   
 Load ChromeDriver For Relevent version of Chrome See details on ChromeDriver web page.  
