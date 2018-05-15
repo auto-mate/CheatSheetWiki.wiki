@@ -1,6 +1,7 @@
 ## C Sharp
 
 [Basic DLL](#basic-dll)  
+[CurlIsh](#curlish)  
 [Excel Example](#excel-example)  
 [Selenium Example](#selenium-example)  
 
@@ -116,3 +117,27 @@ NB Run in comand line as  C:\...\dotnet projectname.dll
             }
         }
     }
+
+## CurlIsh
+
+
+    using System;  
+    using System.Net;  
+
+    namespace CurlIsh  
+
+      {  
+       class Program  
+         {  
+            static void Main(string[] args)    {  
+                /* Returns Initial Returned HTML NO JavaScript Is Run!!! */  
+                WebClient NewWc = new WebClient();  
+                String HTMLListing;  
+                HTMLListing=NewWc.DownloadString(args[0]);  
+
+                Console.Write(HTMLListing);  
+                Console.WriteLine("Code For " + args[0] + "\nPress Return To Close");  
+                Console.Read();  
+            }  
+         }  
+      }  
