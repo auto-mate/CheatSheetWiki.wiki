@@ -1,7 +1,62 @@
 ## C Sharp
 
+### [Basic DLL](#basic-dll)
 ### [Excel Example](#excel-example)
 ### [Selenium Example](#selenium-example)
+
+### Basic DLL
+
+VS2015
+
+1. In VS 2015 Start a "New Project" as a C# Classic Class Library  
+2. Rename The NameSpace/Class as desired
+3. Add functions e.g. e.g. public static int fName() {...; return n;}  
+4. In "Solution Explorer" right click "Add" and "New Project" and "Test" and "Unit Test Project"  
+5. In "Solution Explorer" under "New Test Project" right click Add Ref (add the ClassLib we made)  
+6. Add code under "public void TestMethod()" NB Console.write() or similar to see results   
+7. Test > Run > All Tests  to test the dll
+
+****Class1.cs  
+
+    using System;  
+    using System.Collections.Generic;  
+    using System.Linq;  
+    using System.Text;  
+    using System.Threading.Tasks;  
+
+    namespace My_NA  
+    {
+        public class My_CL
+        {
+            public static int retTen()
+            {
+                return 10;
+            }
+        }
+    }
+
+
+****UnitTest1.cs  
+
+
+    using System;  
+    using Microsoft.VisualStudio.TestTools.UnitTesting;  
+
+    //UTP Named on Creating Test  
+    namespace UTP  
+    {  
+        [TestClass]  
+        public class UnitTestMy //Edited to UnitTestMy  
+        {  
+            [TestMethod]  
+            public void TestMethod1()  
+            {  
+                int z=My_NA.My_CL.retTen();  
+                Console.Write(z);  
+            }  
+        }  
+    }  
+
 
 ### Excel Example
 
