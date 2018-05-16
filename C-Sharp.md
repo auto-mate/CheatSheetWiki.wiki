@@ -6,6 +6,7 @@
 [Forms From Scratch](#forms-from-scratch)  
 [Message Box](#message-box)  
 [Selenium Example](#selenium-example)  
+[Text Box And Rich Text Box](#text-box-and-rich-text-box)  
 
 ## Basic DLL
 
@@ -246,3 +247,24 @@ NB Run in comand line as  C:\...\dotnet projectname.dll
             }  
          }  
       }  
+
+
+## Text Box And Rich Text Box
+
+
+                    // Make New Text Box; Set Details and Add to Form
+                    System.Windows.Forms.TextBox TB = new System.Windows.Forms.TextBox();
+                    TB.Top = 300;
+                    TB.Left = 100;
+                    TB.Height = 50;
+                    TB.Width = 300;
+                    frm.Controls.Add(TB);
+
+
+                    // Make New Rich Text Box; Set Details and Add to Form
+                    System.Windows.Forms.RichTextBox RTB = new System.Windows.Forms.RichTextBox();
+                    RTB.Top = 400;
+                    RTB.Left = 100;
+                    RTB.Height = 300;
+                    RTB.Width = 300;
+                    frm.Controls.Add(RTB);
