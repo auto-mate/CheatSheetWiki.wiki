@@ -3,7 +3,7 @@
 [Basic DLL](#basic-dll)  
 [CurlIsh](#curlish)  
 [Excel Example](#excel-example)  
-[Forms From Scratch](#forms-from-scratch)
+[Forms From Scratch](#forms-from-scratch)  
 [Message Box](#message-box)  
 [Selenium Example](#selenium-example)  
 
@@ -94,67 +94,59 @@ VS2015
 ## Forms From Scratch  
 
     using System;
-    using System.Collections.Generic;
-    using System.Linq;
-    using System.Text;
-    using System.Threading.Tasks;
-    using System.Drawing;
+    using System.Drawing; // ** Required For Color
 
-
-
-    // ### If Console Type App then Change to Windows App in Properties and re build! ###
-    namespace ConsoleApplication
-    {
-
-    
+    // ### If Console Type App then Change to Windows App in Properties and re build! Hides Terminal ###
+    namespace ConsoleApplication // ** Here Originally set up as Console App.[default name]
+    {    
 
         class Program
         {
 
-            // Create a Class with Preset Colours for App [Here Its Just The Exit Button]
+            // ### Create a Class with Preset Colours for App [Here Its Just The Exit Button] ###
             public class AppColors {
                 public Color Exit_Fore = Color.Black;
                 public Color Exit_Back = Color.LightGray;
             }
 
 
-            // Main
+            // ### Main Entry Point [Note String[] and args] ###
             static void Main(string[] args)
             {
 
-                // Create Object Ob containing App Colors
+                // ### Create Object "Ob" containing App Colors ###
                 AppColors Ob = new AppColors();
 
 
-                // Make New Form
+                // ### Make New Form ###
                 System.Windows.Forms.Form frm = new System.Windows.Forms.Form();
 
-                // Make New Button Set Details and Add to Form
+                // ### Make New Button Set Details and Add to Form ###
                 System.Windows.Forms.Button btn1 = new System.Windows.Forms.Button();
                 btn1.Text = "Exit";
                 btn1.Left = 100;
                 btn1.Top = 100;
                 btn1.Width = 150;
                 btn1.Height = 50;
-                btn1.BackColor = Ob.Exit_Back;     // Use AppColors Background
-                btn1.ForeColor = Ob.Exit_Fore;     // Use AppColors Foreground
-                btn1.MouseHover += ButtonHover;    // Call Action on Mouse Hover
-                btn1.MouseLeave += ButtonHoverEnd; // Call Action on Mouse Leave            
-                btn1.Click += Btn1_Click;          // CaLL Click Action. Note += to handler function
-                frm.Controls.Add(btn1);
+                btn1.BackColor = Ob.Exit_Back;     // ** Use AppColors Background
+                btn1.ForeColor = Ob.Exit_Fore;     // ** Use AppColors Foreground
+                btn1.MouseHover += ButtonHover;    // ** Call Action on Mouse Hover
+                btn1.MouseLeave += ButtonHoverEnd; // ** Call Action on Mouse Leave            
+                btn1.Click += Btn1_Click;          // ** Call Click Action. ## Note += to handler function ##
+                frm.Controls.Add(btn1);            // ** ADD BUTTON
 
-                // Make New Button Set Details and Add to Form
+                // ### Make New Button Set Details and Add to Form ###
                 System.Windows.Forms.Button btn2 = new System.Windows.Forms.Button();
                 btn2.Text = "Show Message Box";
                 btn2.Left = 100;
                 btn2.Top = 200;
                 btn2.Width = 150;
                 btn2.Height = 50;
-                btn2.Click +=  (sender,btn2Args) => // #Optional Click Method#
+                btn2.Click +=  (sender,btn2Args) => // ** Optional Click Method
                                 {
                                     System.Windows.Forms.MessageBox.Show("OK");
                                 };
-                frm.Controls.Add(btn2);
+                frm.Controls.Add(btn2);              // ** ADD BUTTON
 
 
 
@@ -162,19 +154,19 @@ VS2015
                 frm.Text = "Window Title";
                 frm.Width = 600;
                 frm.Height = 600;
-                // Show Form (Dialog else closes immediately!
+                // Show Form (use Dialog else closes immediately!)
                 frm.ShowDialog();
             }
 
             private static void Btn1_Click(object sender, EventArgs e)
             {
-                // Close Active Form of Application
+                // ### Close Active Form of Application ###
                 System.Windows.Forms.Form.ActiveForm.Close();
             }
 
             private static void ButtonHover(object sender, EventArgs e)
             {
-                // Note () around object on RHS
+                // ### Note brackets around object on RHS ###
                 System.Windows.Forms.Control btn = (System.Windows.Forms.Control) sender;
                 btn.BackColor = Color.Red;
             }
