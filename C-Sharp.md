@@ -2,6 +2,7 @@
 
 [Basic DLL](#basic-dll)  
 [CurlIsh](#curlish)  
+[Directory List Recursive](#directory-list-recursive)  
 [Excel Example](#excel-example)  
 [Forms From Scratch](#forms-from-scratch)  
 [Message Box](#message-box)  
@@ -60,6 +61,25 @@ VS2015
             }  
         }  
     }  
+
+
+## Directory List Recursive
+
+
+    void Main()
+    {
+    	RecDir("C:\\TEMP");  // Directory To Walk
+    }
+
+    void RecDir(string root) {
+	
+	foreach (string dir in  System.IO.Directory.EnumerateDirectories(root))
+            {				
+		try {RecDir(dir);}  // Skips Unauthorised Access Error
+		catch {}
+		Console.WriteLine(dir);
+            }
+    }
 
 
 ## Excel Example
