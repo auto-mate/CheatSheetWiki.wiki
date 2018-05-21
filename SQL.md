@@ -28,6 +28,7 @@
 * [SQLCMD](#sqlcmd)
 * [UPDATE](#update)   
 * [UNION](#union)  
+* [View Views](#view-views)
 * [WHILE LOOP](#while-loop)  
 
 ## At Variable
@@ -461,3 +462,8 @@ Example 2
     WHERE Country IN
       ('UK','France','Germany')  
 
+## View Views
+
+    select [definition] from <databasename>.sys.sql_modules where object_id = object_id('<ViewName>')";  
+
+Get View Names from SELECT * from <database>.sys.objects where type='V'
