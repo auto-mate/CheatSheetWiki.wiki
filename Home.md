@@ -8,8 +8,8 @@
 [HTML](HTML)|[JavaScript](JavaScript)
 [JQuery](JQuery)|[PHP](PHP)
 [Python](Python)|[Powershell](Powershell)
-[SQL](SQL)|[VB VBA](VBA)
-|[VBS](VBS)
+[SQL](SQL)|[VB .Net](VB-.Net)
+[VB VBA](VBA)|[VBS](VBS)
 
 
 NB Windows Search Examples...
