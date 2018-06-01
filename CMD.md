@@ -11,6 +11,7 @@
 * [Sleep](#sleep)
 * [Taskkill](#taskkill)
 * [WMIC](#wmic)
+* [Useful Commands](#useful-commands)
 * [Variables Set](#variables-set)
 
 ### FOR List
@@ -127,3 +128,9 @@ Or
 
     dir | clip    
 
+## Useful Commands
+
+    charmap (window of fonts showing each letter)
+    timeout.exe /T Secs (Waits Seconds)  
+
+    
