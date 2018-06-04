@@ -7,6 +7,7 @@
 [File List Recursive](#file-list-recursive)  
 [Forms From Scratch](#forms-from-scratch)  
 [Message Box](#message-box)  
+[Multiple Code Files](#multiple-code-files)  
 [Selenium Example](#selenium-example)  
 [Text Box And Rich Text Box](#text-box-and-rich-text-box)  
 
@@ -320,3 +321,37 @@ NB Run in comand line as  C:\...\dotnet projectname.dll
                     RTB.Height = 300;
                     RTB.Width = 300;
                     frm.Controls.Add(RTB);
+
+## Multiple Code Files
+
+// File Initial.cs  
+    using System;  
+    using System.Collections.Generic;  
+    using System.ComponentModel;  
+    using System.Configuration;  
+    using System.Data;  
+    using System.Drawing;  
+    using System.Linq;  
+    using System.Text;  
+    using System.Threading.Tasks;  
+    using System.Windows.Forms;  
+
+    namespace MyNameSpaceName  
+    {
+        public partial class Form1 : Form
+        {
+              \\...Statements etc
+        }
+    }  
+
+// NewFile.cs  
+
+    namespace MyNameSpaceName
+    {
+        public partial class Form1
+        {
+              \\...Statements etc
+        }
+    }
+
+
