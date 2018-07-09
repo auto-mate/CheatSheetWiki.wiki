@@ -376,6 +376,7 @@ Remove Column
 ## Backup
 
 Simple Backup (NB Can use shrink option if required).  COPY_ONLY stops it interfering with incremental backups.  
+NB Add temporary a location with Write Access to [Everyone] if permissions error.
 
     -- For Backup
     BACKUP DATABASE [databasename] 
