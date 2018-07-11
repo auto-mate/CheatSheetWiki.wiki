@@ -1,6 +1,7 @@
 # JQuery  
 
-[\$.post](#post)
+[\$.post](#post)  
+[\$.post No Async](#post-no-async)  
 
 ## \$.post
 
@@ -32,3 +33,9 @@ The data is posted to "dataSourceFile.php" with $.post().
             });  
 
     }  
+
+
+
+## \$.post No Async
+
+$.ajax({type: 'POST',url: 'address\file.php', data: {PostName:PostVariable}, dataType: 'text',  async:false});
