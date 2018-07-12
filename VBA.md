@@ -1,3 +1,37 @@
+[References](#references)  
+[Snippets](#snippets)  
+
+# References
+Pass an array of full file paths to **loadPassedRefs(RefsArr())** to delete all but built in references and add the set in the Passed Array.  To list the Current array use:-
+
+_For n=1 to Application.VBE.ActiveVBProject.References.Count:Debug.Print Application.VBE.ActiveVBProject.References(n).FullPath :next_
+
+Use **Application.Version** to determine what to send if using file with multiple office versions.
+
+    Sub loadPassedRefs(RefsArr())
+
+        On Error Resume Next
+
+        Dim n As Integer
+        Dim currentRef As String
+        Dim refColl As Object
+
+        Set refColl = VBE.ActiveVBProject.References
+    
+        For n = Application.VBE.ActiveVBProject.References.Count To 1 Step -1
+            If Application.VBE.ActiveVBProject.References(n).BuiltIn = False Then
+               Application.VBE.ActiveVBProject.References.Remove (refColl(n))
+            End If
+        Next
+
+        For n = 1 To UBound(RefsArr)
+            Application.VBE.ActiveVBProject.References.AddFromFile (RefsArr(n))
+        Next
+    
+    End Sub
+
+
+
 # Snippets 
 
 * [API in VB](#api-in-vb)
