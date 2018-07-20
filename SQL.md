@@ -21,6 +21,7 @@
   * [IF](#if)  
   * [TABLE Exits And Drop](#table-exits-and-drop)  
   * [Indexing](#indexing)
+* [Pagination](#pagination)
 * [Procedures](#procedures)
 * [Recursive Queries](#recursive-queries)
 * [ROW NUMBER SELECTION](#row-number-selection)
@@ -222,6 +223,8 @@ Drop Index to Remove
     GO  
 
 ## ROW NUMBER SELECTION
+
+See [pagination](#pagination)
 
 e.g. Rows 11 to 20
 
@@ -468,3 +471,15 @@ Example 2
     select [definition] from <databasename>.sys.sql_modules where object_id = object_id('<ViewName>')";  
 
 Get View Names from SELECT * from <database>.sys.objects where type='V'
+
+
+## Pagination  
+Use instead of ROWCOUNT 2012 forward [requires ORDER BY] e.g.
+
+    SELECT *  FROM [database].[dbo].[table]  
+    ORDER BY [database].[dbo].[table].[field]  
+    OFFSET 50 ROWS FETCH NEXT 10 ROWS ONLY  
+
+Selects Data From Row 50 to Row 60
+
+
