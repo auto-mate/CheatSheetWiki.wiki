@@ -493,7 +493,8 @@ Selects Data From Row 50 to Row 60
   Adds Subtotals at each grouped level (All is shown as Null in SQL SERVER)
   Ideal For Reporting each hierarchy is totalled
 
-      Cat 1     Cat 2   Value  
+      Cat 1     Cat 2   Value
+      =======================  
       A         X          10   
       A         Y          10  
       A         NULL       20  
@@ -511,6 +512,7 @@ Selects Data From Row 50 to Row 60
   Ideal For Cube type queries  
 
       Cat 1     Cat 2   Value  
+      =======================
       A         X          10   
       A         Y          10  
       A         NULL       20  
@@ -518,6 +520,7 @@ Selects Data From Row 50 to Row 60
       B         Y           5  
       B         NULL       10  
       NULL      NULL       30  
-      NULL      X          15  
-      NULL      Y          15  
+      NULL      X          15  *
+      NULL      Y          15  *
 
+* Additional to Rollup
