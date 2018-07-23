@@ -8,12 +8,14 @@
 * [Backup](#backup)
 * [CASE](#case)  
 * [CREATE](#create)  
+* [CUBE](#cube)  
 * [Cursor Example](#cursor-example)
 * [CONVERT](#convert)
 * [DELETE](#delete)  
 * [DROP](#drop)  
 * [Exists](#exists)
 * [FORMAT](#format)
+* [Grouping Sets](#grouping-sets)
 * [Hash](#hash)
 * [In](#in)
 * [MAKE TABLE](#make-table)  
@@ -24,6 +26,7 @@
 * [Pagination](#pagination)
 * [Procedures](#procedures)
 * [Recursive Queries](#recursive-queries)
+* [Rollup](#rollup)
 * [ROW NUMBER SELECTION](#row-number-selection)
 * [SELECT](#select)  
 * [SQLCMD](#sqlcmd)
@@ -482,4 +485,9 @@ Use instead of ROWCOUNT 2012 forward [requires ORDER BY] e.g.
 
 Selects Data From Row 50 to Row 60
 
+## Grouping Sets
+
+## Rollup
+
+## Cube
 
