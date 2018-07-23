@@ -491,9 +491,31 @@ Selects Data From Row 50 to Row 60
 
   ..... Group By ...... With Rollup  
   Adds Subtotals at each grouped level (All is shown as Null in SQL SERVER)
+  Ideal For Reporting each hierarchy is totalled
+  Cat 1     Cat 2   Value
+  A         X          10 
+  A         Y          10
+  A         NULL       20
+  B         X           5
+  B         Y           5
+  B         NULL       10
+  NULL      NULL       30
+
 
 ## Cube
 
   ..... Group By ...... With Cube  
   Adds Subtotals at every possible grouped level (All is shown as Null in SQL SERVER)
+
+  Ideal For Cube type queries
+  Cat 1     Cat 2   Value
+  A         X          10 
+  A         Y          10
+  A         NULL       20
+  B         X           5
+  B         Y           5
+  B         NULL       10
+  NULL      NULL       30
+  NULL      X          15
+  NULL      Y          15
 
