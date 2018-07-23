@@ -490,8 +490,8 @@ Selects Data From Row 50 to Row 60
 ## Rollup
 
   ..... Group By ...... With Rollup  
-  Adds Subtotals at each grouped level (All is shown as Null in SQL SERVER)
-  Ideal For Reporting each hierarchy is totalled
+  Adds Subtotals at each grouped level (All is shown as Null in SQL SERVER)  
+  Ideal For Reporting as standard totals/subtotals are created.
 
       Cat 1     Cat 2   Value
       =======================  
