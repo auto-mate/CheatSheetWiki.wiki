@@ -489,5 +489,11 @@ Selects Data From Row 50 to Row 60
 
 ## Rollup
 
+  ..... Group By ...... With Rollup  
+  Adds Subtotals at each grouped level (All is shown as Null in SQL SERVER)
+
 ## Cube
+
+  ..... Group By ...... With Cube  
+  Adds Subtotals at every possible grouped level (All is shown as Null in SQL SERVER)
 
