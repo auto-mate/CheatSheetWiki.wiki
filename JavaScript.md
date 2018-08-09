@@ -206,7 +206,7 @@ e.g. in <button
 
 
     Plotly.d3.csv('https://raw.githubusercontent.com/plotly/datasets/master/2011_us_ag_exports.csv', function     
-   (err, rows){  
+    (err, rows){  
       function unpack(rows, key) {  
           return rows.map(function(row) { return row[key]; });  
       }  
