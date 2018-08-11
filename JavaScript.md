@@ -11,7 +11,8 @@
 
 [onclick](#onclick)  
 [operators](#operators)  
-[ploty.js](#ploty-js)  
+[ploty.js](#ploty-js)
+[Simple Ploty with MultiLayout Change and DataChange](#simple-ploty-with-multilayout-change-and-datachange)  
 [Run Script That Belongs to a Frame](#run-existing-script)  
 [Scroll and Set Interval](#scroll-and-set-interval)  
 
@@ -254,3 +255,82 @@ e.g. in <button
 
     </body>  
     </html> 
+
+
+
+
+
+## Simple Ploty with MultiLayout Change and DataChange
+
+        <!DOCTYPE html>  
+        <html>  
+        <head>  
+        <style>  
+        .lw {  
+        width:400px;  
+        display:inline-block;  
+        height:400px;  
+        margin:15px;  
+        }  
+        </style>  
+        <script src="https://cdn.plot.ly/plotly-latest.min.js"></script>
+        </head>  
+        <body style="background-color:black;">  
+
+        <div id="id1" class="lw"></div>  
+
+        <script>  
+        
+        xdataAH=[1,2,3,4,5];
+        ydataAH=[1,2,3,4,5];  
+        
+        // Bar  
+        Plotly.plot( 'id1', [{  
+        x: [1, 2, 3, 4, 5],  
+        y: [1, 2, 4, 8, 16],type:'line'}],{xaxis:{title:'orig'},
+            updatemenus: [{
+                y: 0.8,
+                yanchor: 'top',
+                buttons: [
+                {
+                    method: 'restyle',
+                    args: ['line.color','red'],
+                    label: 'red'
+                }, 
+                { 
+                    method: 'restyle',
+                    args: [{'line.dash':'dot','line.color': 'green'}],
+                    label: 'green dots'
+                    
+                },
+                { 
+                    method: 'update',
+                args: [{type:'bar'}],
+                    label: 'new type'
+                    
+                }]
+            },
+            
+            {
+                y:1,
+                yanchor: 'top',
+                buttons: [
+                {
+                    method: 'restyle',
+                    //args: [{x: [[1, 2, 3, 4, 5]],y:[[1,2,3,4,5]]}],
+                    args: [{x:[xdataAH],y:[ydataAH]}],
+                    label: 'new data?'
+                }
+                ]
+            } 
+            
+            
+            ]}
+        );  
+        
+        function custom() {
+            alert('OK')
+        }
+        </script>  
+        </body>
+        </html> 
