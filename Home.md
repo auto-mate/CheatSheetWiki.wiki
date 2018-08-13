@@ -11,8 +11,12 @@
 [SQL](SQL)|[VB .Net](VB-.Net)
 [VB VBA](VBA)|[VBS](VBS)
 
+## Print PDF From Chrome wait for Load
 
-NB Windows Search Examples...
+    chrome.exe --headless  --run-all-compositor-stages-before-draw --print-to-pdf="c:\\temp\\filename.pdf" https://address/webpage.htm  --virtual-time-budget=10000  
+
+
+## NB Windows Search Examples...
 1. date:>‎13/‎01/‎2018 date:<16/01/2018 name:*.pdf size:<16MB size:>2MB   
 2. type:.pdf  
 3. name:Em* kind:=folder   
