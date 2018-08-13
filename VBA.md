@@ -1,5 +1,9 @@
+[InternetExplorer Object Notes](InternetExplorer-object-notes)
 [References](#references)  
 [Snippets](#snippets)  
+
+# InternetExplorer Object Notes
+Try InternetExplorerMedium instead where disconnection occuring
 
 # References
 Pass an array of full file paths to **loadPassedRefs(RefsArr())** to delete all but built in references and add the set in the Passed Array.  To list the Current array use:-
