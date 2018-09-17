@@ -15,6 +15,7 @@
 * [DROP](#drop)  
 * [Exists](#exists)
 * [FORMAT](#format)
+* [FirstLast](#firstlast)
 * [Grouping Sets](#grouping-sets)
 * [Hash](#hash)
 * [In](#in)
@@ -524,3 +525,11 @@ Selects Data From Row 50 to Row 60
       NULL      Y          15  *
 
 * Additional to Rollup
+## FirstLast
+
+e.g. Get Latest Cost where multiple costs against a material using FIRST_VALUE 
+
+    SELECT   
+      Material,FIRST_VALUE([Cost]) AS [Lastest Cost] OVER (PARTITION BY [Material] ORDER BY [updated] Desc)  
+    FROM   
+      [Materials]  
