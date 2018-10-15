@@ -556,7 +556,8 @@ Uses 'Windowing' functions.
     SELECT 
       dayno,
       class,
-      Sum(value) over(partition by class order by dayno ) as runningTotByDayNo  --Not A Normal Sum QED needs group by 
+      Sum(value) over(partition by class order by dayno ) as runningTotByDayNo  
+      /* ## Not A Normal Sum QED needs group by ## */
     FROM 
       dbTest.dbo.Test 
     group by 
@@ -564,7 +565,9 @@ Uses 'Windowing' functions.
     order by 
       dayno,class
 
-    NB: over(partition by class order by dayno ) means the sum will be reset for each class and calculated for each dayno to give
+    NB: over(partition by class order by dayno ) 
+        means the sum will be reset for each class and calculated
+        for each dayno to give
 
     DayNo	Class	  runningTotByDayNo
     1	        a         	4
