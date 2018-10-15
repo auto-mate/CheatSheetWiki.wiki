@@ -562,14 +562,14 @@ Uses 'Windowing' functions.
     order by 
       dayno,class
 
-over(partition by class order by dayno ) means the sum will be reset for each class and calculated for each dayno to give
-
-    1	a         	4
-    1	b         	5
-    1	c         	4
-    2	a         	11 (4+7)
-    2	b         	14 (5+9)
-    2	c         	8  (4+4)
-    3	a         	19 (4+7+8)
-    3	b         	16 (5+9+2)
-    3	c         	17 (4+4+9)
+    over(partition by class order by dayno ) means the sum will be reset for each class and calculated for each dayno to give
+    DayNo	Class	  runningTotByDayNo
+    1    	a         	4
+    1	        b         	5
+    1	        c         	4
+    2	        a         	11 (4+7)
+    2	        b         	14 (5+9)
+    2	        c         	8  (4+4)
+    3	        a         	19 (4+7+8)
+    3	        b         	16 (5+9+2)
+    3	        c         	17 (4+4+9)
