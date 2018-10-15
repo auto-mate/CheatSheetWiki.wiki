@@ -569,7 +569,7 @@ Uses 'Windowing' functions.
         means the sum will be reset for each class and calculated
         for each dayno to give
 
-    DayNo	Class	  runningTotByDayNo
+    DayNo	Class	        runningTotByDayNo
     1	        a         	4
     1	        b         	5
     1	        c         	4
@@ -579,3 +579,44 @@ Uses 'Windowing' functions.
     3	        a         	19 (4+7+8)
     3	        b         	16 (5+9+2)
     3	        c         	17 (4+4+9)
+
+For A Deeper analysis e.g.
+
+    Test2			
+    DayNo      Class    Class2 val
+    1            a        z    4
+    1            b        z    5
+    1            c        x    4
+    2            a        z    7
+    2            b        z    9
+    2            c        x    4
+    3            a        z    8
+    3            b        z    2
+    3            c        z    9
+
+    USE:
+
+    SELECT 
+      dayno,
+      class,
+      class2,
+      Sum(value) over(partition by class,class2 order by dayno ) as runningTotByDayNo 
+    FROM       
+      dbTest.dbo.Test2 
+    group by 
+      dayno,class,class2,value
+    order by 
+      dayno,class,class2
+
+    To Give 
+    DayNo  Class    Class2  runningTotByDayNo
+    1        a        z        4
+    1        b        z        5
+    1        c        x        4
+    2        a        z        11 (4+7)
+    2        b        z        14 (5+9)
+    2        c        x        8  (4+4)
+    3        a        z        19 (4+7+8)
+    3        b        z        16 (5+9+2)
+    3        c        z        9   (9)     
+
