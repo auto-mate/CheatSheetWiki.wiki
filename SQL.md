@@ -551,6 +551,8 @@ Uses 'Windowing' functions.
     3	        b	2
     3	        c	9
 
+    USE:
+
     SELECT 
       dayno,
       class,
@@ -562,9 +564,10 @@ Uses 'Windowing' functions.
     order by 
       dayno,class
 
-    over(partition by class order by dayno ) means the sum will be reset for each class and calculated for each dayno to give
+    NB: over(partition by class order by dayno ) means the sum will be reset for each class and calculated for each dayno to give
+
     DayNo	Class	  runningTotByDayNo
-    1    	a         	4
+    1	        a         	4
     1	        b         	5
     1	        c         	4
     2	        a         	11 (4+7)
