@@ -1,0 +1,5 @@
+[Login On Click](#login-on-click)
+
+## Login On Click
+
+sapshcut.exe -system=SID -client=100 -user=YOURUNAME -pw=Y0urP4$$
