@@ -8,8 +8,9 @@
 [HTML](HTML)|[JavaScript](JavaScript)
 [JQuery](JQuery)|[PHP](PHP)
 [Python](Python)|[Powershell](Powershell)
-[SQL](SQL)|[VB .Net](VB-.Net)
-[VB VBA](VBA)|[VBS](VBS)
+[SAP](SAP)|[SQL](SQL)
+[VB .Net](VB-.Net)|[VB VBA](VBA)
+[VBS](VBS)
 
 ## Print PDF From Chrome wait for Load
 
