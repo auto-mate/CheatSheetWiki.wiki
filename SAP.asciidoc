@@ -1,5 +1,8 @@
-[Login On Click](#login-on-click)
+[Login On Click](#login-on-click)  
 
-## Login On Click
+## Login On Click  
 
-sapshcut.exe -system=SID -client=100 -user=YOURUNAME -pw=Y0urP4$$
+In C:\Program Files (x86)\SAP\FrontEnd\SAPgui 
+
+    run...  
+    sapshcut.exe -system=SID -client=100 -user=YOURUNAME -pw=Y0urP4$$  
