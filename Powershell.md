@@ -3,6 +3,7 @@
 * [API Calls to Close JS Message](#close-js-message)
 * [Bypass Policy](#bypass-policy)
 * [Close all ie browsers and open new ie as object](#close-all-ie-browsers)
+* [Com Items List](#com-items-list)
 * [Drive Space](#drive-space)
 * [Form - Simple](#form---simple )
 * [Functions](#functions)
@@ -414,4 +415,13 @@ Run From a batch file.
     ======================
     Sx=Get-WmiObject -Class Win32_LogicalDisk | ForEach-Object -Process {($_.FreeSpace)/1024.0/1024.0}
     $x[1]=value of object 1
+
+
+## Com Items List  
+
+Gets a list of com item names registered on the PC likes of WScript.Shell  
+Uses Aliases Get-Childitem (gci), Where-Object (?),Get-ItemProperty (gp), Format-Table (ft)  
+
+    gci HKLM:\Software\Classes -ea 0| ? {$_.PSChildName -match '^\w+\.\w+$' -and 
+    (gp "$($_.PSPath)\CLSID" -ea 0)} | ft PSChildName
 
