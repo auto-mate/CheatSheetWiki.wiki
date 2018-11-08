@@ -9,6 +9,7 @@
 [Functions and Globals](#functions-and-globals)  
 [If and $_GET](#if-and-_get)  
 [Include Once](#include-once)  
+[JSON Encode](json-encode)
 [Number Format](#number-format)  
 [PHP Tags](#php-tags)  
 [Run Function](#run-function)  
@@ -583,3 +584,34 @@ Read
     }
      
     ?>
+
+
+## JSON Encode
+
+    <?php
+
+    $x=array();
+    $y=array();
+    
+    array_push($x,1);
+    array_push($x,2);
+    array_push($x,3);
+    array_push($x,4);
+
+    array_push($y,2);
+    array_push($y,4);
+    array_push($y,6);
+    array_push($y,8);
+
+
+    $object    = new stdClass();
+    $object->x = $x;
+    $object->y = $y;
+    $object->z = "Some Text";
+    
+    $json=json_encode($object);
+
+    echo $json;   
+
+    ?>
+
