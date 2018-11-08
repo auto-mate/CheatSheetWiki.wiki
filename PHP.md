@@ -9,7 +9,7 @@
 [Functions and Globals](#functions-and-globals)  
 [If and $_GET](#if-and-_get)  
 [Include Once](#include-once)  
-[JSON Encode](json-encode)
+[JSON Encode ans stdClass Object](#json-encode)  
 [Number Format](#number-format)  
 [PHP Tags](#php-tags)  
 [Run Function](#run-function)  
