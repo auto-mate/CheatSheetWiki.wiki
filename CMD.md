@@ -179,6 +179,7 @@ Or
 
     @echo off runs command without showing it.
     charmap (window of fonts showing each letter)
+    start . (opens file explorer in the current directory)
     timeout.exe /T Secs (Waits Seconds)  
 
 ## Keyboard Shortcuts    
