@@ -4,6 +4,7 @@
 * [FOR List](#for_list)
 * [IF](#if)
 * [Joining Commands](#multipart-commands)
+* [Keyboard Shortcuts](#keyboard-shortcuts)
 * [Pipes](#pipes)
 * [Prompt - Changing](#prompt)
 * [Redirect Output](#redirect)
@@ -17,7 +18,48 @@
 ### FOR List
 NB Single % at prompt %% in bat file  
 
+
+**Use list which results from a command (command in single quotes '')**
+
+    FOR /F %a IN ('dir /b') DO dir %a
+    runs dir /b (bare directory listing as a command because it's in single quotes ‘’)
+    e.g. fileA
+         fileB
+
+    then for each item then runs dir on that item.
+    e.g. Dir fileA
+         results......
+         Dir fileB
+         results......
+         etc..
+
+NB use for /F "tokens=1*" %a in ('dir') do echo %a%b to show whole row as %a will just show first item delimited by space
+ 
+**Use list which is a string**
+
+    for   %a  in ("A Broken Clamp" is no good) do @echo %a
+    "A Broken Clamp"
+    is
+    no
+    good
+
+    **OR**
+
     FOR %%t IN (a b c d) DO (Echo %%t & Echo OK)  
+
+    NB use %~a to remove surrounding quotes "" see FOR /? for more expansions
+
+**Use Steps**
+
+    ::Enter as (From,Step Size,Maximum)
+
+    for /L  %a in (1,3,12) do @echo %a
+    1
+    4
+    7
+    10
+
+**Additional Examples**
 
 Update SET Variable From Counter Loop and In List Loop (Sends Value TO Subroutine) [In a bat file]
 
@@ -133,4 +175,18 @@ Or
     charmap (window of fonts showing each letter)
     timeout.exe /T Secs (Waits Seconds)  
 
-    
+## Keyboard Shortcuts    
+
+    ctrl+end clear from cursor to end of line
+    ctrl+home clear from cursor to start of line    
+    ctrl+a select whole command
+    shft+end select to end of line
+    shft+home select to start of line    
+    shft+up/down select up and down
+    ctrl+shft+end select to end of console
+    ctrl+shft+home select to start of console
+    ctrl+right skip to next word in command
+    ctrl+left  skip to previous word in command
+    ctrl+up/down scroll
+    ctrl+left  skip to previous word in command
+
