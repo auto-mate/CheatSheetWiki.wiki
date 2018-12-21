@@ -2,6 +2,7 @@
 
 * [Clip](#clip)
 * [FOR List](#for_list)
+* [FINDSTR](#findstr)
 * [IF](#if)
 * [Joining Commands](#multipart-commands)
 * [Keyboard Shortcuts](#keyboard-shortcuts)
@@ -189,4 +190,15 @@ Or
     ctrl+left  skip to previous word in command
     ctrl+up/down scroll
     ctrl+left  skip to previous word in command
+
+## FINDSTR
+
+   FINDSTR    "my search" a_file.txt  ::finds rows with "my" OR "search" in them
+   FINDSTR /C:"my search" a_file.txt  ::finds rows with "my search" in them
+
+    Main Switches
+    /B match pattern at beginning of row
+    /E match pattern at end of row
+    /R regex  e.g.   ".=any" "*=repeat prev" "[a-z]=range" "^=beginning of row" "$=end of row"
+    
 
