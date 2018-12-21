@@ -141,6 +141,10 @@ Below will return all lines of tasks containing "iexplore"
 
     TASKLIST | find "iexplore"  
 
+View a list of exe file in notepad
+
+    dir /b | find ".exe" > findlist.txt | notepad findlist.txt
+
 ##  Taskkill
 
 Kill a PID  with /T terminate child processes and /F Force
