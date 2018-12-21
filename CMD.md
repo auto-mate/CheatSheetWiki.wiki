@@ -173,11 +173,13 @@ Or
 
 ## Useful Commands
 
+    @echo off runs command without showing it.
     charmap (window of fonts showing each letter)
     timeout.exe /T Secs (Waits Seconds)  
 
 ## Keyboard Shortcuts    
 
+    F7 Select a previous command
     ctrl+end clear from cursor to end of line
     ctrl+home clear from cursor to start of line    
     ctrl+a select whole command
