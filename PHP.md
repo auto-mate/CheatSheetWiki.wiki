@@ -14,6 +14,7 @@
 [PHP Tags](#php-tags)  
 [Run Function](#run-function)  
 [Sessions](#sessions)  
+[Try Catch](#try-catch)
 [Switch](#switch)  
 [Variables](#variables)  
 [Using Data From SQL Server](#using-data-from-sql-server)    
@@ -614,4 +615,21 @@ Read
     echo $json;   
 
     ?>
+
+## Try Catch
+
+example displays $e on error.
+
+    set_error_handler(function() { throw new Exception('SelectNameForYourError');});
+
+    try {        
+        $a=1/0;
+        echo "OK";
+    
+    }
+    catch (Exception $e) {    
+        echo $e;
+    }
+
+    restore_error_handler();
 
