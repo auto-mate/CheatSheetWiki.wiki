@@ -9,7 +9,7 @@
 * [make actual files or the working copy reflect a branch](#make-actual-files-or-the-working-copy-reflect-a-branch)
 * [merge](#merge)
 * [show a commit file in windows CMD](#show-a-commit-file-in-windows-cmd)
-* [extract an old commit file in windows CMD](#extract-an-old-commit-file-in-windows-cmd)
+* [restore earlier committed file in windows CMD](#restore-earlier-committed-file-in-windows-cmd)
 * [shared network walkthrough](#shared-network-walkthrough)
 * [roll back and return](#roll-back-and-return)
 
@@ -64,7 +64,7 @@ and commit if required
 
     git commit  -m "Second_Commit_New_HEAD"  
 
-### extract an old commit file in windows CMD
+### restore earlier committed file in windows CMD
 
     git checkout Head~0 -- "Test Get"
 
