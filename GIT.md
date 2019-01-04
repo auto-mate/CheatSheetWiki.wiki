@@ -198,20 +198,19 @@ now merge fix
 
 ### Simple Restore  
 
-In correct directory run 
-
+In correct directory....
 list commits to choose from  
 
     git log --oneline   
 
-choose to go back 2
+choose to change files in directory to go back 2 versions
 
     git checkout head~2  
 
-choose to load file n from 2 commits back
+choose to load "file n" to working from 2 commits back  
 
-    git checkout head~2  "filen"  
+    git checkout head~2  "file n"  
 
-reset to master
+reset to working files to master
 
     git checkout master
