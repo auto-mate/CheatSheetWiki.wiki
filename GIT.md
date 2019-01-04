@@ -12,6 +12,7 @@
 * [restore earlier committed file in windows CMD](#restore-earlier-committed-file-in-windows-cmd)
 * [shared network walkthrough](#shared-network-walkthrough)
 * [roll back and return](#roll-back-and-return)
+* [Simple Restore](#simple-restore)
 
 ### status
 
@@ -193,3 +194,24 @@ ensure you are in master
 now merge fix
 
     git merge fix
+
+
+### Simple Restore  
+
+In correct directory run 
+
+list commits to choose from  
+
+    git log --oneline   
+
+choose to go back 2
+
+    git checkout head~2  
+
+choose to load file n from 2 commits back
+
+    git checkout head~2  "filen"  
+
+reset to master
+
+    git checkout master
