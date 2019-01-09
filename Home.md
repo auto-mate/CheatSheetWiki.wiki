@@ -10,7 +10,7 @@
 [Python](Python)|[Powershell](Powershell)
 [SAP](SAP)|[SQL](SQL)
 [VB .Net](VB-.Net)|[VB VBA](VBA)
-[VBS](VBS)
+[VBS](VBS)|[VS Code Snippets](VS-Code-Snippets)
 
 ## Print PDF From Chrome wait for Load
 
