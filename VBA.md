@@ -6,27 +6,81 @@
 Try **InternetExplorerMedium** instead where disconnection occuring
 
 # References
-Pass an array of full file paths to **loadPassedRefs(RefsArr())** to delete all but built in references and add the set in the Passed Array.  To list the Current array use:-
+
+In Access you may need to remove references before closing so that opening in say Access 2010 a database saved in 2013 Missing References won't exist that are difficult to remove.
+
+i.e. Run below before closing
+
+    Sub clearVBRefs()
+        '// On Close Removes all refs so that missing refs don't cause an issue
+        
+        On Error Resume Next
+        Set refColl = VBE.ActiveVBProject.References
+
+        For n = Application.VBE.ActiveVBProject.References.Count To 1 Step -1
+            If Application.VBE.ActiveVBProject.References(n).BuiltIn = False Then
+               Application.VBE.ActiveVBProject.References.Remove (refColl(n))
+            End If
+        Next
+        
+    End Sub
+
+On startup Load Refs
+
+As an example create an array of Refs in **AddRequiredRefs()** then
+pass the array of full file paths to **loadPassedRefs(RefsArr())** to add the set in the Passed Array.  
+_To list the Current array use:-_
 
 _For n=1 to Application.VBE.ActiveVBProject.References.Count:Debug.Print Application.VBE.ActiveVBProject.References(n).FullPath :next_
 
-Use **Application.Version** to determine what to send if using file with multiple office versions.
+NB Can Use **Application.Version** to determine what to send if using file with multiple office versions. (Not Shown)
+
+e.g.
+
+    Sub AddRequiredRefs()
+
+        Dim refColl As Object
+        Dim Refs(10)
+        
+        Set refColl = VBE.ActiveVBProject.References
+        
+        
+        Refs(0) = "C:\PROGRA~2\COMMON~1\MICROS~1\VBA\VBA7\VBE7.DLL"
+        Refs(1) = "C:\Program Files (x86)\Microsoft Office\Office14\MSACC.OLB"
+        Refs(2) = "C:\Windows\SysWOW64\stdole2.tlb"
+        Refs(3) = "C:\Program Files (x86)\Common Files\Microsoft Shared\OFFICE14\ACEDAO.DLL"
+        Refs(4) = "C:\WINDOWS\SysWOW64\mshtml.tlb"
+        Refs(5) = "UIAutomationCore.dll"
+        Refs(6) = "C:\Windows\SysWOW64\ieframe.dll"
+
+        '// Load EXCEL Where Machines May be Running Office15 or 14
+        '// ########################################################
+        If Dir("C:\Program Files (x86)\Microsoft Office\Office15\EXCEL.EXE") <> "" Then
+            Refs(7) = "C:\Program Files (x86)\Microsoft Office\Office15\EXCEL.EXE"
+        Else
+            Refs(7) = "C:\Program Files (x86)\Microsoft Office\Office14\EXCEL.EXE"
+        End If
+
+        '// Load OUTLOOK Where Machines May be Running Office15 or 14    
+        '// #########################################################
+        If Dir("C:\Program Files (x86)\Microsoft Office\Office15\MSOUTL.OLB") <> "" Then
+            Refs(8) = "C:\Program Files (x86)\Microsoft Office\Office15\MSOUTL.OLB"
+        Else
+            Refs(8) = "C:\Program Files (x86)\Microsoft Office\Office14\MSOUTL.OLB"
+        End If
+        
+        Refs(9) = "C:\Program Files (x86)\Common Files\microsoft shared\DAO\dao360.dll"
+    
+        loadPassedRefs Refs
+    
+    End Sub
+
 
     Sub loadPassedRefs(RefsArr())
 
         On Error Resume Next
 
         Dim n As Integer
-        Dim currentRef As String
-        Dim refColl As Object
-
-        Set refColl = VBE.ActiveVBProject.References
-    
-        For n = Application.VBE.ActiveVBProject.References.Count To 1 Step -1
-            If Application.VBE.ActiveVBProject.References(n).BuiltIn = False Then
-               Application.VBE.ActiveVBProject.References.Remove (refColl(n))
-            End If
-        Next
 
         For n = 1 To UBound(RefsArr)
             Application.VBE.ActiveVBProject.References.AddFromFile (RefsArr(n))
@@ -262,6 +316,9 @@ Use **Application.Version** to determine what to send if using file with multipl
     Set Connection = SapApplication.OpenConnection("Your Systems Name", True)  
     Set sessionN = Connection.Children(0)
 
+    '//NB Connection Can be set up as follows to avoid "Your Systems Name" differences on different pc's error as
+    Set Connection = SapApplication.OpenConnectionByConnectionString("/M/messageServerAddress/S/36**/G/group", True, True)
+    '// where ** is the option order number e.g 02 = 3602
 
 
   ### Download Spool By Append Pages
