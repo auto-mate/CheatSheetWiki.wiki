@@ -8,6 +8,7 @@
 [HTML](HTML)|[JavaScript](JavaScript)
 [JQuery](JQuery)|[PHP](PHP)
 [Python](Python)|[Powershell](Powershell)
+[R](R)|
 [SAP](SAP)|[SQL](SQL)
 [VB .Net](VB-.Net)|[VB VBA](VBA)
 [VBS](VBS)|[VS Code Snippets](VS-Code-Snippets)
