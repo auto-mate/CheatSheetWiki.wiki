@@ -1,5 +1,6 @@
 # PHP
 
+[Access Object Variables](#access_object_variables)  
 [Arrays](#arrays)  
 [Cookies](#cookies)  
 [Dates](#dates)  
@@ -633,3 +634,27 @@ example displays $e on error.
 
     restore_error_handler();
 
+## Access Object Variables
+
+
+    <?php 
+
+    // Import File From Web
+    $fc=file_get_contents('http://addressToWebFileReturningJsonString'); 
+
+    // Where File is JSON string Convert To Object and Dump Output to Page
+    $jd=json_decode($fc);
+    print_r($jd);
+
+    // get a single value from object
+    echo $jd->{"nameOfVariableInObjectReturningA_SingleValue"};
+
+    //dump an item in the object
+    print_r($jd->{"nameOfVariableInObjectReturningAnArray"});
+
+    $counter=1;
+
+    // get the $counter value from the array in the object
+    echo $jd->{"nameOfVariableInObjectReturningAnArray"}{$counter};
+
+?>
