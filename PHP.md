@@ -1,6 +1,6 @@
 # PHP
 
-[Access Object Variables](#access_object_variables)  
+[Access Object Variables](#access-object-variables)  
 [Arrays](#arrays)  
 [Cookies](#cookies)  
 [Dates](#dates)  
