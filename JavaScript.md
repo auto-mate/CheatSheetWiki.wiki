@@ -342,7 +342,7 @@ e.g. in <button
 
 
 
-function AddScript(ref,message) {
+    function AddScript(ref,message) {
 
     /*
     ** Removes any existing script marked with "ref" at char 4
@@ -370,15 +370,4 @@ function AddScript(ref,message) {
     el      =  document.createElement("SCRIPT");
     el.text = "\r\n//ref " + ref + "\r\n" + "alert('"+message+"');" + "\r\n";
     document.body.appendChild(el);
-}
-
-
-
-</script>
-
-
-
-
-
-
-
+    }
