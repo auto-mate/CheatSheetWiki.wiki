@@ -342,6 +342,40 @@ e.g. in <button
 
 
 
+function AddScript(ref,message) {
+
+    /*
+    ** Removes any existing script marked with "ref" at char 4
+    ** Adds a script marks it with [ref] which shows message [message]    
+    ** The script will run when appended
+    */
+
+    //Set Flag To Alert Removal Required
+    rem = false;
+    // Get all the Scripts in the Body
+    scriptTags = document.body.getElementsByTagName("SCRIPT");
+
+    // Loop Scripts in the Body to find one with "ref" at the begining - if found set remove flag and exit
+    for ( n=0 ; n < scriptTags.length ; n++ ) {
+        if ( scriptTags[n].text.substr(4,3) == "ref" ) {
+            rem = true;
+            break;
+        }
+    }
+
+    // if remove flag set remove script
+    if ( rem == true ) { document.body.getElementsByTagName("SCRIPT")[n].remove(); }
+
+    // Create and append new script
+    el      =  document.createElement("SCRIPT");
+    el.text = "\r\n//ref " + ref + "\r\n" + "alert('"+message+"');" + "\r\n";
+    document.body.appendChild(el);
+}
+
+
+
+</script>
+
 
 
 
