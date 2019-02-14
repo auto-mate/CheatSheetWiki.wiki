@@ -13,6 +13,7 @@
 * [CONVERT](#convert)
 * [DELETE](#delete)  
 * [DROP](#drop)  
+* [DTEXEC.EXE](#dtexec)  
 * [Exists](#exists)
 * [FORMAT](#format)
 * [FirstLast](#firstlast)
@@ -620,3 +621,11 @@ For A Deeper analysis e.g.
     3        b        z        16 (5+9+2)
     3        c        z        9   (9)     
 
+
+## DTEXEC
+
+Find DTEXEC.EXE File There may be a 64 bit and 32 bit version here forcing the 32 bit by using the full path and describing the location of file to use with the /F option
+
+    "C:\Program Files (x86)\Microsoft SQL Server\140\DTS\Binn\DTExec.exe" /F "C:\...\SomeXmlDataForTF.dtsx"  
+
+To Create The File right click on Database/Tasks/ImportData use wizard until Save and Run Package Option and Select "Save SSIS Package" AND click "File system".  Name Package and finish.  It should then be saved.  You can edit the .dtsx package XML query to some extent.
