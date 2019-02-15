@@ -4,6 +4,8 @@
 * [Bypass Policy](#bypass-policy)
 * [Close all ie browsers and open new ie as object](#close-all-ie-browsers)
 * [Com Items List](#com-items-list)
+* [Date](#date)
+* [Dir](#dir)
 * [Drive Space](#drive-space)
 * [Form - Simple](#form---simple )
 * [Functions](#functions)
@@ -425,3 +427,12 @@ Uses Aliases Get-Childitem (gci), Where-Object (?),Get-ItemProperty (gp), Format
     gci HKLM:\Software\Classes -ea 0| ? {$_.PSChildName -match '^\w+\.\w+$' -and 
     (gp "$($_.PSPath)\CLSID" -ea 0)} | ft PSChildName
 
+
+## Date
+
+    $VarName=Get-Date
+    $Yesterday=Get-Date.AddDays(-1)
+
+## Dir
+
+    Get-ChildItem -File -Filter *PartOfFileNameToLookFor* -Path "C:\Some\Path\" -Recurse
