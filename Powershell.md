@@ -448,6 +448,7 @@ NB -LT,-LE,-GT,-GE,-EQ
 ## For
 
 NB -LT,-LE,-GT,-GE,-EQ
+Exit with {Break}
 
     for ( $n=0; $n -LT 10; $n++ ) {  
       Write-Output $n
