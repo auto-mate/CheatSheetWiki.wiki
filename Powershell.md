@@ -9,6 +9,7 @@
 * [Drive Space](#drive-space)
 * [Form - Simple](#form---simple )
 * [Functions](#functions)
+* [if](#if)
 * [Open A File And Read Lines](#open-a-file-and-read-lines)
 * [Open File and Read (Skip N Lines)](#open-file-and-read-skip-n-lines)
 * [Open File and Read (Skip X Lines :: Read Only First Y Lines)](#open-file-and-read-skip-x-lines--read-only-first-y-lines)
@@ -436,3 +437,9 @@ Uses Aliases Get-Childitem (gci), Where-Object (?),Get-ItemProperty (gp), Format
 ## Dir
 
     Get-ChildItem -File -Filter *PartOfFileNameToLookFor* -Path "C:\Some\Path\" -Recurse
+
+## If
+
+NB -LT,-LE,-GT,-GE,-EQ
+
+    IF ($x -LT $y) {Write-Output $date.Year}
