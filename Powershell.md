@@ -7,6 +7,7 @@
 * [Date](#date)
 * [Dir](#dir)
 * [Drive Space](#drive-space)
+* [For](#for)
 * [Form - Simple](#form---simple )
 * [Functions](#functions)
 * [if](#if)
@@ -443,3 +444,11 @@ Uses Aliases Get-Childitem (gci), Where-Object (?),Get-ItemProperty (gp), Format
 NB -LT,-LE,-GT,-GE,-EQ
 
     IF ($x -LT $y) {Write-Output $date.Year}
+
+## For
+
+NB -LT,-LE,-GT,-GE,-EQ
+
+    for ( $n=0; $n -LT 10; $n++ ) {  
+      Write-Output $n
+    }  
