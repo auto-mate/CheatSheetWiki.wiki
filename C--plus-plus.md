@@ -2,6 +2,7 @@
 * [include](#include)
 * [namespace](#namespace)
 * [read from a file](#read-from-a-file)
+* [write to file](#write-to-file)
 
 ## constants
 
@@ -59,6 +60,27 @@ now only cout is required
     }
 
 
+## write to file 
+
+    #include <iostream>
+    #include  <fstream>
+    #include <string>
+
+    using namespace std;
+
+    int main()
+    {
+
+        fPathString="C:\\temp\\test.txt";
+
+        ofstream fData(fPathString.c_str());
+        if (fData.is_open()) {
+            fData.write("Hello World",11);
+        }
+
+        fData.close();
+        return 0;
+    }
 
 
 
