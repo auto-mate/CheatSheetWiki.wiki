@@ -1,6 +1,17 @@
-
+* [constants](#constants)
 * [include](#include)
 * [namespace](#namespace)
+* [read from a file]()
+
+## constants
+
+e.g.
+
+    const double pi=3.14159;
+    const char* newLine = "\n";
+    const string newString = "All OK SO FAR!";
+
+
 
 ## include  
 
@@ -10,11 +21,45 @@ load a library e.g.
 
 ## namespace
 
-Rather than useing std::cout etc. use 
+Rather than using std::cout etc. use 
 
     using namespace std;  
 
 now only cout is required 
+
+
+## read from a file 
+
+    #include <iostream>
+    #include  <fstream>
+    #include <string>
+
+    using namespace std;
+
+    int main()
+    {
+
+        string fPathString;
+        cout << "Enter File To List: ";
+        cin >> fPathString;
+        cout << "Listing for " << fPathString << '\n\n';
+
+
+        string lineR;
+        ifstream fData(fPathString.c_str());
+        if (fData.is_open()) {
+            while ( getline(fData,lineR) ){
+                cout << lineR << '\n';
+            }
+        }
+
+        fData.close();
+
+        return 0;
+    }
+
+
+
 
 
 Sample Code
