@@ -4,6 +4,34 @@
 * [read from a file](#read-from-a-file)
 * [write to file](#write-to-file)
 
+## append to file
+
+use ios::app
+
+    #include <iostream>
+    #include  <fstream>
+    #include <string>
+
+    using namespace std;
+
+    int main()
+    {
+
+        fPathString="C:\\temp\\test.txt";
+
+        ofstream fData(fPathString.c_str(),ios::app);
+        if (fData.is_open()) {
+            fData.write("Hello World\n",12);
+
+        }
+
+        fData.close();
+
+        return 0;
+    }
+
+
+
 ## constants
 
 e.g.
