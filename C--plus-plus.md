@@ -1,3 +1,4 @@
+* [append to file](#append-to-file)
 * [constants](#constants)
 * [include](#include)
 * [namespace](#namespace)
