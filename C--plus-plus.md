@@ -1,11 +1,21 @@
 
 * [include](#include)
+* [namespace](#namespace)
 
 ## include  
 
 load a library e.g.
 
     #include <iostream>
+
+## namespace
+
+Rather than useing std::cout etc. use 
+
+    using namespace std;  
+
+now only cout is required 
+
 
 Sample Code
 
