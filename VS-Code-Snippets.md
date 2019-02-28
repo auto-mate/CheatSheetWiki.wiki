@@ -5,6 +5,8 @@ Saved as <someName>.code-snippets. Create with "User Snippets" Menu then "New  G
 
 Language Specific - Edit files as listed in "User Snippets" Menu
 
+* [favourite addins](#favourite-addins)
+
 * [bat.json](#bat.json)  
 * [php.json](#php.json)
 * [vbscript.json](#vbscript.json)  
@@ -297,3 +299,21 @@ Language Specific - Edit files as listed in "User Snippets" Menu
     }
 
 
+# favourite addins
+
+Beautify  
+Bookmarks  
+Code Runner  
+GitLens  
+hexdump for VSCode  
+PHP Debug  
+PowerShell  
+Python  
+R  
+Rainbow CSV  
+SQL Beautify  
+SQL Formatter  
+SQL Server (mssql)  
+SQLTools - Database Tools  
+VBScript  
+XML Tools  
