@@ -1,17 +1,12 @@
 # Welcome to the CheatSheetWiki Menu Page
 
-| Language | Menu |
-|-|-|
-[Bash](Bash)|[CMD](CMD)
-[CSharp](C-Sharp)|[C Plus Plus](C--plus-plus)
-[CSS](CSS)|[GIT](GIT)
-[HTML](HTML)|[JavaScript](JavaScript)
-[JQuery](JQuery)|[PHP](PHP)
-[Python](Python)|[Powershell](Powershell)
-[R](R)|
-[SAP](SAP)|[SQL](SQL)
-[VB .Net](VB-.Net)|[VB VBA](VBA)
-[VBS](VBS)|[VS Code Snippets](VS-Code-Snippets)
+| Language ||||
+|-|-|-|-|
+[Bash](Bash)|[CMD](CMD)|[CSharp](C-Sharp)|[C Plus Plus](C--plus-plus)
+[CSS](CSS)|[GIT](GIT)|[HTML](HTML)|[JavaScript](JavaScript)
+[JQuery](JQuery)|[M](M)|[PHP](PHP)|[Python](Python)
+[Powershell](Powershell)|[R](R)|[SAP](SAP)|[SQL](SQL)
+[VB .Net](VB-.Net)|[VB VBA](VBA)|[VBS](VBS)|[VS Code Snippets](VS-Code-Snippets)
 
 ## Print PDF From Chrome wait for Load
 
