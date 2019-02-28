@@ -14,8 +14,8 @@ Language Specific - Edit files as listed in "User Snippets" Menu
 
 
 # bat.json
-
-{
+Language Specific - Edit files as listed in "User Snippets" Menu
+    {
 
 		// Created by Andrew Harper
 		// Simple Bat Snippets [Command names only] For Visual Studio Code 
@@ -121,12 +121,12 @@ Language Specific - Edit files as listed in "User Snippets" Menu
 		"XCOPY": {"scope":"bat","prefix":"/XCOPY","body":["XCOPY"],"description":"Copies files and directory trees."},
 		"WMIC": {"scope":"bat","prefix":"/WMIC","body":["WMIC"],"description":"Displays WMI information inside interactive command shell."}
 
-}
+    }
 
 # php.json
 Language Specific - Edit files as listed in "User Snippets" Menu
 
-{
+    {
 	// Place your snippets for php here. Each snippet is defined under a snippet name and has a prefix, body and 
 	// description. The prefix is what is used to trigger the snippet and the body will be expanded and inserted. Possible variables are:
 	// $1, $2 for tab stops, $0 for the final cursor position, and ${1:label}, ${2:another} for placeholders. Placeholders with the 
@@ -157,12 +157,7 @@ Language Specific - Edit files as listed in "User Snippets" Menu
  			],
  	"description": "Common Date Uses"
 	 }
-
-
-
-}
-
-
+    }
 
 
 # vbscript.json
