@@ -5,8 +5,163 @@ Saved as <someName>.code-snippets. Create with "User Snippets" Menu then "New  G
 
 Language Specific - Edit files as listed in "User Snippets" Menu
 
-* [vbscript.json](#vbscript.json)  
 * [bat.json](#bat.json)  
+* [php.json](#php.json)
+* [vbscript.json](#vbscript.json)  
+
+
+
+
+
+# bat.json
+
+{
+
+		// Created by Andrew Harper
+		// Simple Bat Snippets [Command names only] For Visual Studio Code 
+
+		// Place your snippets for bat here. Each snippet is defined under a snippet name and has a prefix, body and 
+		// description. The prefix is what is used to trigger the snippet and the body will be expanded and inserted. Possible variables are:
+		// $1, $2 for tab stops, $0 for the final cursor position, and ${1:label}, ${2:another} for placeholders. Placeholders with the 
+		// same ids are connected.
+		// Example:
+		// "Print to console": {
+		// 	"prefix": "log",
+		// 	"body": [
+		// 		"console.log('$1');",
+		// 		"$2"
+		// 	],
+		// 	"description": "Log output to console"
+		// }
+
+		"ASSOC": {"scope":"bat","prefix":"/ASSOC","body":["ASSOC"],"description":"Displays or modifies file extension associations."},
+		"ATTRIB": {"scope":"bat","prefix":"/ATTRIB","body":["ATTRIB"],"description":"Displays or changes file attributes."},
+		"BREAK": {"scope":"bat","prefix":"/BREAK","body":["BREAK"],"description":"Sets or clears extended CTRL+C checking."},
+		"BCDEDIT": {"scope":"bat","prefix":"/BCDEDIT","body":["BCDEDIT"],"description":"Sets properties in boot database to control boot loading."},
+		"CACLS": {"scope":"bat","prefix":"/CACLS","body":["CACLS"],"description":"Displays or modifies access control lists (ACLs) of files."},
+		"CALL": {"scope":"bat","prefix":"/CALL","body":["CALL"],"description":"Calls one batch program from another."},
+		"CD": {"scope":"bat","prefix":"/CD","body":["CD"],"description":"Displays the name of or changes the current directory."},
+		"CHCP": {"scope":"bat","prefix":"/CHCP","body":["CHCP"],"description":"Displays or sets the active code page number."},
+		"CHDIR": {"scope":"bat","prefix":"/CHDIR","body":["CHDIR"],"description":"Displays the name of or changes the current directory."},
+		"CHKDSK": {"scope":"bat","prefix":"/CHKDSK","body":["CHKDSK"],"description":"Checks a disk and displays a status report."},
+		"CHKNTFS": {"scope":"bat","prefix":"/CHKNTFS","body":["CHKNTFS"],"description":"Displays or modifies the checking of disk at boot time."},
+		"CLS": {"scope":"bat","prefix":"/CLS","body":["CLS"],"description":"Clears the screen."},
+		"CMD": {"scope":"bat","prefix":"/CMD","body":["CMD"],"description":"Starts a new command interpreter.\n/C Run command specified by string and then terminates\n/K Run command specified by string but remains\n/S Modifies the treatment of string Re /C or /K \n/Q Turns echo off\n/D Disable AutoRun commands from registry\n/A Output of internal commands to a pipe/file to be ANSI\n/U Output of internal commands to a pipe/file to be Unicode\n/T:fg   Sets the fore/background colors \n/E:ON   Enable command extensions\n/E:OFF  Disable command extensions \n/V:ON   Enable delayed environment variable expansion using ! as the\n delimiter. For example, /V:ON would allow !var! to expand the\n variable var at execution time.  The var syntax expands variables\n at input time, which is quite a different thing when inside of a FOR\n loop.\n/V:OFF  Disable delayed environment expansion"},
+		"COLOR": {"scope":"bat","prefix":"/COLOR","body":["COLOR"],"description":"Sets the default console foreground and background colors."},
+		"COMP": {"scope":"bat","prefix":"/COMP","body":["COMP"],"description":"Compares the contents of two files or sets of files."},
+		"COMPACT": {"scope":"bat","prefix":"/COMPACT","body":["COMPACT"],"description":"Displays or alters the compression of files on NTFS partitions."},
+		"CONVERT": {"scope":"bat","prefix":"/CONVERT","body":["CONVERT"],"description":"Converts FAT volumes to NTFS.  You cannot convert the current drive."},
+		"COPY": {"scope":"bat","prefix":"/COPY","body":["COPY"],"description":"Copies one or more files to another location."},
+		"DATE": {"scope":"bat","prefix":"/DATE","body":["DATE"],"description":"Displays or sets the date."},
+		"DEL": {"scope":"bat","prefix":"/DEL","body":["DEL"],"description":"Deletes one or more files."},
+		"DIR": {"scope":"bat","prefix":"/DIR","body":["DIR"],"description":"Displays a list of files and subdirectories in a directory."},
+		"DISKCOMP": {"scope":"bat","prefix":"/DISKCOMP","body":["DISKCOMP"],"description":"Compares the contents of two floppy disks."},
+		"DISKCOPY": {"scope":"bat","prefix":"/DISKCOPY","body":["DISKCOPY"],"description":"Copies the contents of one floppy disk to another."},
+		"DISKPART": {"scope":"bat","prefix":"/DISKPART","body":["DISKPART"],"description":"Displays or configures Disk Partition properties."},
+		"DOSKEY": {"scope":"bat","prefix":"/DOSKEY","body":["DOSKEY"],"description":"Edits command lines, recalls Windows commands, and creates macros."},
+		"DRIVERQUERY": {"scope":"bat","prefix":"/DRIVERQUERY","body":["DRIVERQUERY"],"description":"Displays current device driver status and properties."},
+		"ECHO": {"scope":"bat","prefix":"/ECHO","body":["ECHO"],"description":"Displays messages, or turns command echoing on or off.\nUse @ in batch files line 1 to hide"},
+		"ENDLOCAL": {"scope":"bat","prefix":"/ENDLOCAL","body":["ENDLOCAL"],"description":"Ends localization of environment changes in a batch file."},
+		"ERASE": {"scope":"bat","prefix":"/ERASE","body":["ERASE"],"description":"Deletes one or more files."},
+		"EXIT": {"scope":"bat","prefix":"/EXIT","body":["EXIT"],"description":"Quits the CMD.EXE program (command interpreter)."},
+		"FC": {"scope":"bat","prefix":"/FC","body":["FC"],"description":"Compares two files or sets of files, and displays the differences between them."},
+		"FIND": {"scope":"bat","prefix":"/FIND","body":["FIND"],"description":"Searches for a text string in a file or files."},
+		"FINDSTR": {"scope":"bat","prefix":"/FINDSTR","body":["FINDSTR"],"description":"Searches for strings in files."},
+		"FOR": {"scope":"bat","prefix":"/FOR","body":["FOR"],"description":"Runs a specified command for each file in a set of files."},
+		"FORMAT": {"scope":"bat","prefix":"/FORMAT","body":["FORMAT"],"description":"Formats a disk for use with Windows."},
+		"FSUTIL": {"scope":"bat","prefix":"/FSUTIL","body":["FSUTIL"],"description":"Displays or configures the file system properties."},
+		"FTYPE": {"scope":"bat","prefix":"/FTYPE","body":["FTYPE"],"description":"Displays or modifies file types used in file extension associations."},
+		"GOTO": {"scope":"bat","prefix":"/GOTO","body":["GOTO"],"description":"Directs the Windows command interpreter to a labeled line in a batch program."},
+		"GPRESULT": {"scope":"bat","prefix":"/GPRESULT","body":["GPRESULT"],"description":"Displays Group Policy information for machine or user."},
+		"GRAFTABL": {"scope":"bat","prefix":"/GRAFTABL","body":["GRAFTABL"],"description":"Enables Windows to display an extended character set in graphics mode."},
+		"HELP": {"scope":"bat","prefix":"/HELP","body":["HELP"],"description":"Provides Help information for Windows commands."},
+		"ICACLS": {"scope":"bat","prefix":"/ICACLS","body":["ICACLS"],"description":"Display, modify, backup, or restore ACLs for files and directories."},
+		"IF": {"scope":"bat","prefix":"/IF","body":["IF"],"description":"Performs conditional processing in batch programs."},
+		"LABEL": {"scope":"bat","prefix":"/LABEL","body":["LABEL"],"description":"Creates, changes, or deletes the volume label of a disk."},
+		"MD": {"scope":"bat","prefix":"/MD","body":["MD"],"description":"Creates a directory."},
+		"MKDIR": {"scope":"bat","prefix":"/MKDIR","body":["MKDIR"],"description":"Creates a directory."},
+		"MKLINK": {"scope":"bat","prefix":"/MKLINK","body":["MKLINK"],"description":"Creates Symbolic Links and Hard Links"},
+		"MODE": {"scope":"bat","prefix":"/MODE","body":["MODE"],"description":"Configures a system device."},
+		"MORE": {"scope":"bat","prefix":"/MORE","body":["MORE"],"description":"Displays output one screen at a time."},
+		"MOVE": {"scope":"bat","prefix":"/MOVE","body":["MOVE"],"description":"Moves one or more files from one directory to another directory."},
+		"OPENFILES": {"scope":"bat","prefix":"/OPENFILES","body":["OPENFILES"],"description":"Displays files opened by remote users for a file share."},
+		"PATH": {"scope":"bat","prefix":"/PATH","body":["PATH"],"description":"Displays or sets a search path for executable files."},
+		"PAUSE": {"scope":"bat","prefix":"/PAUSE","body":["PAUSE"],"description":"Suspends processing of a batch file and displays a message."},
+		"POPD": {"scope":"bat","prefix":"/POPD","body":["POPD"],"description":"Restores the previous value of the current directory saved by PUSHD."},
+		"PRINT": {"scope":"bat","prefix":"/PRINT","body":["PRINT"],"description":"Prints a text file."},
+		"PROMPT": {"scope":"bat","prefix":"/PROMPT","body":["PROMPT"],"description":"Changes the Windows command prompt."},
+		"PUSHD": {"scope":"bat","prefix":"/PUSHD","body":["PUSHD"],"description":"Saves the current directory then changes it."},
+		"RD": {"scope":"bat","prefix":"/RD","body":["RD"],"description":"Removes a directory."},
+		"RECOVER": {"scope":"bat","prefix":"/RECOVER","body":["RECOVER"],"description":"Recovers readable information from a bad or defective disk."},
+		"REM": {"scope":"bat","prefix":"/REM","body":["REM"],"description":"Records comments (remarks) in batch files or CONFIG.SYS."},
+		"REN": {"scope":"bat","prefix":"/REN","body":["REN"],"description":"Renames a file or files."},
+		"RENAME": {"scope":"bat","prefix":"/RENAME","body":["RENAME"],"description":"Renames a file or files."},
+		"REPLACE": {"scope":"bat","prefix":"/REPLACE","body":["REPLACE"],"description":"Replaces files."},
+		"RMDIR": {"scope":"bat","prefix":"/RMDIR","body":["RMDIR"],"description":"Removes a directory."},
+		"ROBOCOPY": {"scope":"bat","prefix":"/ROBOCOPY","body":["ROBOCOPY"],"description":"Advanced utility to copy files and directory trees"},
+		"SET": {"scope":"bat","prefix":"/SET","body":["SET"],"description":"Displays, sets, or removes Windows environment variables."},
+		"SETLOCAL": {"scope":"bat","prefix":"/SETLOCAL","body":["SETLOCAL"],"description":"Begins localization of environment changes in a batch file."},
+		"SC": {"scope":"bat","prefix":"/SC","body":["SC"],"description":"Displays or configures services (background processes)."},
+		"SCHTASKS": {"scope":"bat","prefix":"/SCHTASKS","body":["SCHTASKS"],"description":"Schedules commands and programs to run on a computer."},
+		"SHIFT": {"scope":"bat","prefix":"/SHIFT","body":["SHIFT"],"description":"Shifts the position of replaceable parameters in batch files."},
+		"SHUTDOWN": {"scope":"bat","prefix":"/SHUTDOWN","body":["SHUTDOWN"],"description":"Allows proper local or remote shutdown of machine."},
+		"SORT": {"scope":"bat","prefix":"/SORT","body":["SORT"],"description":"Sorts input."},
+		"START": {"scope":"bat","prefix":"/START","body":["START"],"description":"Starts a separate window to run a specified program or command."},
+		"SUBST": {"scope":"bat","prefix":"/SUBST","body":["SUBST"],"description":"Associates a path with a drive letter."},
+		"SYSTEMINFO": {"scope":"bat","prefix":"/SYSTEMINFO","body":["SYSTEMINFO"],"description":"Displays machine specific properties and configuration."},
+		"TASKLIST": {"scope":"bat","prefix":"/TASKLIST","body":["TASKLIST"],"description":"Displays all currently running tasks including services."},
+		"TASKKILL": {"scope":"bat","prefix":"/TASKKILL","body":["TASKKILL"],"description":"Kill or stop a running process or application."},
+		"TIME": {"scope":"bat","prefix":"/TIME","body":["TIME"],"description":"Displays or sets the system time."},
+		"TITLE": {"scope":"bat","prefix":"/TITLE","body":["TITLE"],"description":"Sets the window title for a CMD.EXE session."},
+		"TREE": {"scope":"bat","prefix":"/TREE","body":["TREE"],"description":"Graphically displays the directory structure of a drive or path."},
+		"TYPE": {"scope":"bat","prefix":"/TYPE","body":["TYPE"],"description":"Displays the contents of a text file."},
+		"VER": {"scope":"bat","prefix":"/VER","body":["VER"],"description":"Displays the Windows version."},
+		"VERIFY": {"scope":"bat","prefix":"/VERIFY","body":["VERIFY"],"description":"Tells Windows whether to verify that your files are written correctly to a disk."},
+		"VOL": {"scope":"bat","prefix":"/VOL","body":["VOL"],"description":"Displays a disk volume label and serial number."},
+		"XCOPY": {"scope":"bat","prefix":"/XCOPY","body":["XCOPY"],"description":"Copies files and directory trees."},
+		"WMIC": {"scope":"bat","prefix":"/WMIC","body":["WMIC"],"description":"Displays WMI information inside interactive command shell."}
+
+}
+
+# php.json
+Language Specific - Edit files as listed in "User Snippets" Menu
+
+{
+	// Place your snippets for php here. Each snippet is defined under a snippet name and has a prefix, body and 
+	// description. The prefix is what is used to trigger the snippet and the body will be expanded and inserted. Possible variables are:
+	// $1, $2 for tab stops, $0 for the final cursor position, and ${1:label}, ${2:another} for placeholders. Placeholders with the 
+	// same ids are connected.
+	// Example:
+	// "Print to console": {
+	// 	"prefix": "log",
+	// 	"body": [
+	// 		"console.log('$1');",
+	// 		"$2"
+	// 	],
+	// 	"description": "Log output to console"
+	// }
+
+
+	 "Date General Uses": {
+		 "prefix": "date_AH_Uses",
+	 	"body": [			
+			"",
+			"\\$date=date_create(); // Today",			
+			"",			
+			"date_add(\\$date,date_interval_create_from_date_string(\"1 days\")); //-1 for 1 day back",
+			"",			
+			"\\$date=date_create_from_format('Y-m-d','2019-12-15');",
+			"",
+			"echo date_format(\\$date,'Y-m-d');",
+			"",
+ 			],
+ 	"description": "Common Date Uses"
+	 }
+
+
+
+}
+
 
 
 
@@ -147,112 +302,3 @@ Language Specific - Edit files as listed in "User Snippets" Menu
     }
 
 
-# bat.json
-
-{
-
-		// Created by Andrew Harper
-		// Simple Bat Snippets [Command names only] For Visual Studio Code 
-
-		// Place your snippets for bat here. Each snippet is defined under a snippet name and has a prefix, body and 
-		// description. The prefix is what is used to trigger the snippet and the body will be expanded and inserted. Possible variables are:
-		// $1, $2 for tab stops, $0 for the final cursor position, and ${1:label}, ${2:another} for placeholders. Placeholders with the 
-		// same ids are connected.
-		// Example:
-		// "Print to console": {
-		// 	"prefix": "log",
-		// 	"body": [
-		// 		"console.log('$1');",
-		// 		"$2"
-		// 	],
-		// 	"description": "Log output to console"
-		// }
-
-		"ASSOC": {"scope":"bat","prefix":"/ASSOC","body":["ASSOC"],"description":"Displays or modifies file extension associations."},
-		"ATTRIB": {"scope":"bat","prefix":"/ATTRIB","body":["ATTRIB"],"description":"Displays or changes file attributes."},
-		"BREAK": {"scope":"bat","prefix":"/BREAK","body":["BREAK"],"description":"Sets or clears extended CTRL+C checking."},
-		"BCDEDIT": {"scope":"bat","prefix":"/BCDEDIT","body":["BCDEDIT"],"description":"Sets properties in boot database to control boot loading."},
-		"CACLS": {"scope":"bat","prefix":"/CACLS","body":["CACLS"],"description":"Displays or modifies access control lists (ACLs) of files."},
-		"CALL": {"scope":"bat","prefix":"/CALL","body":["CALL"],"description":"Calls one batch program from another."},
-		"CD": {"scope":"bat","prefix":"/CD","body":["CD"],"description":"Displays the name of or changes the current directory."},
-		"CHCP": {"scope":"bat","prefix":"/CHCP","body":["CHCP"],"description":"Displays or sets the active code page number."},
-		"CHDIR": {"scope":"bat","prefix":"/CHDIR","body":["CHDIR"],"description":"Displays the name of or changes the current directory."},
-		"CHKDSK": {"scope":"bat","prefix":"/CHKDSK","body":["CHKDSK"],"description":"Checks a disk and displays a status report."},
-		"CHKNTFS": {"scope":"bat","prefix":"/CHKNTFS","body":["CHKNTFS"],"description":"Displays or modifies the checking of disk at boot time."},
-		"CLS": {"scope":"bat","prefix":"/CLS","body":["CLS"],"description":"Clears the screen."},
-		"CMD": {"scope":"bat","prefix":"/CMD","body":["CMD"],"description":"Starts a new command interpreter.\n/C Run command specified by string and then terminates\n/K Run command specified by string but remains\n/S Modifies the treatment of string Re /C or /K \n/Q Turns echo off\n/D Disable AutoRun commands from registry\n/A Output of internal commands to a pipe/file to be ANSI\n/U Output of internal commands to a pipe/file to be Unicode\n/T:fg   Sets the fore/background colors \n/E:ON   Enable command extensions\n/E:OFF  Disable command extensions \n/V:ON   Enable delayed environment variable expansion using ! as the\n delimiter. For example, /V:ON would allow !var! to expand the\n variable var at execution time.  The var syntax expands variables\n at input time, which is quite a different thing when inside of a FOR\n loop.\n/V:OFF  Disable delayed environment expansion"},
-		"COLOR": {"scope":"bat","prefix":"/COLOR","body":["COLOR"],"description":"Sets the default console foreground and background colors."},
-		"COMP": {"scope":"bat","prefix":"/COMP","body":["COMP"],"description":"Compares the contents of two files or sets of files."},
-		"COMPACT": {"scope":"bat","prefix":"/COMPACT","body":["COMPACT"],"description":"Displays or alters the compression of files on NTFS partitions."},
-		"CONVERT": {"scope":"bat","prefix":"/CONVERT","body":["CONVERT"],"description":"Converts FAT volumes to NTFS.  You cannot convert the current drive."},
-		"COPY": {"scope":"bat","prefix":"/COPY","body":["COPY"],"description":"Copies one or more files to another location."},
-		"DATE": {"scope":"bat","prefix":"/DATE","body":["DATE"],"description":"Displays or sets the date."},
-		"DEL": {"scope":"bat","prefix":"/DEL","body":["DEL"],"description":"Deletes one or more files."},
-		"DIR": {"scope":"bat","prefix":"/DIR","body":["DIR"],"description":"Displays a list of files and subdirectories in a directory."},
-		"DISKCOMP": {"scope":"bat","prefix":"/DISKCOMP","body":["DISKCOMP"],"description":"Compares the contents of two floppy disks."},
-		"DISKCOPY": {"scope":"bat","prefix":"/DISKCOPY","body":["DISKCOPY"],"description":"Copies the contents of one floppy disk to another."},
-		"DISKPART": {"scope":"bat","prefix":"/DISKPART","body":["DISKPART"],"description":"Displays or configures Disk Partition properties."},
-		"DOSKEY": {"scope":"bat","prefix":"/DOSKEY","body":["DOSKEY"],"description":"Edits command lines, recalls Windows commands, and creates macros."},
-		"DRIVERQUERY": {"scope":"bat","prefix":"/DRIVERQUERY","body":["DRIVERQUERY"],"description":"Displays current device driver status and properties."},
-		"ECHO": {"scope":"bat","prefix":"/ECHO","body":["ECHO"],"description":"Displays messages, or turns command echoing on or off.\nUse @ in batch files line 1 to hide"},
-		"ENDLOCAL": {"scope":"bat","prefix":"/ENDLOCAL","body":["ENDLOCAL"],"description":"Ends localization of environment changes in a batch file."},
-		"ERASE": {"scope":"bat","prefix":"/ERASE","body":["ERASE"],"description":"Deletes one or more files."},
-		"EXIT": {"scope":"bat","prefix":"/EXIT","body":["EXIT"],"description":"Quits the CMD.EXE program (command interpreter)."},
-		"FC": {"scope":"bat","prefix":"/FC","body":["FC"],"description":"Compares two files or sets of files, and displays the differences between them."},
-		"FIND": {"scope":"bat","prefix":"/FIND","body":["FIND"],"description":"Searches for a text string in a file or files."},
-		"FINDSTR": {"scope":"bat","prefix":"/FINDSTR","body":["FINDSTR"],"description":"Searches for strings in files."},
-		"FOR": {"scope":"bat","prefix":"/FOR","body":["FOR"],"description":"Runs a specified command for each file in a set of files."},
-		"FORMAT": {"scope":"bat","prefix":"/FORMAT","body":["FORMAT"],"description":"Formats a disk for use with Windows."},
-		"FSUTIL": {"scope":"bat","prefix":"/FSUTIL","body":["FSUTIL"],"description":"Displays or configures the file system properties."},
-		"FTYPE": {"scope":"bat","prefix":"/FTYPE","body":["FTYPE"],"description":"Displays or modifies file types used in file extension associations."},
-		"GOTO": {"scope":"bat","prefix":"/GOTO","body":["GOTO"],"description":"Directs the Windows command interpreter to a labeled line in a batch program."},
-		"GPRESULT": {"scope":"bat","prefix":"/GPRESULT","body":["GPRESULT"],"description":"Displays Group Policy information for machine or user."},
-		"GRAFTABL": {"scope":"bat","prefix":"/GRAFTABL","body":["GRAFTABL"],"description":"Enables Windows to display an extended character set in graphics mode."},
-		"HELP": {"scope":"bat","prefix":"/HELP","body":["HELP"],"description":"Provides Help information for Windows commands."},
-		"ICACLS": {"scope":"bat","prefix":"/ICACLS","body":["ICACLS"],"description":"Display, modify, backup, or restore ACLs for files and directories."},
-		"IF": {"scope":"bat","prefix":"/IF","body":["IF"],"description":"Performs conditional processing in batch programs."},
-		"LABEL": {"scope":"bat","prefix":"/LABEL","body":["LABEL"],"description":"Creates, changes, or deletes the volume label of a disk."},
-		"MD": {"scope":"bat","prefix":"/MD","body":["MD"],"description":"Creates a directory."},
-		"MKDIR": {"scope":"bat","prefix":"/MKDIR","body":["MKDIR"],"description":"Creates a directory."},
-		"MKLINK": {"scope":"bat","prefix":"/MKLINK","body":["MKLINK"],"description":"Creates Symbolic Links and Hard Links"},
-		"MODE": {"scope":"bat","prefix":"/MODE","body":["MODE"],"description":"Configures a system device."},
-		"MORE": {"scope":"bat","prefix":"/MORE","body":["MORE"],"description":"Displays output one screen at a time."},
-		"MOVE": {"scope":"bat","prefix":"/MOVE","body":["MOVE"],"description":"Moves one or more files from one directory to another directory."},
-		"OPENFILES": {"scope":"bat","prefix":"/OPENFILES","body":["OPENFILES"],"description":"Displays files opened by remote users for a file share."},
-		"PATH": {"scope":"bat","prefix":"/PATH","body":["PATH"],"description":"Displays or sets a search path for executable files."},
-		"PAUSE": {"scope":"bat","prefix":"/PAUSE","body":["PAUSE"],"description":"Suspends processing of a batch file and displays a message."},
-		"POPD": {"scope":"bat","prefix":"/POPD","body":["POPD"],"description":"Restores the previous value of the current directory saved by PUSHD."},
-		"PRINT": {"scope":"bat","prefix":"/PRINT","body":["PRINT"],"description":"Prints a text file."},
-		"PROMPT": {"scope":"bat","prefix":"/PROMPT","body":["PROMPT"],"description":"Changes the Windows command prompt."},
-		"PUSHD": {"scope":"bat","prefix":"/PUSHD","body":["PUSHD"],"description":"Saves the current directory then changes it."},
-		"RD": {"scope":"bat","prefix":"/RD","body":["RD"],"description":"Removes a directory."},
-		"RECOVER": {"scope":"bat","prefix":"/RECOVER","body":["RECOVER"],"description":"Recovers readable information from a bad or defective disk."},
-		"REM": {"scope":"bat","prefix":"/REM","body":["REM"],"description":"Records comments (remarks) in batch files or CONFIG.SYS."},
-		"REN": {"scope":"bat","prefix":"/REN","body":["REN"],"description":"Renames a file or files."},
-		"RENAME": {"scope":"bat","prefix":"/RENAME","body":["RENAME"],"description":"Renames a file or files."},
-		"REPLACE": {"scope":"bat","prefix":"/REPLACE","body":["REPLACE"],"description":"Replaces files."},
-		"RMDIR": {"scope":"bat","prefix":"/RMDIR","body":["RMDIR"],"description":"Removes a directory."},
-		"ROBOCOPY": {"scope":"bat","prefix":"/ROBOCOPY","body":["ROBOCOPY"],"description":"Advanced utility to copy files and directory trees"},
-		"SET": {"scope":"bat","prefix":"/SET","body":["SET"],"description":"Displays, sets, or removes Windows environment variables."},
-		"SETLOCAL": {"scope":"bat","prefix":"/SETLOCAL","body":["SETLOCAL"],"description":"Begins localization of environment changes in a batch file."},
-		"SC": {"scope":"bat","prefix":"/SC","body":["SC"],"description":"Displays or configures services (background processes)."},
-		"SCHTASKS": {"scope":"bat","prefix":"/SCHTASKS","body":["SCHTASKS"],"description":"Schedules commands and programs to run on a computer."},
-		"SHIFT": {"scope":"bat","prefix":"/SHIFT","body":["SHIFT"],"description":"Shifts the position of replaceable parameters in batch files."},
-		"SHUTDOWN": {"scope":"bat","prefix":"/SHUTDOWN","body":["SHUTDOWN"],"description":"Allows proper local or remote shutdown of machine."},
-		"SORT": {"scope":"bat","prefix":"/SORT","body":["SORT"],"description":"Sorts input."},
-		"START": {"scope":"bat","prefix":"/START","body":["START"],"description":"Starts a separate window to run a specified program or command."},
-		"SUBST": {"scope":"bat","prefix":"/SUBST","body":["SUBST"],"description":"Associates a path with a drive letter."},
-		"SYSTEMINFO": {"scope":"bat","prefix":"/SYSTEMINFO","body":["SYSTEMINFO"],"description":"Displays machine specific properties and configuration."},
-		"TASKLIST": {"scope":"bat","prefix":"/TASKLIST","body":["TASKLIST"],"description":"Displays all currently running tasks including services."},
-		"TASKKILL": {"scope":"bat","prefix":"/TASKKILL","body":["TASKKILL"],"description":"Kill or stop a running process or application."},
-		"TIME": {"scope":"bat","prefix":"/TIME","body":["TIME"],"description":"Displays or sets the system time."},
-		"TITLE": {"scope":"bat","prefix":"/TITLE","body":["TITLE"],"description":"Sets the window title for a CMD.EXE session."},
-		"TREE": {"scope":"bat","prefix":"/TREE","body":["TREE"],"description":"Graphically displays the directory structure of a drive or path."},
-		"TYPE": {"scope":"bat","prefix":"/TYPE","body":["TYPE"],"description":"Displays the contents of a text file."},
-		"VER": {"scope":"bat","prefix":"/VER","body":["VER"],"description":"Displays the Windows version."},
-		"VERIFY": {"scope":"bat","prefix":"/VERIFY","body":["VERIFY"],"description":"Tells Windows whether to verify that your files are written correctly to a disk."},
-		"VOL": {"scope":"bat","prefix":"/VOL","body":["VOL"],"description":"Displays a disk volume label and serial number."},
-		"XCOPY": {"scope":"bat","prefix":"/XCOPY","body":["XCOPY"],"description":"Copies files and directory trees."},
-		"WMIC": {"scope":"bat","prefix":"/WMIC","body":["WMIC"],"description":"Displays WMI information inside interactive command shell."}
-
-}
