@@ -1,3 +1,21 @@
+format  
+
+    let  
+       b=a,  
+       c=amended(b)  
+
+     in 
+       b  
+
+concat  
+
+To make 'OK'...  
+
+    x = "'" & "OK" & "'",  
+
+sample  
+
+
     let
 
         PSource = Excel.CurrentWorkbook(){[Name="SomeTableName"]}[Content],
