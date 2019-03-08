@@ -362,7 +362,8 @@ e.g. Change Column Type
 
 Change Column Name  
 
-    ALTER TABLE [TableName] RENAME COLUMN [OldColName] TO [NewColName];  
+    ALTER TABLE [TableName] RENAME COLUMN [OldColName] TO [NewColName];  /* NOT WORKING ! */
+    exec sp_rename 'dbName.dbo.tblName.FieldName','newFieldName','COLUMN' /* SEEMS OK */
 
 ADD Column  
 
