@@ -3,6 +3,7 @@
 * [Clip](#clip)
 * [FOR List](#for_list)
 * [FINDSTR](#findstr)
+* [Groups](#groups)
 * [IF](#if)
 * [Joining Commands](#multipart-commands)
 * [Keyboard Shortcuts](#keyboard-shortcuts)
@@ -208,4 +209,16 @@ Or
     /E match pattern at end of row
     /R regex  e.g.   ".=any" "*=repeat prev" "[a-z]=range" "^=beginning of row" "$=end of row"
     
+
+## Groups
+
+To show membership of groups 
+
+     1.  press windows key + r  
+     2.  type     cmd     and press return  
+     3.  in the console type      gpresult /R > %USERPROFILE%\Desktop\groups.txt  
+     4.  View file groups.txt that should be on your desktop  
+
+
+
 
