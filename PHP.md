@@ -247,6 +247,14 @@ session variables set with $_SESSION
      echo "<BR>";  
      echo count($ArrVar);  
 
+PUSH
+
+Add to the end of an array
+
+    $testArray = array( "a", "b" );  
+    array_push( $testArray, "c", "d" );  
+    print_r( $testArray );  
+
 
 ## Include Once
 
