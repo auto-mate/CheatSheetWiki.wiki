@@ -692,3 +692,14 @@ Use of foreach to loop an array.
     $dir=scandir("C:\\temp\\");   
     foreach ($dir as $str) {echo $str . "\n";}  
 
+Array Sort Reverse Order  
+
+    arsort($someArray);  
+    print_R($someArray);  
+
+Array Sort Ascending Order  
+
+    asort($someArray);  
+    print_R($someArray);  
+
+
