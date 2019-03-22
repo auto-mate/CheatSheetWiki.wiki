@@ -8,6 +8,7 @@
 [Directory List](#directory-list)  
 [Show SqlView TSQL](#show-sqlview-tsql)  
 [Any File As <xmp>](#any-file-as-xmp)  
+[Foreach Array Item](#foreach-array-item)  
 [Functions and Globals](#functions-and-globals)  
 [If and $_GET](#if-and-_get)  
 [Include Once](#include-once)  
@@ -675,3 +676,11 @@ NB implode rejoins a row with  delimiter of your choice.
 use scandir("path") to return an array of filenames
 
     print_r( scandir("C:\\temp\\") );   
+
+## Foreach Array Item  
+
+Use of foreach to loop an array.
+
+    $dir=scandir("C:\\temp\\");   
+    foreach ($dir as $str) {echo $str . "\n";}  
+
