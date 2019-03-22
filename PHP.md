@@ -257,11 +257,28 @@ Add "D" and "E" to the end of an array...
     array_push( $testArray, "D", "E" );  
     print_r( $testArray );  
 
+NB Can use arsort($someArray,0 to 5 as below);  
+0 = SORT_REGULAR - Default. Compare items normally (don't change types)
+1 = SORT_NUMERIC - Compare items numerically
+2 = SORT_STRING - Compare items as strings
+3 = SORT_LOCALE_STRING - Compare items as strings, based on current locale
+4 = SORT_NATURAL - Compare items as strings using natural ordering
+5 = SORT_FLAG_CASE -
+
+
 
 **Array Sort Reverse Order ** 
 
     arsort($someArray);  
     print_R($someArray);  
+
+NB Can use arsort($someArray,0 to 5 as below);  
+0 = SORT_REGULAR - Default. Compare items normally (don't change types)
+1 = SORT_NUMERIC - Compare items numerically
+2 = SORT_STRING - Compare items as strings
+3 = SORT_LOCALE_STRING - Compare items as strings, based on current locale
+4 = SORT_NATURAL - Compare items as strings using natural ordering
+5 = SORT_FLAG_CASE -
 
 **Array Sort Ascending Order**  
 
