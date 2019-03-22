@@ -5,6 +5,7 @@
 [Cookies](#cookies)  
 [Dates](#dates)  
 [Documentor](#documentor)  
+[Directory List](#directory-list)  
 [Show SqlView TSQL](#show-sqlview-tsql)  
 [Any File As <xmp>](#any-file-as-xmp)  
 [Functions and Globals](#functions-and-globals)  
@@ -12,6 +13,7 @@
 [Include Once](#include-once)  
 [JSON Encode and stdClass Object](#json-encode)  
 [Number Format](#number-format)  
+[Parse](#parse)  
 [PHP Tags](#php-tags)  
 [Run Function](#run-function)  
 [Sessions](#sessions)  
@@ -658,3 +660,18 @@ example displays $e on error.
     echo $jd->{"nameOfVariableInObjectReturningAnArray"}{$counter};
 
 ?>
+
+## Parse
+
+Create an Array $N by parsing "h,j" where "," is the delimiter.
+
+    $N=explode(',','h,j');   
+
+NB implode rejoins a row with  delimiter of your choice.
+
+
+## Directory List  
+
+use scandir("path") to return an array of filenames
+
+    print_r( scandir("C:\\temp\\") );   
