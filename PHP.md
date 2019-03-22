@@ -242,18 +242,34 @@ session variables set with $_SESSION
 
 ## Arrays
 
+See Also foreach
+
      $ArrVar = array("A", "B", "C");  
      echo $ArrVar[0] . ", " . $ArrVar[1] . " and " . $ArrVar[2] . ".";   
      echo "<BR>";  
      echo count($ArrVar);  
 
-PUSH
+**PUSH**
 
 Add "D" and "E" to the end of an array...
 
     $testArray = array( "A", "B", "C" );  
     array_push( $testArray, "D", "E" );  
     print_r( $testArray );  
+
+
+**Array Sort Reverse Order ** 
+
+    arsort($someArray);  
+    print_R($someArray);  
+
+**Array Sort Ascending Order**  
+
+    asort($someArray);  
+    print_R($someArray);  
+
+
+
 
 
 ## Include Once
@@ -691,15 +707,5 @@ Use of foreach to loop an array.
 
     $dir=scandir("C:\\temp\\");   
     foreach ($dir as $str) {echo $str . "\n";}  
-
-Array Sort Reverse Order  
-
-    arsort($someArray);  
-    print_R($someArray);  
-
-Array Sort Ascending Order  
-
-    asort($someArray);  
-    print_R($someArray);  
 
 
