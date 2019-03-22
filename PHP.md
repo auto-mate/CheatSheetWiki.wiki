@@ -249,10 +249,10 @@ session variables set with $_SESSION
 
 PUSH
 
-Add to the end of an array
+Add "D" and "E" to the end of an array...
 
-    $testArray = array( "a", "b" );  
-    array_push( $testArray, "c", "d" );  
+    $testArray = array( "A", "B", "C" );  
+    array_push( $testArray, "D", "E" );  
     print_r( $testArray );  
 
 
