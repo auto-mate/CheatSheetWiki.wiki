@@ -22,6 +22,7 @@
 [Switch](#switch)  
 [Variables](#variables)  
 [Using Data From SQL Server](#using-data-from-sql-server)    
+[XML](#xml)
 
 ## PHP Tags
     <?php
@@ -726,3 +727,59 @@ Use of foreach to loop an array.
     foreach ($dir as $str) {echo $str . "\n";}  
 
 
+## XML  
+
+    <?php
+
+    // Include <?xml version='1.0' encoding='UTF-8'?> straight after [ " ] 
+    //********************************************************************
+    $myXMLData =
+        
+    "<?xml version='1.0' encoding='UTF-8'?>
+
+    <notes>
+    <note>
+    <to>To You 01 </to>
+    <from> From 01 </from>
+    <heading> Title 01 </heading>
+    <body> Body 01 </body>
+    </note>
+
+    <note>
+    <to> To You 02 </to>
+    <other>Other 2</other>
+    </note>
+
+    </notes>";
+
+    // Best to use or die 
+    //*******************
+    $xml=simplexml_load_string($myXMLData) ;  //or die("Error: Cannot create object");
+
+    // Ref by obj->name[index no]->valuedItemName
+    //********************************************
+    echo "<BR>";
+    echo $xml->note[0]->from;
+
+    echo "<BR>";
+    echo $xml->note[0]->to;
+
+    echo "<BR>";
+    echo $xml->note[1]->to;
+
+
+    echo "<BR>";
+
+
+    // Use foreach to loop all
+    //*************************
+    foreach ($xml->note as $note) {
+
+        echo $note->to    . "<BR>";
+        echo $note->from  . "<BR>";
+        echo $note->other . "<BR>";
+
+
+    }
+
+    ?>
