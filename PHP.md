@@ -19,6 +19,7 @@
 [Run Function](#run-function)  
 [Sessions](#sessions)  
 [Try Catch](#try-catch)  
+[shell_exec](#shell_exec)
 [Switch](#switch)  
 [Variables](#variables)  
 [Using Data From SQL Server](#using-data-from-sql-server)    
@@ -783,3 +784,11 @@ Use of foreach to loop an array.
     }
 
     ?>
+
+
+## shell_exec
+
+Use shell_exec to run a shell command. exec is similar but only returns the last line of any output.
+Example to put the contents of textFile.txt into variable $x
+
+    $x = shell_exec("TYPE C:\\folder\\textFile.txt");   
