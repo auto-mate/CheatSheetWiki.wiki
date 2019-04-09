@@ -5,6 +5,7 @@
 [Directory List Recursive](#directory-list-recursive)  
 [Excel Example](#excel-example)  
 [File List Recursive](#file-list-recursive)  
+[Forms From Form Project Debug Help](#forms-from-form-project-debug-help)  
 [Forms From Scratch](#forms-from-scratch)  
 [Message Box](#message-box)  
 [Multiple Code Files](#multiple-code-files)  
@@ -355,3 +356,33 @@ NB Run in comand line as  C:\...\dotnet projectname.dll
     }
 
 
+## Forms From Form Project Debug Help  
+
+    using System;
+    using System.Collections.Generic;
+    using System.Linq;
+    using System.Threading.Tasks;
+    using System.Windows.Forms;
+
+    namespace YourProjectName
+    {
+    	static class Program
+    	{
+		/// <summary>
+		/// The main entry point for the application.
+		/// </summary>
+		[STAThread]
+		static void Main()
+		{
+			Application.EnableVisualStyles();
+			Application.SetCompatibleTextRenderingDefault(false);
+                        //A form class has been created as Form 1 below is the standard Run method
+			//Application.Run(new Form1());	
+
+                        // Run this way so that the form can be viewed as local variable FF in debug....
+			Form1 FF = new Form1();
+			FF.ShowDialog();
+		}
+	}
+
+    }
