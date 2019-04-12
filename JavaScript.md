@@ -394,6 +394,6 @@ function testPost( webUrl, postDataKeyNameValuePairs ) {
       document.body.appendChild( f );
       f.submit();
 
-   }
+    }  
 
-   testPost(  "TEST.php" , {t1:'v1',t2:'v2',t3:3}  );
+    testPost(  "TEST.php" , {t1:'v1',t2:'v2',t3:3}  );  
