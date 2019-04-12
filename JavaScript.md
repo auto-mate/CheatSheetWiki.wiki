@@ -377,23 +377,24 @@ e.g. in <button
     function testPost( webUrl, postDataKeyNameValuePairs ) {
 
       f=document.createElement( "form" );
-        f.method = "post";
-        f.action = webUrl
+        f.method            = "post";
+        f.action            =  webUrl;
+        f.style.visibility  = "hidden";
 
-      for (elem in postDataKeyNameValuePairs) {
-        i=document.createElement( "input" );
+      for ( elem in postDataKeyNameValuePairs ) {
+        i = document.createElement ( "input" );
           i.name  = elem;
-          i.value = postDataKeyNameValuePairs[elem];      
+          i.value = postDataKeyNameValuePairs[ elem ];      
         f.appendChild( i );
       }
 
-      s=document.createElement( "input" );
+      s = document.createElement ( "input" );
         s.type = "submit";
-      f.appendChild( s );
+      f.appendChild ( s );
 
-      document.body.appendChild( f );
-      f.submit();
+      document.body.appendChild ( f );
+      f.submit ();
 
     }  
 
-    testPost(  "TEST.php" , {t1:'v1',t2:'v2',t3:3}  );  
+    testPost (  "TEST.php" , {t1:'v1',t2:'v2',t3:3}  );  
