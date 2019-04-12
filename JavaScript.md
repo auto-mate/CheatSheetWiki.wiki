@@ -12,6 +12,7 @@
 [onclick](#onclick)  
 [operators](#operators)  
 [ploty.js](#ploty-js)
+[POST TEST](#post-test)
 [Simple Ploty with MultiLayout Change and DataChange](#simple-ploty-with-multilayout-change-and-datachange)  
 [Run Script That Belongs to a Frame](#run-existing-script)  
 [Scroll and Set Interval](#scroll-and-set-interval)  
@@ -371,3 +372,28 @@ e.g. in <button
     el.text = "\r\n//ref " + ref + "\r\n" + "alert('"+message+"');" + "\r\n";
     document.body.appendChild(el);
     }
+## POST TEST
+
+function testPost( webUrl, postDataKeyNameValuePairs ) {
+
+      f=document.createElement( "form" );
+        f.method = "post";
+        f.action = webUrl
+
+      for (elem in postDataKeyNameValuePairs) {
+        i=document.createElement( "input" );
+          i.name  = elem;
+          i.value = postDataKeyNameValuePairs[elem];      
+        f.appendChild( i );
+      }
+
+      s=document.createElement( "input" );
+        s.type = "submit";
+      f.appendChild( s );
+
+      document.body.appendChild( f );
+      f.submit();
+
+   }
+
+   testPost(  "TEST.php" , {t1:'v1',t2:'v2',t3:3}  );
