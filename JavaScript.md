@@ -374,7 +374,7 @@ e.g. in <button
     }
 ## POST TEST
 
-function testPost( webUrl, postDataKeyNameValuePairs ) {
+    function testPost( webUrl, postDataKeyNameValuePairs ) {
 
       f=document.createElement( "form" );
         f.method = "post";
