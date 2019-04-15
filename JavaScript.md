@@ -2,6 +2,7 @@
 
 [ADO in JS](#ado-in-js)  
 [ADO - USE MSAccess in IE Javascript](#ado-use-msaccess-in-ie-javascript)  
+[Bookmarklet POST TESTER](#bookmarklet-post-tester)
 [Concatanate](#Concatanate)  
 [Common Commands](#common-commands)  
 * [Alert](#alert)  
@@ -398,3 +399,32 @@ e.g. in <button
     }  
 
     testPost (  "TEST.php" , {t1:'v1',t2:'v2',t3:3}  );  
+
+
+## Bookmarklet POST TESTER
+
+    javascript:
+
+    function testPost() {
+       var webUrl=prompt("enter webUrl","https://www.w3schools.com/php/welcome.php"); 
+       var postDataKeyNameValuePairsStr=prompt("enter JSON KeyNameValuePairs","{\"name\":\"ME\",\"email\":\"eME\"}"); 
+       postDataKeyNameValuePairs=JSON.parse(postDataKeyNameValuePairsStr); 
+
+       f=document.createElement( "form" ); 
+       f.method = "post"; 
+       f.action = webUrl; f.style.visibility="hidden"; 
+
+       for (elem in postDataKeyNameValuePairs) { 
+           i=document.createElement( "input" ); 
+           i.name = elem; 
+           i.value = postDataKeyNameValuePairs[elem]; 
+           f.appendChild( i ); } 
+       s=document.createElement( "input" ); 
+       s.type = "submit"; 
+       f.appendChild( s ); 
+
+       document.body.appendChild( f ); 
+       f.submit(); 
+    } 
+
+    testPost();
