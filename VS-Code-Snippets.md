@@ -321,6 +321,8 @@ XML Tools
 
 # Tasks
 
+See all variables at   [variables-reference](https://code.visualstudio.com/docs/editor/variables-reference)
+
     {
         // See https://go.microsoft.com/fwlink/?LinkId=733558
         // for the documentation about the tasks.json format
