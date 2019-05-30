@@ -9,6 +9,7 @@ Language Specific - Edit files as listed in "User Snippets" Menu
 
 * [bat.json](#bat.json)  
 * [php.json](#php.json)
+* [Tasks](#tasks)  
 * [vbscript.json](#vbscript.json)  
 
 
@@ -317,3 +318,62 @@ SQL Server (mssql)
 SQLTools - Database Tools  
 VBScript  
 XML Tools  
+
+# Tasks
+
+    {
+        // See https://go.microsoft.com/fwlink/?LinkId=733558
+        // for the documentation about the tasks.json format
+        "version": "2.0.0",
+        "tasks": [
+            {
+                "label": "Open As HTML",
+                "type": "shell",
+                "command": "C:\\Program Files (x86)\\Google\\Chrome\\Application\\chrome.exe",
+                "args": [
+                    "${file}"
+                ]
+            },
+            {
+                "label": "Open In Notepad",
+                "type": "shell",
+                "command": "Notepad.exe",
+                "args": [
+                    "${file}"
+                ],
+                "problemMatcher": []
+            },
+            {
+                "label": "Open Selected File In Notepad",
+                "type": "shell",
+                "command": "Notepad.exe",
+                "args": [
+                    "${input:FN}"
+                ]
+            },
+            {
+                "label": "Open Current File In Select From",
+                "type": "shell",
+                "command": "",
+                "args": [
+                    "${input:selApp}",
+                    "${file}"
+                ]
+            }
+        ],
+        "inputs": [
+            {
+                "id": "FN",
+                "type":"promptString",
+                "description": "Enter Full Path",
+                "default": "C:\\Users\\andrew.harper\\GETSAP\\Setup\\SpoolList.txtWIP"
+            },
+            {
+                "type": "pickString",
+                "id": "selApp",
+                "description": "Select Open With App?",
+                "options": ["Notepad","C:\\Program Files (x86)\\Google\\Chrome\\Application\\chrome.exe"],
+                "default": "Notepad"
+            }
+        ]
+    }
