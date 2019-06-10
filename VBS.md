@@ -19,6 +19,7 @@
 [Write To File](#write-to-file)  
 [Web Use In IE](#web-use-in-ie)  
 [Use External Script as Part of Current Script](#use-external-script-as-part-of-current-script)
+[UTF-8 Files](#utf-8-files)
 
 ## Arguments  
 
@@ -358,3 +359,58 @@ Ensure IE 9 is set as VBScript not supported in later versions
     <button type="button" name="myButton">Run</button>  
     </Body>  
     </html>  
+
+## UTF-8 Files
+
+Example Make CSV file from UFF-8 SAP report text file. 
+
+        HeaderSample = "|SAP Header"
+        linesToSkip = 0 ' lines before forst data row
+        dropChrAtParsePos = True
+        delimOut = ","
+        delimOutRep = " "
+        Source = "C:\Users\A_N_Other\Documents\SAP\SAP GUI\someSAP_download.TXT"
+            
+        Set stream = CreateObject("ADODB.Stream")
+        stream.Open
+        stream.Type = 1
+        stream.LoadFromFile Source
+        stream.Type = 2
+        stream.Charset = "utf-8"
+        
+        'GET FROM ARGUMENT
+        fieldStart = Split(WScript.Arguments(0),",")        
+        fieldLen   = Split(WScript.Arguments(1),",")
+
+        'HARD CODED
+        'fieldStart = Array(2, 63, 74, 85, 106, 117, 122, 173, 177, 188, 193, 214, 218, 231, 253)
+        'fieldLen   = Array(60, 10, 10, 20, 10, 4, 50, 3, 10, 4, 20, 3, 12, 21, 9)
+
+        Outline = ""
+
+        For i = 1 To linesToSkip
+            strChar = stream.ReadText(-2) ' NB -2 = Whole Row
+        Next
+                    
+        
+        Do Until stream.EOS
+            
+            fieldData = stream.ReadText(-2) 'NB -2 =  Whole Row
+            
+            If Not (Mid(fieldData, 1, Len(HeaderSample)) = HeaderSample Or Mid(fieldData, 1, 10) = "|---------" Or Mid(fieldData, 1, 1) <> "|") Then
+            
+            For j = 0 To UBound(fieldStart)
+                If Outline = "" Then
+                    Outline = Trim(Mid(fieldData, fieldStart(j), fieldLen(j)))
+                Else
+                    Outline = Outline & "," & Trim(Mid(fieldData, fieldStart(j), fieldLen(j)))
+                End If
+            Next
+            WScript.Echo Outline            
+            Outline = ""
+            
+            End If
+        Loop
+    
+        stream.Close
+
