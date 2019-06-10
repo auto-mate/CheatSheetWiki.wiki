@@ -18,8 +18,8 @@
 [Terminate Process](#terminate-process)  
 [Write To File](#write-to-file)  
 [Web Use In IE](#web-use-in-ie)  
-[Use External Script as Part of Current Script](#use-external-script-as-part-of-current-script)
-[UTF-8 Files](#utf-8-files)
+[Use External Script as Part of Current Script](#use-external-script-as-part-of-current-script)  
+[UTF-8 Files](#utf-8-files)  
 
 ## Arguments  
 
