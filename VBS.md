@@ -362,7 +362,7 @@ Ensure IE 9 is set as VBScript not supported in later versions
 
 ## UTF-8 Files
 
-Example Make CSV file from UFF-8 SAP report text file. 
+Example Make CSV file from UFF-8 SAP report text file.  [Setting TristateTrue on FileSystem Object seems to give incorrect character count for UTF]
 
         HeaderSample = "|SAP Header"
         linesToSkip = 0 ' lines before forst data row
