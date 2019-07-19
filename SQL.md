@@ -684,3 +684,25 @@ SQL to Use CSV File
     SELECT * INTO DELETE_THIS  FROM  
     OPENROWSET (BULK N'C:\Users\andrew.harper\GETSAP\csv\test.csv',
                  FORMATFILE ='C:\Users\andrew.harper\GETSAP\csv\test.fmt', CODEPAGE = '65001') as MyCSV;  
+
+
+OR with data conversions...
+
+
+    SELECT 
+    CONVERT(int,Age) as AGE,
+    Name,
+    CONVERT(date,[END]) as [End],
+    CONVERT(float,Val) as Val,
+    [Key],
+    Name2,
+    CONVERT(date,[START]) as [START],
+    Contact,
+    Amount,
+    CONVERT(float,substring(Amount,2,50)) as NewAmountGBP,
+    Class,
+    Code
+    FROM  
+    OPENROWSET (BULK N'C:\Users\andrew.harper\GETSAP\csv\test.csv',
+               FORMATFILE ='C:\Users\andrew.harper\GETSAP\csv\test.fmt', CODEPAGE = '65001') as MyCSV;  
+
