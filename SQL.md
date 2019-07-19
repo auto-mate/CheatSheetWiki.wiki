@@ -663,18 +663,20 @@ Content of test.fmt.
 NB  see 
 https://docs.microsoft.com/en-us/sql/relational-databases/import-export/non-xml-format-files-sql-server?view=sql-server-2017  
 
-`14.0 at top is version only used by BCP  `
-`12   at top is field count  `
+
+    NOTES
+    14.0 at top is version only used by BCP 
+    12   at top is field count  
   
-`cols left 2 right  `
-`1 - 12         is file field order  `
-`SQLCHAR        is Host File Datatype  `
-`0              is prefix length  `
-`10             is Host Data Length  `
-`"," and "\r\n" are terminators  `
-`1 - 12         is server field order  `
-`Age Name etc.  are field names for server  `
-`""             is column collation  `
+    cols left 2 right  `
+    1 - 12         is file field order  
+    SQLCHAR        is Host File Datatype  
+    0              is prefix length  
+    10             is Host Data Length  
+    "," and "\r\n" are terminators  
+    1 - 12         is server field order  
+    Age Name etc.  are field names for server  
+    ""             is column collation  
 
 
 SQL to Use CSV File
