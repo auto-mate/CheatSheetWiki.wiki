@@ -21,6 +21,7 @@
 * [Hash](#hash)
 * [In](#in)
 * [MAKE TABLE](#make-table)  
+* [Openrowset](#openrowset)
 * [OTHER](#other)  
   * [IF](#if)  
   * [TABLE Exits And Drop](#table-exits-and-drop)  
@@ -630,3 +631,54 @@ Find DTEXEC.EXE File There may be a 64 bit and 32 bit version here forcing the 3
     "C:\Program Files (x86)\Microsoft SQL Server\140\DTS\Binn\DTExec.exe" /F "C:\...\SomeXmlDataForTF.dtsx"  
 
 To Create The File right click on Database/Tasks/ImportData use wizard until Save and Run Package Option and Select "Save SSIS Package" AND click "File system".  Name Package and finish.  It should then be saved.  You can edit the .dtsx package XML query to some extent.
+
+
+## Openrowset
+
+Working Example
+
+Content of test.csv
+
+    10,John,Football,2019-10-11,25.4,TZ,Smith,2000-09-01,Mrs Jones,£500.01,Class A,ABC 123
+    12,Barry,Cricket,2019-10-11,17,AF,Jones,2000-09-01,Mrs Jones,£255.97,Class B,ABC 123
+
+Content of test.fmt.
+ 
+    14.0
+    12
+    1   SQLCHAR 0  10   ","	    1	Age   ""
+    2   SQLCHAR 0  10   ","	    2	Name  ""
+    3   SQLCHAR 0  10   ","    	3	Fav   ""
+    4   SQLCHAR 0  10   ","	    4	End   ""
+    5   SQLCHAR 0  10   ","	    5	Val   ""
+    6   SQLCHAR 0  10   ","	    6	Key   ""
+    7   SQLCHAR 0  10   ","	    7	Name2 ""
+    8   SQLCHAR 0  10   ","	    8	Start ""
+    9   SQLCHAR 0  10   ","	    9	Contact ""
+    10   SQLCHAR 0  10   ","	    10	Amount ""
+    11  SQLCHAR 0  10   ","	    11	Class ""
+    12	SQLCHAR	0	 10		"\r\n"	12  Code	""
+
+
+NB  see 
+https://docs.microsoft.com/en-us/sql/relational-databases/import-export/non-xml-format-files-sql-server?view=sql-server-2017
+
+14.0 at top is version only required if used with BCP
+12   at top is field count
+
+cols left 2 right
+1 - 12         is file field order 
+SQLCHAR        is Host File Datatype
+0              is prefix length
+10             is Host Data Length
+"," and "\r\n" are terminators
+1 - 12         is server field order
+Age Name etc.  are field names for server
+""             is column collation
+
+
+SQL to Use CSV File
+
+    SELECT * INTO DELETE_THIS  FROM  
+    OPENROWSET (BULK N'C:\Users\andrew.harper\GETSAP\csv\test.csv',
+                 FORMATFILE ='C:\Users\andrew.harper\GETSAP\csv\test.fmt', CODEPAGE = '65001') as MyCSV;  
