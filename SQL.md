@@ -665,7 +665,7 @@ https://docs.microsoft.com/en-us/sql/relational-databases/import-export/non-xml-
 
 
     NOTES
-    14.0 at top is version only used by BCP 
+    14.0 at top is version only used by BCP (Rejects too high a version though)
     12   at top is field count  
   
     cols left 2 right  `
@@ -678,6 +678,7 @@ https://docs.microsoft.com/en-us/sql/relational-databases/import-export/non-xml-
     Age Name etc.  are field names for server  
     ""             is column collation  
 
+    NB ** Local files are ok for permissions and using SQL Login and Permisions = Everyone else it gets complicated... **
 
 SQL to Use CSV File
 
