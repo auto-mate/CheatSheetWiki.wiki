@@ -678,7 +678,7 @@ https://docs.microsoft.com/en-us/sql/relational-databases/import-export/non-xml-
     Age Name etc.  are field names for server  
     ""             is column collation  
 
-    NB ** Local files are ok for permissions and using SQL Login and Permisions = Everyone else it gets complicated... **
+    NB ** Local files on server are ok for permissions OR using SQL Login and Permisions = Everyone on .csv and .fmt else it gets complicated... **
 
 SQL to Use CSV File
 
