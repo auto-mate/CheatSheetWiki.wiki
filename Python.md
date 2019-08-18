@@ -1,8 +1,8 @@
 # Python
 
 [Calculator](#calculator)  
-[if](#if)
-[Notepad](#notepad)
+[if](#if)  
+[Notepad](#notepad)  
 [print](#print)  
 
 ## Calculator
@@ -174,86 +174,91 @@ pycalc.py file
     Print x
     # COMMENT x Not X
 
-## Notepad
+## Notepad  
 
-# import statements #
-import tkinter as tk
-import tkinter.filedialog
-import tkinter.messagebox as messagebox
-
-
-# functions #
-def about():
-    # demo messagebox #    
-    messagebox.showinfo(
-        "About","Simple Text Editor\n" +
-        "in python3/tkinter\n" +
-        "by AH")
-    pass # pass does nothing
-
-def clear():
-    text.delete('1.0','end')  #'1.0' = first char , end = last
+    # import statements #
+    import tkinter as tk
+    import tkinter.filedialog
+    import tkinter.messagebox as messagebox
 
 
-def nonCom():
-    print("noCom") # test function returns nothing
+    # functions #
+    def about():
+        # demo messagebox #    
+        messagebox.showinfo(
+            "About","Simple Text Editor\n" +
+            "in python3/tkinter\n" +
+            "by AH")
+        pass # pass does nothing
 
-def openFile():
-    # use file dialoge and commented out message box #
-    oFl = tkinter.filedialog.askopenfile()
-    #messagebox.showinfo("Selection","Selected " +  oFl.name)
-    fStr = oFl.read()
-    clear() 
-    text.insert('1.0', fStr) # insert text at row 1 pos 0
-    pass # not required just null
+    def clear():
+        text.delete('1.0','end')  #'1.0' = first char , end = last
 
-def quitApp():
-    root.destroy() # closes app
 
-def saveFile():
-    # use file dialoge and message box #
-    sFl = tkinter.filedialog.asksaveasfile()
-    if sFl:
-        sFl.write( text.get('1.0','end') ) # row 1 char 0 to end minus 0 chars
-        sFl.close()
-        messagebox.showinfo("Selection","Saved as  " +  sFl.name)
+    def nonCom():
+        print("noCom") # test function returns nothing
 
-# create main window #
-root = tk.Tk()
+    def openFile():
+        # use file dialoge and commented out message box #
+        oFl = tkinter.filedialog.askopenfile()
+        #messagebox.showinfo("Selection","Selected " +  oFl.name)
+        fStr = oFl.read()
+        clear() 
+        text.insert('1.0', fStr) # insert text at row 1 pos 0
+        pass # not required just null
 
-# add window title and python icon edit for your location #
-root.title("AH Text Editor")
-root.iconbitmap(r'c:\Program Files (x86)\Microsoft Visual Studio\Shared\Python36_64\DLLs\py.ico')
+    def quitApp():
+        root.destroy() # closes app
 
-# create menu and submenu objects # 
-menu       = tk.Menu( root )  # master menu item
-menuFile   = tk.Menu( menu )  # first item for menu
-menuClear  = tk.Menu( menu )  # 2nd   item for menu
-menuAbout  = tk.Menu( menu )  # 3rd   item for menu
+    def saveFile():
+        # use file dialoge and message box #
+        sFl = tkinter.filedialog.asksaveasfile()
+        if sFl:
+            sFl.write( text.get('1.0','end') ) # row 1 char 0 to end minus 0 chars
+            sFl.close()
+            messagebox.showinfo("Selection","Saved as  " +  sFl.name)
 
-# add sub menus as cascade type #
-menu.add_cascade ( menu  = menuFile,  label = "File"  )    # add menus
-menu.add_cascade ( menu  = menuClear, label = "Clear"  )   # as cascade
-menu.add_cascade ( menu  = menuAbout, label = "About" )    # type
+    # create main window #
+    root = tk.Tk()
 
-# add options to cascade as list and command #
-menuFile.add_command(   label = "Save File",  command = saveFile )  # add item to File  cascade and add command
-menuFile.add_command(   label = "Open File",  command = openFile )  # add item to File  cascade   "   "     "
-menuFile.add_command(   label = "Quit",       command = quitApp  )  # add item to File  cascade   "   "     "
-menuClear.add_command(  label = "Clear",      command = clear    )  # add item to Clear cascade   "   "     "
-menuAbout.add_command(  label = "About",      command = about    )  # add item to About cascade   "   "     "
+    # add window title and python icon edit for your location #
+    root.title("AH Text Editor")
+    root.iconbitmap(r'c:\Program Files (x86)\Microsoft Visual Studio\Shared\Python36_64\DLLs\py.ico')
 
-# set the menu #
-root['menu'] = menu  # bind the menu to the window
+    # create menu and submenu objects # 
+    menu       = tk.Menu( root )  # master menu item
+    menuFile   = tk.Menu( menu )  # first item for menu
+    menuClear  = tk.Menu( menu )  # 2nd   item for menu
+    menuAbout  = tk.Menu( menu )  # 3rd   item for menu
 
-# add a label and text box using pack #
-label_1 = tk.Label( root, width = 92  , padx = 0, height = 1, 
-                          background = "#333", foreground = "#eee", 
-                          text = "S I M P L E   D A R K   T H E M E D   T E X T   E D I T O R")
-label_1.pack()
+    # add sub menus as cascade type #
+    menu.add_cascade ( menu  = menuFile,  label = "File"  )    # add menus
+    menu.add_cascade ( menu  = menuClear, label = "Clear"  )   # as cascade
+    menu.add_cascade ( menu  = menuAbout, label = "About" )    # type
 
-text = tk.Text(root, background = "#444", foreground="#ddd")
-text.pack()
+    # add options to cascade as list and command #
+    menuFile.add_command(   label = "Save File",  command = saveFile )  # add item to File  cascade and add command
+    menuFile.add_command(   label = "Open File",  command = openFile )  # add item to File  cascade   "   "     "
+    menuFile.add_command(   label = "Quit",       command = quitApp  )  # add item to File  cascade   "   "     "
+    menuClear.add_command(  label = "Clear",      command = clear    )  # add item to Clear cascade   "   "     "
+    menuAbout.add_command(  label = "About",      command = about    )  # add item to About cascade   "   "     "
 
-# start window loop #
-root.mainloop()
+    # set the menu #
+    root['menu'] = menu  # bind the menu to the window
+
+    # add a label and text box using pack #
+    label_1 = tk.Label( root, width = 92  , padx = 0, height = 1, 
+                              background = "#333", foreground = "#eee", 
+                              text = "S I M P L E   D A R K   T H E M E D   T E X T   E D I T O R")
+    label_1.pack()
+
+    text = tk.Text(root, background = "#444", foreground="#ddd")
+    text.pack()
+
+    # add status bar
+    status = tk.Label(root, text="status:", bd=1, relief=tk.SUNKEN, anchor=tk.W) 
+    status.pack(side=tk.BOTTOM, fill=tk.X) 
+
+
+    # start window loop #
+    root.mainloop()
