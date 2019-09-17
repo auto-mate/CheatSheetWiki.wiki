@@ -86,6 +86,30 @@ for detail
 
 ### shared network walkthrough
 
+
+
+#### git Additional Notes...
+
+    { IN DIR FOR MASTER SOURCE (dist)
+    { git init --bare 
+    
+    { IN INITIAL DEV USERS AREA 
+    { git init
+    { ADD Files and edit then
+    { NB add note about git ignore
+    { git add .
+    { git commit -m "your commit message"
+    { git remote add "TestRepoOrWhatever" "C:\path\to\master\dist"
+    { git push --set-upstream "TestRepoOrWhatever" master
+    { git pull dist master
+    
+    
+    { to get data from "C:\path\to\master\dist" into LIVE or TEST
+    { git init
+    { git pull "C:\path\to\master\dist"
+    
+    push to bare repo initially
+
 #### git SET UP
 
     1. Make 3 Folders Suggested Names  
