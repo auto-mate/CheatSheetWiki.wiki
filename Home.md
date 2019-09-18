@@ -8,6 +8,68 @@
 [Python](Python)|[R](R)|[SAP](SAP)|[SQL](SQL)
 [VB .Net](VB-.Net)|[VB VBA](VBA)|[VBS](VBS)|[VS Code Snippets](VS-Code-Snippets)
 
+## My Style Guide
+
+Max line width 80 characters.
+
+Naming  
+  
+    CONSTANT_DESC  
+    methodName()  
+    ClassName  
+    variableName
+
+Tab use 2 chars  
+
+
+Whitespace horiz (before after =, +, -, += etc )   
+
+    x = y  
+    x += y  
+  
+if space and helps readability use  
+  
+    abc       = 1  
+    abcdef    = 2  
+    def       = 3  
+  
+whitespace horiz ( items in brackets, space to left and end )  
+  
+    x = func( a, b )   
+    { 1 space;  
+      2 spaces;  
+    }  
+  
+    OR  
+  
+    x = func( a, b ) {   
+      2 spaces;  
+      2 spaces;  
+    }  
+  
+Refactor to keep functions short.  
+Vertical space one line between functions and logical areas if vital (can it be refactored).  
+  
+Functions in a seperate reusable library file where at all poss.  
+  
+Comments - if vital directly above code one line space above  
+Preffered on the line if room and v short else all at bottom with ref no's e.g.  
+  
+    x = func( a, b ) {  //rf 2   
+      2 spaces; //rf 2.1  
+      2 spaces; //rf 2.2  
+    }  
+   
+    /*  
+    Code References:   
+    rf 2  
+      function to make some calculation  
+    rf 2.1  
+      detail about this line/section  
+    rf 2.2  
+      detail about this line/section  
+    */  
+  
 ## Print PDF From Chrome wait for Load
 
     chrome.exe --headless  --run-all-compositor-stages-before-draw --print-to-pdf="c:\\temp\\filename.pdf" https://address/webpage.htm  --virtual-time-budget=10000  
