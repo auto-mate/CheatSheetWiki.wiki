@@ -10,7 +10,7 @@
 
 ## My Style Guide
 
-Max line width 80 characters.
+Max line width 80 characters. (120 at a push)
 
 Naming  
   
@@ -19,7 +19,7 @@ Naming
     ClassName  
     variableName
 
-Tab use 2 chars  
+Tab use 2 chars  (unless forced eg php=4)
 
 
 Whitespace horiz (before after =, +, -, += etc )   
