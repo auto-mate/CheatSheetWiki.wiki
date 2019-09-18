@@ -10,7 +10,7 @@
 
 ## My Style Guide
 
-Max line width 80 characters. (120 at a push)
+Max line width 80 characters. (120 at a push)  [displays weel on A4 Portrait 80 or Landscape 120]
 
 Naming  
   
