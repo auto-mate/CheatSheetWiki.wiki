@@ -222,6 +222,10 @@ now merge fix
 
 ### Simple Restore  
 
+To go back to last commit  
+  
+    git checkout -- .
+
 In correct directory....
 list commits to choose from  
 
