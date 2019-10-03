@@ -13,6 +13,7 @@
 * [shared network walkthrough](#shared-network-walkthrough)
 * [roll back and return](#roll-back-and-return)
 * [Simple Restore](#simple-restore)
+* [View Remote](#view-remote)
 
 ### status
 
@@ -242,3 +243,10 @@ choose to load "file n" to working from 2 commits back
 reset to working files to master
 
     git checkout master
+
+
+### View Remote
+
+-v for verbose
+
+    git remote -v
