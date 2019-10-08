@@ -13,6 +13,7 @@
 [If and $_GET](#if-and-_get)  
 [Include Once](#include-once)  
 [JSON Encode and stdClass Object](#json-encode)  
+[Login Code SQL Server](#login-code-sql-server)  
 [Number Format](#number-format)  
 [Parse](#parse)  
 [PHP Tags](#php-tags)  
@@ -792,3 +793,226 @@ Use shell_exec to run a shell command. exec is similar but only returns the last
 Example to put the contents of textFile.txt into variable $x
 
     $x = shell_exec("TYPE C:\\folder\\textFile.txt");   
+
+
+## Login Code SQL Server
+
+*** NB!!! review $regex and preferably change SQL Actions to parameterized ***  
+
+Use       $_SESSION['UID']   
+          $_SESSION['rst']   
+          $_SESSION['utype']                      
+
+To manage access   
+
+
+
+### In Login Screen “Login.php”  
+
+      <form method="post" action="LogInCheck.php">  
+          <label>User ID:</label>  
+          <input type="text" autocomplete="on" name="nmUID" id="uid">  
+          <label>Password:</label>  
+          <input type="password" autocomplete="on" name="nmPwd" id="pwd">  
+         <button type="submit">Login</button>  
+      </form>  
+
+
+### In “LogInCheck.php”  
+
+    session_start();
+    require_once 'header.php';  // Some Header with Links for Use When you have access
+    require_once 'Globals.php'; // See Below
+
+
+    function loadFailPage($message) {
+      echo   "<div>".$message."<a href=\"Login.php\"> Click here to Retry!</a></div>"; 
+    }
+
+    function loadSuccessPage() {
+      echo 
+        "<div>WELCOME ". $_SESSION['UID']."</div>";        
+    }
+
+    if ( isset( $_POST[ 'nmPwd' ] ) &&  isset( $_POST[ 'nmUID' ])) {
+
+      $nmPwd = trim( $_POST[ 'nmPwd' ] );
+      $nmUID = trim( $_POST[ 'nmUID' ] );
+
+      $regex  = "[(\"+)|(\'+)|(\.+)|(\[+)|(\]+)|(\*)]|(\0+)|(\b)";
+      $regex .= "|(\n+)|(\r+)|(\t+)|(\Z+)|(\\+)|(\%+)|(\_+)]";
+
+      $nmUID = preg_replace($regex, "", $nmUID);
+      $nmPwd = preg_replace($regex, "", $nmPwd );
+
+      /// Get Hashed Value of Password Inputed By User
+      $hashed = hash( "sha256" , $nmPwd, $raw_output = null );
+
+      /// Add Retries Where UID Correct and 15 mins past 
+      sqlAction( "UPDATE ".$GLOBALS['Database'].".dbo.users " .
+                  "SET [retriesLeft] = 5 " .
+                  "WHERE ( releaseTime < CURRENT_TIMESTAMP OR releaseTime is Null ) and " .
+                  "[retriesLeft] = 0 and uid='".$nmUID."'" );  
+
+
+      /// Look For UID/PwdHash Combo
+      if ( getSQLOpen( "SELECT uid, utype, resetNeeded, retriesLeft " .
+                        "FROM " . $GLOBALS['Database'] . ".dbo.users " .
+                        "WHERE uid ='" . $nmUID . "' and pwd='" . $hashed . "'")) {
+
+        if ( sqlsrv_has_rows( $stmt ) ) {
+
+          /// Rows Returned i.e. UID/Password Found
+          while ( $row = sqlsrv_fetch_array( $stmt , SQLSRV_FETCH_ASSOC ) ) {
+        
+            ///Confirm Some Retries Left
+            if ($row[ 'retriesLeft' ] >= 1) {
+          
+              ///Set Retries to 5                    
+              sqlAction( "UPDATE " . $GLOBALS['Database'] . ".dbo.users SET retriesLeft = 5 WHERE  uid = '".$nmUID."'");
+          
+              ///Set Session Values
+              $_SESSION['UID']   = $nmUID;
+              $_SESSION['rst']   = $row['resetNeeded'];
+              $_SESSION['utype'] = $row['utype'];                    
+          
+              loadSuccessPage();
+
+            } else {                    
+
+              sqlAction( "UPDATE ".$GLOBALS['Database'].".dbo.users SET [retriesLeft] = 0 WHERE  uid='".$nmUID."'" );
+              loadFailPage( "no retries left please wait 15 mins" );
+
+            }
+
+          }
+          getSQLClose();
+
+        } else {
+
+          /// No Rows Returned matching UID and PWD      
+      
+          $rCounter =  0;
+          $message  = "";
+
+          /// As login failed check retries left - returns no rows if UID not on file else retry count
+          if ( getSQLOpen("SELECT retriesLeft FROM " . $GLOBALS['Database'] . ".dbo.users where uid = '" . $nmUID . "'" ) ) {
+        
+            /// Reduce retries as login failed where UID exists        
+            while ( $row = sqlsrv_fetch_array( $stmt , SQLSRV_FETCH_ASSOC ) ) {
+          
+              /// Reduce retries
+              sqlAction( "UPDATE ".$GLOBALS['Database'].".dbo.users SET retriesLeft = retriesLeft - 1 WHERE uid='".$nmUID."'" );
+          
+              /// keep at zero if would be  < 0
+              if ( $row[ 'retriesLeft' ] <= 1 ) {             
+            
+                /// Force zero
+                sqlAction("UPDATE " . $GLOBALS[ 'Database' ] . ".dbo.users SET retriesLeft = 0 WHERE  uid='".$nmUID."'");
+            
+                /// Set Lockout Time NB 0.0104167 = 15 minutes as fraction of a day
+                sqlAction("UPDATE " . $GLOBALS[ 'Database' ] . ".dbo.users " .
+                          "SET [releaseTime] = CURRENT_TIMESTAMP + 0.0104167 " .
+                          "WHERE  ([releaseTime] is null or [releaseTime] < CURRENT_TIMESTAMP) and  uid='".$nmUID."'");
+            
+                $message=" Locked Out For 15 minutes";
+
+              }
+          
+              loadFailPage( "Password Error Attempts Left " . strval( $row[ 'retriesLeft' ] - 1 ).$message );
+
+              $rCounter = $rCounter + 1;
+
+            } 
+        
+            if ( $rCounter == 0 ) { loadFailPage( "Password/UID Error" ); }
+        
+            getSQLClose();
+
+          } 
+        }
+      } else {
+    
+        ///Query Failed
+        loadFailPage( "Error" );
+      }
+
+    } else {
+  
+      loadFailPage( "UID or Password Missing!" );
+
+    }
+
+
+### Extract “Globals.php” for Login  
+
+    loadGlobals();
+
+    function loadGlobals() {
+    $GLOBALS['serverName'] = '';
+    $GLOBALS['UID']=" ";
+    $GLOBALS['PWD']=" ";
+    $GLOBALS['Database']=" ";
+    }
+
+    function getSQLOpen($sql) {  
+ 
+        $GLOBALS['connection'] = array( "UID"=>$GLOBALS['UID'], "PWD"=>$GLOBALS['PWD'], "Database"=>$GLOBALS['Database']);        
+        $GLOBALS['conn'] = sqlsrv_connect( $GLOBALS['serverName'] ,  $GLOBALS['connection']);
+
+    	 ///CHECK CONNECTION IS OK
+        if ($GLOBALS['conn'] === false) {
+            echo "error!";
+            die( print_r( sqlsrv_errors(), true));
+            return false;  
+        }
+        else
+        {        
+        	  $GLOBALS['stmt'] = sqlsrv_query($GLOBALS['conn'], $sql);	  		  		  		    
+    		  $GLOBALS['fld_cnt']=sqlsrv_num_fields($GLOBALS['stmt']);
+		  $GLOBALS['fld_dta']=sqlsrv_field_metadata( $GLOBALS['stmt']);
+		  return true; 
+	 }
+    }
+
+    function getSQLClose() {
+ 
+        sqlsrv_free_stmt($GLOBALS['stmt']);                
+        sqlsrv_close($GLOBALS['conn']);       
+
+    }
+
+    function SQLaction($sql) {  
+ 
+        $GLOBALS['connection'] = array( "UID"=>$GLOBALS['UID'], "PWD"=>$GLOBALS['PWD'], "Database"=>$GLOBALS['Database']);        
+        $GLOBALS['conn'] = sqlsrv_connect( $GLOBALS['serverName'] ,  $GLOBALS['connection']);
+
+    	 ///CHECK CONNECTION IS OK
+        if ($GLOBALS['conn'] === false) {
+            echo "error!";
+            die( print_r( sqlsrv_errors(), true));
+            return false;  
+        }
+        else
+        {        
+        	  $GLOBALS['stmt'] = sqlsrv_query($GLOBALS['conn'], $sql);	  		  		  		    
+		  return true; 
+	 }
+
+        sqlsrv_free_stmt($GLOBALS['stmt']);                
+        sqlsrv_close($GLOBALS['conn']);       
+
+    }
+
+
+### SQL TABLE For Login
+
+    CREATE TABLE [dbo].[users](
+	[uid]         [nchar](50)  NULL,
+	[utype]       [nchar](50)  NULL,
+	[resetNeeded] [nchar](50)  NULL,
+	[retriesLeft] [int]        NULL,
+	[pwd]         [nchar](100) NULL,
+	[releaseTime] [datetime]   NULL
+    )
+
