@@ -839,8 +839,8 @@ To manage access
       $nmPwd = trim( $_POST[ 'nmPwd' ] );
       $nmUID = trim( $_POST[ 'nmUID' ] );
 
-      $regex  = "[(\"+)|(\'+)|(\.+)|(\[+)|(\]+)|(\*)]|(\0+)|(\b)";
-      $regex .= "|(\n+)|(\r+)|(\t+)|(\Z+)|(\\+)|(\%+)|(\_+)]";
+      $regex  = "[(\"+)|(\'+)|(\.+)|(\[+)|(\]+)|(\*)|(\%+)|";
+      $regex .= "(\_+)|(\n+)|(\r+)|(\t+)|(\\\+)|(,+)|(;+)|(`+)]";
 
       $nmUID = preg_replace($regex, "", $nmUID);
       $nmPwd = preg_replace($regex, "", $nmPwd );
