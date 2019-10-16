@@ -26,7 +26,7 @@
   * [IF](#if)  
   * [TABLE Exits And Drop](#table-exits-and-drop)  
   * [Indexing](#indexing)
-* [Pagination](#pagination)
+* [Offset / Pagination](#pagination)
 * [Procedures](#procedures)
 * [Recursive Queries](#recursive-queries)
 * [Rollup](#rollup)
