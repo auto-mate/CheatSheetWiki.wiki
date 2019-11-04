@@ -16,6 +16,7 @@
 [Login Code SQL Server](#login-code-sql-server)  
 [Number Format](#number-format)  
 [Parse](#parse)  
+[PHPSpreadsheet](#phpspreadsheet)  
 [PHP Tags](#php-tags)  
 [Run Function](#run-function)  
 [Sessions](#sessions)  
@@ -1016,3 +1017,172 @@ To manage access
 	[releaseTime] [datetime]   NULL
     )
 
+## PHPSpreadsheet
+
+### Write to Spreadsheet
+
+    <?php
+
+    /* PhpSpreadsheet   downloaded from github to "C:\\inetpub\\wwwroot\\frameworks\\PhpSpreadsheet-master\\ 
+      Psr\SimpleCache; downloaded from github to "C:\\inetpub\\wwwroot\\frameworks\\simple-cache-master\\   */
+
+    use PhpOffice\PhpSpreadsheet\Spreadsheet;
+    use PhpOffice\PhpSpreadsheet\Writer\Xlsx;
+    use Psr\SimpleCache;
+
+    require_once ("C:\\inetpub\\wwwroot\\frameworks\\simple-cache-master\\src\\CacheInterface.php");
+    require_once ("C:\\inetpub\\wwwroot\\frameworks\\PhpSpreadsheet-master\\src\\PhpSpreadsheet\\ReferenceHelper.php");
+    require_once ("C:\\inetpub\\wwwroot\\frameworks\\PhpSpreadsheet-master\\src\\PhpSpreadsheet\\Calculation\\Calculation.php");
+    require_once ("C:\\inetpub\\wwwroot\\frameworks\\PhpSpreadsheet-master\\src\\PhpSpreadsheet\\Calculation\\Category.php");
+    require_once ("C:\\inetpub\\wwwroot\\frameworks\\PhpSpreadsheet-master\\src\\PhpSpreadsheet\\Calculation\\Engine\\CyclicReferenceStack.php");
+    require_once ("C:\\inetpub\\wwwroot\\frameworks\\PhpSpreadsheet-master\\src\\PhpSpreadsheet\\Calculation\\Engine\\Logger.php");
+    require_once ("C:\\inetpub\\wwwroot\\frameworks\\PhpSpreadsheet-master\\src\\PhpSpreadsheet\\Calculation\\Functions.php");
+    require_once ("C:\\inetpub\\wwwroot\\frameworks\\PhpSpreadsheet-master\\src\\PhpSpreadsheet\\Calculation\\Token\\Stack.php");
+    require_once ("C:\\inetpub\\wwwroot\\frameworks\\PhpSpreadsheet-master\\src\\PhpSpreadsheet\\Calculation\\MathTrig.php");
+    require_once ("C:\\inetpub\\wwwroot\\frameworks\\PhpSpreadsheet-master\\src\\PhpSpreadsheet\\Calculation\\Statistical.php");
+    require_once ("C:\\inetpub\\wwwroot\\frameworks\\PhpSpreadsheet-master\\src\\PhpSpreadsheet\\IComparable.php");
+    require_once ("C:\\inetpub\\wwwroot\\frameworks\\PhpSpreadsheet-master\\src\\PhpSpreadsheet\\Shared\\StringHelper.php");
+    require_once ("C:\\inetpub\\wwwroot\\frameworks\\PhpSpreadsheet-master\\src\\PhpSpreadsheet\\Shared\\XmlWriter.php");
+    require_once ("C:\\inetpub\\wwwroot\\frameworks\\PhpSpreadsheet-master\\src\\PhpSpreadsheet\\Shared\\Date.php");
+    require_once ("C:\\inetpub\\wwwroot\\frameworks\\PhpSpreadsheet-master\\src\\PhpSpreadsheet\\Worksheet\\Worksheet.php");
+    require_once ("C:\\inetpub\\wwwroot\\frameworks\\PhpSpreadsheet-master\\src\\PhpSpreadsheet\\Spreadsheet.php");
+    require_once ("C:\\inetpub\\wwwroot\\frameworks\\PhpSpreadsheet-master\\src\\PhpSpreadsheet\\HashTable.php");
+    require_once ("C:\\inetpub\\wwwroot\\frameworks\\PhpSpreadsheet-master\\src\\PhpSpreadsheet\\WorkSheet\\Iterator.php");
+    require_once ("C:\\inetpub\\wwwroot\\frameworks\\PhpSpreadsheet-master\\src\\PhpSpreadsheet\\Writer\\IWriter.php");
+    require_once ("C:\\inetpub\\wwwroot\\frameworks\\PhpSpreadsheet-master\\src\\PhpSpreadsheet\\Writer\\BaseWriter.php");
+    require_once ("C:\\inetpub\\wwwroot\\frameworks\\PhpSpreadsheet-master\\src\\PhpSpreadsheet\\Writer\\Xlsx.php");
+    require_once ("C:\\inetpub\\wwwroot\\frameworks\\PhpSpreadsheet-master\\src\\PhpSpreadsheet\\Writer\\Xlsx\\WriterPart.php");
+    require_once ("C:\\inetpub\\wwwroot\\frameworks\\PhpSpreadsheet-master\\src\\PhpSpreadsheet\\Writer\\Xlsx\\StringTable.php");
+    require_once ("C:\\inetpub\\wwwroot\\frameworks\\PhpSpreadsheet-master\\src\\PhpSpreadsheet\\Writer\\Xlsx\\ContentTypes.php");
+    require_once ("C:\\inetpub\\wwwroot\\frameworks\\PhpSpreadsheet-master\\src\\PhpSpreadsheet\\Writer\\Xlsx\\DocProps.php");
+    require_once ("C:\\inetpub\\wwwroot\\frameworks\\PhpSpreadsheet-master\\src\\PhpSpreadsheet\\Writer\\Xlsx\\Rels.php");
+    require_once ("C:\\inetpub\\wwwroot\\frameworks\\PhpSpreadsheet-master\\src\\PhpSpreadsheet\\Writer\\Xlsx\\Theme.php");
+    require_once ("C:\\inetpub\\wwwroot\\frameworks\\PhpSpreadsheet-master\\src\\PhpSpreadsheet\\Writer\\Xlsx\\Style.php");
+    require_once ("C:\\inetpub\\wwwroot\\frameworks\\PhpSpreadsheet-master\\src\\PhpSpreadsheet\\Writer\\Xlsx\\Workbook.php");
+    require_once ("C:\\inetpub\\wwwroot\\frameworks\\PhpSpreadsheet-master\\src\\PhpSpreadsheet\\Writer\\Xlsx\\Worksheet.php");
+    require_once ("C:\\inetpub\\wwwroot\\frameworks\\PhpSpreadsheet-master\\src\\PhpSpreadsheet\\Writer\\Xlsx\\Drawing.php");
+    require_once ("C:\\inetpub\\wwwroot\\frameworks\\PhpSpreadsheet-master\\src\\PhpSpreadsheet\\Writer\\Xlsx\\Comments.php");
+    require_once ("C:\\inetpub\\wwwroot\\frameworks\\PhpSpreadsheet-master\\src\\PhpSpreadsheet\\Writer\\Xlsx\\Chart.php");
+    require_once ("C:\\inetpub\\wwwroot\\frameworks\\PhpSpreadsheet-master\\src\\PhpSpreadsheet\\Writer\\Xlsx\\RelsVBA.php");
+    require_once ("C:\\inetpub\\wwwroot\\frameworks\\PhpSpreadsheet-master\\src\\PhpSpreadsheet\\Writer\\Xlsx\\RelsRibbon.php");
+    require_once ("C:\\inetpub\\wwwroot\\frameworks\\PhpSpreadsheet-master\\src\\PhpSpreadsheet\\Cell\Hyperlink.php");
+    require_once ("C:\\inetpub\\wwwroot\\frameworks\\PhpSpreadsheet-master\\src\\PhpSpreadsheet\\Collection\\CellsFactory.php");
+    require_once ("C:\\inetpub\\wwwroot\\frameworks\\PhpSpreadsheet-master\\src\\PhpSpreadsheet\\Collection\\Cells.php");
+    require_once ("C:\\inetpub\\wwwroot\\frameworks\\PhpSpreadsheet-master\\src\\PhpSpreadsheet\\Settings.php");
+    require_once ("C:\\inetpub\\wwwroot\\frameworks\\PhpSpreadsheet-master\\src\\PhpSpreadsheet\\Collection\\Memory.php");
+    require_once ("C:\\inetpub\\wwwroot\\frameworks\\PhpSpreadsheet-master\\src\\PhpSpreadsheet\\Worksheet\\PageSetup.php");
+    require_once ("C:\\inetpub\\wwwroot\\frameworks\\PhpSpreadsheet-master\\src\\PhpSpreadsheet\\Worksheet\\PageMargins.php");
+    require_once ("C:\\inetpub\\wwwroot\\frameworks\\PhpSpreadsheet-master\\src\\PhpSpreadsheet\\Worksheet\\HeaderFooter.php");
+    require_once ("C:\\inetpub\\wwwroot\\frameworks\\PhpSpreadsheet-master\\src\\PhpSpreadsheet\\Worksheet\\SheetView.php");
+    require_once ("C:\\inetpub\\wwwroot\\frameworks\\PhpSpreadsheet-master\\src\\PhpSpreadsheet\\Worksheet\\Protection.php");
+    require_once ("C:\\inetpub\\wwwroot\\frameworks\\PhpSpreadsheet-master\\src\\PhpSpreadsheet\\Worksheet\\Dimension.php");
+    require_once ("C:\\inetpub\\wwwroot\\frameworks\\PhpSpreadsheet-master\\src\\PhpSpreadsheet\\Worksheet\\RowDimension.php");
+    require_once ("C:\\inetpub\\wwwroot\\frameworks\\PhpSpreadsheet-master\\src\\PhpSpreadsheet\\Worksheet\\ColumnDimension.php");
+    require_once ("C:\\inetpub\\wwwroot\\frameworks\\PhpSpreadsheet-master\\src\\PhpSpreadsheet\\Worksheet\\AutoFilter.php");
+    require_once ("C:\\inetpub\\wwwroot\\frameworks\\PhpSpreadsheet-master\\src\\PhpSpreadsheet\\Document\\Properties.php");
+    require_once ("C:\\inetpub\\wwwroot\\frameworks\\PhpSpreadsheet-master\\src\\PhpSpreadsheet\\Document\\Security.php");
+    require_once ("C:\\inetpub\\wwwroot\\frameworks\\PhpSpreadsheet-master\\src\\PhpSpreadsheet\\Style\\Supervisor.php");
+    require_once ("C:\\inetpub\\wwwroot\\frameworks\\PhpSpreadsheet-master\\src\\PhpSpreadsheet\\Style\\Style.php");
+    require_once ("C:\\inetpub\\wwwroot\\frameworks\\PhpSpreadsheet-master\\src\\PhpSpreadsheet\\Style\\Font.php");
+    require_once ("C:\\inetpub\\wwwroot\\frameworks\\PhpSpreadsheet-master\\src\\PhpSpreadsheet\\Style\\Color.php");
+    require_once ("C:\\inetpub\\wwwroot\\frameworks\\PhpSpreadsheet-master\\src\\PhpSpreadsheet\\Style\\Fill.php");
+    require_once ("C:\\inetpub\\wwwroot\\frameworks\\PhpSpreadsheet-master\\src\\PhpSpreadsheet\\Style\\Borders.php");
+    require_once ("C:\\inetpub\\wwwroot\\frameworks\\PhpSpreadsheet-master\\src\\PhpSpreadsheet\\Style\\Border.php");
+    require_once ("C:\\inetpub\\wwwroot\\frameworks\\PhpSpreadsheet-master\\src\\PhpSpreadsheet\\Style\\Alignment.php");
+    require_once ("C:\\inetpub\\wwwroot\\frameworks\\PhpSpreadsheet-master\\src\\PhpSpreadsheet\\Style\\NumberFormat.php");
+    require_once ("C:\\inetpub\\wwwroot\\frameworks\\PhpSpreadsheet-master\\src\\PhpSpreadsheet\\Style\\Protection.php");
+    require_once ("C:\\inetpub\\wwwroot\\frameworks\\PhpSpreadsheet-master\\src\\PhpSpreadsheet\\Cell\\Coordinate.php");
+    require_once ("C:\\inetpub\\wwwroot\\frameworks\\PhpSpreadsheet-master\\src\\PhpSpreadsheet\\Cell\\Cell.php");
+    require_once ("C:\\inetpub\\wwwroot\\frameworks\\PhpSpreadsheet-master\\src\\PhpSpreadsheet\\Cell\\DataType.php");
+    require_once ("C:\\inetpub\\wwwroot\\frameworks\\PhpSpreadsheet-master\\src\\PhpSpreadsheet\\Cell\\IValueBinder.php");
+    require_once ("C:\\inetpub\\wwwroot\\frameworks\\PhpSpreadsheet-master\\src\\PhpSpreadsheet\\Cell\\DefaultValueBinder.php");
+
+
+
+    /* Create New Sheet */
+    $spreadsheet = new Spreadsheet();
+    /* Get Active Sheet */
+    $sheet = $spreadsheet->getActiveSheet();
+    /* Set Sheet Title  */
+    $sheet->setTitle('AutoSheet');
+    /* Set Row Col Default Sizes  */
+    $sheet->getDefaultColumnDimension()->setWidth(25);
+    $sheet->getDefaultRowDimension()->setRowHeight(25);
+    /* Set Zoom  */
+    $sheet->getSheetView()->setZoomScale(75);
+    /* Set Tab Color  */
+    $sheet->getTabColor()->setRGB('FFFF00');
+
+    /* Create New Sheet  */
+    $sheet2 = $spreadsheet->createSheet();
+    /* Set Sheet Title  */
+    $sheet2->setTitle('Another Sheet');
+
+    // Option to access sheet by Name.....
+    //$spreadsheet->getSheetByName('Autosheet');
+
+    // Access sheet by Name and Set Value of Cell
+    $spreadsheet->getSheetByName('Another Sheet')->setCellValue('A1', 'AS Data');
+
+
+    /* // Hide Sheet
+    $spreadsheet->getActiveSheet()
+        ->setSheetState(\PhpOffice\PhpSpreadsheet\Worksheet\Worksheet::SHEETSTATE_HIDDEN);
+    */
+
+    /* Set Global Font */
+    $sheet->getParent()->getDefaultStyle()->getFont()->setName('Times New Roman');
+    /* Set Cell Font Size */
+    $sheet->getStyle("A1")->getFont()->setSize(16);
+
+    /* Creat eand Format Hyperlink */
+    $sheet->setCellValue('A2', 'PhpSpreadsheet Help');
+    $sheet->getCell('A2')
+          ->getHyperlink()
+          ->setUrl('http://https://phpspreadsheet.readthedocs.io/en/latest/')
+          ->setTooltip('Help');
+
+    $sheet->getStyle("A2")->getFont()->setColor( new \PhpOffice\PhpSpreadsheet\Style\Color( \PhpOffice\PhpSpreadsheet\Style\Color::COLOR_BLUE ) );
+
+    /* Add Values to Some Cells */
+    $sheet->setCellValue('A1', 'Hello World !');
+    $sheet->setCellValue('D1', 10);
+    $sheet->setCellValue('D2', 20);
+    $sheet->setCellValue('D3', '=SUM(D1:D2)');
+    $sheet->setCellValue('D4', '=AVERAGE(D1:D2)');
+    $sheet->setCellValue('D5', 'Yahooooo !');
+
+    /* Create Style Array For Borders */
+    $styleArray = [
+      'borders' => [
+          'outline' => [
+              'borderStyle' => \PhpOffice\PhpSpreadsheet\Style\Border::BORDER_THICK,
+              'color' => ['argb' => 'FFFF0000'],
+          ],
+      ],
+    ];
+
+    /* Apply Style */
+    $sheet->getStyle('D1:D2')->applyFromArray($styleArray);
+    /* Modify Style Array */
+    $styleArray['borders']['outline']['color']=['argb' => '00000000'];
+    /* Apply Modified Style Array */
+    $sheet->getStyle('A1')->applyFromArray($styleArray);
+
+    /* Aplly Top/Bottom Borders to Cell */
+    $sheet->getStyle('D4')
+        ->getBorders()->getBottom()
+        ->setBorderStyle(\PhpOffice\PhpSpreadsheet\Style\Border::BORDER_THICK);
+    $sheet->getStyle('D4')
+        ->getBorders()->getTop()
+        ->setBorderStyle(\PhpOffice\PhpSpreadsheet\Style\Border::BORDER_THICK);
+
+    /* Select Active Sheet Name Or Index */    
+    $spreadsheet->setActiveSheetIndex(1);
+    $spreadsheet->setActiveSheetIndexByName('Another Sheet');
+
+    /* Create And Save with Name ... xlsx */
+    $writer = new Xlsx($spreadsheet);
+    $writer->save('hello world.xlsx');
+
+    ?>
