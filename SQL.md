@@ -243,6 +243,11 @@ e.g. Rows 11 to 20
     WHERE  
     RW > 10 and RW <=20  
 
+Reset Count using Partition (Both give the same result)
+
+    SELECT ROW_NUMBER() OVER (Partition By [field1] ORDER BY [field2] ) AS X,* FROM [database].dbo.[table] 
+    SELECT RANK()       OVER (Partition By [field1] ORDER BY [field2] ) AS X,* FROM [database].dbo.[table]
+
 ## WHILE LOOP
 
     /* LOOP THROUGH 4 SHOPS*/
