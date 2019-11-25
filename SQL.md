@@ -19,7 +19,9 @@
 * [FirstLast](#firstlast)
 * [Grouping Sets](#grouping-sets)
 * [Hash](#hash)
-* [In](#in)
+* [Lag](#lag) 
+* [Lead](#lead) 
+* [In](#in) 
 * [MAKE TABLE](#make-table)  
 * [Openrowset](#openrowset)
 * [OTHER](#other)  
@@ -707,3 +709,18 @@ OR with data conversions...
     OPENROWSET (BULK N'C:\Users\andrew.harper\GETSAP\csv\test.csv',
                FORMATFILE ='C:\Users\andrew.harper\GETSAP\csv\test.fmt', CODEPAGE = '65001') as MyCSV;  
 
+## Lag  
+
+    Lag brings a record back from before the current record by x records back. Requires Over (Order By Field)
+
+    SELECT 
+       [fieldName],
+       LEAD([fieldName],y) Over (ORDER BY [fieldName]) AS Plus1, 
+       LAG([fieldName],x)  Over (ORDER BY [fieldName]) AS Minus1
+    FROM 
+   	database.dbo.tableName
+
+
+## Lead  
+
+    See Lag, Lead brings a record back from after the current record by y records forward. Requires Over (Order By Field)
