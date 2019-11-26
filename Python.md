@@ -275,7 +275,7 @@ In Spyder or VSC use data. to see attributes after line.   data = requests.get(u
     data = requests.get(url)
     print(data.content)
 
-## Dir Listing  
+## Dir Listing
 
     import glob
     n = glob.glob("c:/....../*.txt")
