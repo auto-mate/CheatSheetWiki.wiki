@@ -3,6 +3,7 @@
 [Add No To String](#add-no-to-string)  
 [Array](#array)  
 [Calculator](#calculator)  
+[Class](#class)  
 [Curl](#curl)  
 [Dir Listing](#dir-listing)  
 [File Read](#file-read)  
@@ -377,3 +378,17 @@ iterate array
 
     valPlus99 = lambda inVal : inVal + 99
     print(valPlus99(1))
+
+## Class  
+
+    class Shopping:
+      def __init__(self, item, shop):
+        self.item = item
+        self.shop = shop
+
+      def shoppingInfo(self):
+        print("Get " + self.item + " from " + self.shop)
+
+    Shop1 = Shopping("Cheese", "BestShopping Ltd")
+    Shop1.shoppingInfo()
+
