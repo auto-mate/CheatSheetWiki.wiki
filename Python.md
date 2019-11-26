@@ -6,9 +6,9 @@
 [Dir Listing](#dir-listing)  
 [File Read](#file-read)  
 [File Write](#file-write)  
-[if](#if)  
+[If](#if)  
 [Notepad](#notepad)  
-[print](#print)  
+[Print](#print)  
 [SQL Server Connection](#sql-server-connection)  
 
 ## Calculator
