@@ -9,7 +9,7 @@
 [if](#if)  
 [Notepad](#notepad)  
 [print](#print)  
-[SQL Server](sql-server)
+[SQL Server](sql-server)  
 
 ## Calculator
 
