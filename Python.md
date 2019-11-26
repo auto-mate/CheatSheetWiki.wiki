@@ -1,11 +1,13 @@
 # Python
 
 [Add No To String](#add-no-to-string)  
+[Array](#array)
 [Calculator](#calculator)  
 [Curl](#curl)  
 [Dir Listing](#dir-listing)  
 [File Read](#file-read)  
-[File Write](#file-write)  
+[File Write](#file-write)
+[For](#for)
 [If](#if)  
 [Notepad](#notepad)  
 [Print](#print)  
@@ -340,3 +342,22 @@ Read Each Line
             delim = ","  
           out = out + delim  + field  
       print(out)  
+
+## For  
+
+range
+
+    for i in range(5, 8):
+        print(i, i ** 2)
+
+iterate array
+
+    x= [1,2,3,4]
+
+    for i in x:
+      print(i, i ** 2)
+
+## Array
+
+    x= [1,2,3,4]
+
