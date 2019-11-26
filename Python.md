@@ -10,6 +10,7 @@
 [For](#for)  
 [Functions User](#functions-user)  
 [If](#if)  
+[Lambda](#lambda)  
 [Notepad](#notepad)  
 [Print](#print)  
 [SQL Server Connection](#sql-server-connection)  
@@ -372,3 +373,7 @@ iterate array
     printIT("OK")  
 
 
+## Lambda
+
+    valPlus99 = lambda inVal : inVal + 99
+    print(valPlus99(1))
