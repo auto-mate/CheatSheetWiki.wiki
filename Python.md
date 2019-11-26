@@ -284,7 +284,7 @@ In Spyder or VSC use data. to see attributes after line.   data = requests.get(u
     for x in n:
         print(x) 
 
-## File Read
+## File Read  
 
 Read 9 Characters
 
@@ -298,3 +298,16 @@ Read Each Line
     for x in f:  
         print(x)  
     f.close()  
+
+
+## File Write  
+    #write new or Overwrite    
+    f = open("C:/temp/pythoneTest.txt", "w")    
+    f.write("Add Data\n")    
+    f.close()    
+
+    #write new or append    
+    f = open("C:/temp/pythoneTest.txt", "a")    
+    f.write("Add Data\n")    
+    f.close()    
+
