@@ -2,6 +2,7 @@
 
 [Calculator](#calculator)  
 [Curl](#curl)  
+[Dir Listing](#dir listing)  
 [if](#if)  
 [Notepad](#notepad)  
 [print](#print)  
@@ -273,3 +274,12 @@ In Spyder or VSC use data. to see attributes after line.   data = requests.get(u
     url = "http://.........."
     data = requests.get(url)
     print(data.content)
+
+## Dir Listing  
+
+    import glob
+    n = glob.glob("c:/....../*.txt")
+
+    for x in n:
+        print(x) 
+
