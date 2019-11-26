@@ -1,5 +1,6 @@
 # Python
 
+[Add No To String](#add-no-to-string)
 [Calculator](#calculator)  
 [Curl](#curl)  
 [Dir Listing](#dir-listing)  
@@ -311,4 +312,8 @@ Read Each Line
     f = open("C:/temp/pythonTest.txt", "a")    
     f.write("Add Data\n")    
     f.close()    
+
+## Add No To String  
+
+    print("Number Is £" + str(100.40))
 
