@@ -294,7 +294,7 @@ Read 9 Characters
 
 Read Each Line
 
-f = open("C:/temp/test.tmp", "r")  
+    f = open("C:/temp/test.tmp", "r")  
     for x in f:  
         print(x)  
     f.close()  
