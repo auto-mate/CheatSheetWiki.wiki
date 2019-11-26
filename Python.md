@@ -3,6 +3,7 @@
 [Calculator](#calculator)  
 [Curl](#curl)  
 [Dir Listing](#dir-listing)  
+[File Read](#file-read)  
 [if](#if)  
 [Notepad](#notepad)  
 [print](#print)  
@@ -283,3 +284,17 @@ In Spyder or VSC use data. to see attributes after line.   data = requests.get(u
     for x in n:
         print(x) 
 
+## File Read
+
+Read 9 Characters
+
+    f = open("C:/temp/test.tmp", "r")  
+    print(f.read(9))  
+    f.close()  
+
+Read Each Line
+
+f = open("C:/temp/test.tmp", "r")  
+    for x in f:  
+        print(x)  
+    f.close()  
