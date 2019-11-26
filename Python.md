@@ -9,7 +9,7 @@
 [if](#if)  
 [Notepad](#notepad)  
 [print](#print)  
-[SQL Server Connection](sql-server-connection)  
+[SQL Server Connection](#sql-server-connection)  
 
 ## Calculator
 
