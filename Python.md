@@ -7,7 +7,8 @@
 [Dir Listing](#dir-listing)  
 [File Read](#file-read)  
 [File Write](#file-write)
-[For](#for)
+[For](#for)  
+[Functions User](#functions-user)  
 [If](#if)  
 [Notepad](#notepad)  
 [Print](#print)  
@@ -360,4 +361,14 @@ iterate array
 ## Array
 
     x= [1,2,3,4]
+
+## Functions User  
+
+    def printIT(a):  
+      print(a)  
+      pass  
+
+
+    printIT("OK")  
+
 
