@@ -1,7 +1,7 @@
 # Python
 
 [Calculator](#calculator)  
-[Curl](#curl)
+[Curl](#curl)  
 [if](#if)  
 [Notepad](#notepad)  
 [print](#print)  
@@ -266,7 +266,7 @@ pycalc.py file
 
 
 ## Curl
-In Spyder use data. to see attributes after line.   data = requests.get(url)
+In Spyder or VSC use data. to see attributes after line.   data = requests.get(url)
 
     #prints HTML of "http://.........."
     import requests
