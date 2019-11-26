@@ -4,6 +4,7 @@
 [Curl](#curl)  
 [Dir Listing](#dir-listing)  
 [File Read](#file-read)  
+[File Write](#file-write)  
 [if](#if)  
 [Notepad](#notepad)  
 [print](#print)  
@@ -302,12 +303,12 @@ Read Each Line
 
 ## File Write  
     #write new or Overwrite    
-    f = open("C:/temp/pythoneTest.txt", "w")    
+    f = open("C:/temp/pythonTest.txt", "w")    
     f.write("Add Data\n")    
     f.close()    
 
     #write new or append    
-    f = open("C:/temp/pythoneTest.txt", "a")    
+    f = open("C:/temp/pythonTest.txt", "a")    
     f.write("Add Data\n")    
     f.close()    
 
