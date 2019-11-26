@@ -9,7 +9,7 @@
 [if](#if)  
 [Notepad](#notepad)  
 [print](#print)  
-[SQL Server](sql-server)  
+[SQL Server Connection](sql-server-connection)  
 
 ## Calculator
 
@@ -318,7 +318,7 @@ Read Each Line
 
     print("Number Is £" + str(100.40))
 
-## SQL Server  
+## SQL Server Connection
 
     import pyodbc  
     conn = pyodbc.connect('Driver={SQL Server};'  
