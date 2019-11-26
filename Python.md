@@ -1,6 +1,6 @@
 # Python
 
-[Add No To String](#add-no-to-string)
+[Add No To String](#add-no-to-string)  
 [Calculator](#calculator)  
 [Curl](#curl)  
 [Dir Listing](#dir-listing)  
@@ -9,6 +9,7 @@
 [if](#if)  
 [Notepad](#notepad)  
 [print](#print)  
+[SQL Server](sql-server)
 
 ## Calculator
 
@@ -317,3 +318,25 @@ Read Each Line
 
     print("Number Is £" + str(100.40))
 
+## SQL Server  
+
+    import pyodbc  
+    conn = pyodbc.connect('Driver={SQL Server};'  
+                          'Server=<SERVERNAME>;'  
+                          'Database=<DATABASENAME>;'  
+                          'Trusted_Connection=yes;')  
+
+    cursor = conn.cursor()  
+    
+    cursor.execute("SELECT * FROM dbo.<TABLENAME>")  
+    
+    for row in cursor:  
+      out = ""  
+      delim = ""  
+      counter = 0  
+      for field in row:  
+          counter = counter + 1  
+          if counter > 1:  
+            delim = ","  
+          out = out + delim  + field  
+      print(out)  
