@@ -2,7 +2,7 @@
 
 [Calculator](#calculator)  
 [Curl](#curl)  
-[Dir Listing](#dir_listing)  
+[Dir Listing](#dir-listing)  
 [if](#if)  
 [Notepad](#notepad)  
 [print](#print)  
