@@ -4,6 +4,7 @@
 [Array](#array)  
 [Calculator](#calculator)  
 [Class](#class)  
+[Comment](#comment)  
 [Curl](#curl)  
 [Dir Listing](#dir-listing)  
 [File Read](#file-read)  
@@ -14,7 +15,9 @@
 [Lambda](#lambda)  
 [Notepad](#notepad)  
 [Print](#print)  
+[PyTorch](#pytorch)  
 [SQL Server Connection](#sql-server-connection)  
+[Strings](#strings)
 
 ## Calculator
 
@@ -391,4 +394,245 @@ iterate array
 
     Shop1 = Shopping("Cheese", "BestShopping Ltd")
     Shop1.shoppingInfo()
+
+##  Comment
+
+    # for single line
+
+    """
+    Multiline
+    Comment
+    """
+## Strings  
+
+    x = "a"
+  
+
+## PyTorch
+
+    # From https://www.analyticsvidhya.com/blog/2019/09/introduction-to-pytorch-from-scratch/
+    # Using python 3.7.3
+    # With torch-1.3.1+cpu-cp37-cp37m-win_amd64.whl 
+    #      torchvision-0.4.2+cpu-cp37-cp37m-win_amd64.whl
+    #     (converted to .zip and extracted to C:\Users\...\AppData\Local\Continuum\anaconda3\Lib\site-packages )
+
+    import numpy as np
+    import torch
+    a=np.array(1) 
+    b=torch.tensor(1)
+    print(a)
+    print(b)
+
+    print("---------------------------------------")
+
+    print(type(a)) 
+    print(type(b))
+
+    print("---------------------------------------")
+
+    # initializing two arrays
+    a = np.array(2)
+    b = np.array(1)
+    print(a,b)
+
+    print("---------------------------------------")
+
+    # addition
+    print(a+b)
+
+    # subtraction
+    print(b-a)
+
+    # multiplication
+    print(a*b)
+
+    # division
+    print(a/b)
+
+    print("---------------------------------------")
+
+    # initializing two tensors
+    a = torch.tensor(2)
+    b = torch.tensor(1)
+    print(a,b)
+
+    print("---------------------------------------")
+
+    # addition
+    print(a+b)
+
+    # subtraction
+    print(b-a)
+
+    # multiplication
+    print(a*b)
+
+    # division
+    print(a/b)
+
+    print("---------------------------------------")
+
+    # matrix of zeros
+    a = np.zeros((3,3))
+    print(a)
+    print(a.shape)
+
+    print("---------------------------------------")
+
+    # matrix of zeros
+    a = torch.zeros((3,3))
+    print(a)
+    print(a.shape)
+
+    print("---------------------------------------")
+
+    # setting the random seed for numpy
+    np.random.seed(42)
+    # matrix of random numbers
+    a = np.random.randn(3,3)
+    a
+
+    print(a)
+
+    print("---------------------------------------")
+
+    # setting the random seed for pytorch
+    torch.manual_seed(42)
+    # matrix of random numbers
+    a = torch.randn(3,3)
+    print(a)
+
+    print("---------------------------------------")
+
+    # setting the random seed for numpy and initializing two matrices
+    np.random.seed(42)
+    a = np.random.randn(3,3)
+    b = np.random.randn(3,3)
+
+    print("---------------------------------------")
+
+    # matrix addition
+    print(np.add(a,b), '\n')
+
+    # matrix subtraction
+    print(np.subtract(a,b), '\n')
+
+    # matrix multiplication
+    print(np.dot(a,b), '\n')
+
+    # matrix multiplication
+    print(np.divide(a,b))
+
+    print("---------------------------------------")
+
+    # original matrix
+    print(a, '\n')
+
+    # matrix transpose
+    print(np.transpose(a))
+
+    print("---------------------------------------")
+
+    # setting the random seed for pytorch and initializing two tensors
+    torch.manual_seed(42)
+    a = torch.randn(3,3)
+    b = torch.randn(3,3)
+
+    print("---------------------------------------")
+
+    # matrix addition
+    print(torch.add(a,b), '\n')
+
+    # matrix subtraction
+    print(torch.sub(a,b), '\n')
+
+    # matrix multiplication
+    print(torch.mm(a,b), '\n')
+
+    # matrix division
+    print(torch.div(a,b))
+
+    print("---------------------------------------")
+
+    # original matrix
+    print(a, '\n')
+
+    # matrix transpose
+    print(torch.t(a))
+
+    print("---------------------------------------")
+
+    # initializing two tensors
+    a = torch.tensor([[1,2],[3,4]])
+    b = torch.tensor([[5,6],[7,8]])
+    print(a, '\n')
+    print(b)
+
+    print("---------------------------------------")
+
+    # concatenating vertically
+    print(torch.cat((a,b)))
+
+    print("---------------------------------------")
+
+    # concatenating horizontally
+    print(torch.cat((a,b),dim=1))
+
+    print("---------------------------------------")
+
+    # setting the random seed for pytorch
+    torch.manual_seed(42)
+    # initializing tensor
+    a = torch.randn(2,4)
+    print(a)
+    print(a.shape)
+
+    print("---------------------------------------")
+
+    # reshaping tensor
+    b = a.reshape(1,8)
+    print(b)
+    b.shape
+
+    print("---------------------------------------")
+
+    # initializing a numpy array
+    a = np.array([[1,2],[3,4]])
+    print(a, '\n')
+
+    # converting the numpy array to tensor
+    tensor = torch.from_numpy(a)
+    print(tensor)
+
+    print("---------------------------------------")
+
+    # initializing a tensor
+    a = torch.ones((2,2), requires_grad=True)
+    print(a)
+
+    print("---------------------------------------")
+
+    # performing operations on the tensor
+    b = a + 5
+    c = b.mean()
+    print(b,c)
+
+    print("---------------------------------------")
+
+    # back propagating
+    c.backward()
+
+    # computing gradients
+    print(a.grad)
+
+    print("---------------------------------------")
+
+    # importing the optim module
+    from torch import optim
+
+    # adam
+    ## adam = optim.Adam(model.parameters(), lr=learning_rate)
+
+    # sgd
+    ## SGD = optim.SGD(model.parameters(), lr=learning_rate)
 
