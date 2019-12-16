@@ -45,7 +45,7 @@ The data is posted to "dataSourceFile.php" with $.post().
       beforeSend: function() {$('#spinner').show();},  
          success: function(data) {  
                       $('#someDiv').innerHTML=data;  
-                      $('#spinner').hidew();  
+                      $('#spinner').hide();  
                   }  
            async: false  
     });  
