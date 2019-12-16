@@ -43,6 +43,9 @@ The data is posted to "dataSourceFile.php" with $.post().
             data: {PostName2:PostVariable1, PostName2:PostVariable2},   
         dataType: 'text',    
       beforeSend: function() {$('#spinner').show();},  
-         success: function(data) {$('#someDiv').innerHTML=data;}  
+         success: function(data) {  
+                      $('#someDiv').innerHTML=data;  
+                      $('#spinner').hidew();  
+                  }  
            async: false  
     });  
