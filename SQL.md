@@ -32,6 +32,7 @@
 * [Procedures](#procedures)
 * [Recursive Queries](#recursive-queries)
 * [Rollup](#rollup)
+* [Rollback](#rollback)
 * [ROW NUMBER SELECTION](#row-number-selection)
 * [Running Totals](#running-totals)
 * [SELECT](#select)  
@@ -729,3 +730,10 @@ OR with data conversions...
 ## Lead  
 
     See Lag, Lead brings a record back from after the current record by y records forward. Requires Over (Order By Field)
+
+
+## Rollback
+
+    BEGIN TRANSACTION  
+    DELETE <TABLE> FROM WHERE <CRITERIA> /* Or Append Update Query Type */  
+    ROLLBACK  
