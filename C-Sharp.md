@@ -391,147 +391,176 @@ NB Run in comand line as  C:\...\dotnet projectname.dll
 
 ## Simple Crypto
 
-    using System;
-    using System.Collections.Generic;
-    using System.Linq;
-    using System.Text;
-    using System.Threading.Tasks;
-  
-    namespace CS_code_decode
-    {
-		
-	class Program
+	using System;
+	using System.Collections.Generic;
+	using System.Linq;
+	using System.Text;
+	using System.Threading.Tasks;
+
+	namespace CS_code_decode
 	{
-
-		const int paddStartCount = 50;
-		const int paddEndCount   = 50;
-
-		static void Main(string[] args)
+		
+		class Program
 		{
 
-			if ((args).Length != 3)
-			{
-				Console.Write("Simple (En)(De)cryption: Usage 3 parameters:\n" +
-					"E or D for (E)ncode or (D)ecode\n" +
-	                "Key as string in \"\"\n" +
-	                "String to Encode or Decode in \"\"\n" +
-					"by auto-mate");
+			const int paddStartCount = 50;
+			const int paddEndCount   = 50;
 
-			}
-			else
+			static void Main(string[] args)
 			{
-				string key           = args[ 1 ];
-				string secret        = args[ 2 ];
-				char   toEncChar;
-				int    toEncCharInt;
-				string toDecChar;
-				int    toDecCharInt;
-				int    keyPosition   = 0;
-				int    keyLength     = args[1].Length;
-				char   offsetChar;
-				int    offsetInt;
-				string coded         = "";
-				string decoded       = "";
 
-				if (args[0] == "E")
+				if ((args).Length != 3)
 				{
-
-					// Make Padding
-					string padd      = randomString(paddStartCount+paddEndCount);
-					string paddStart = padd.Substring(0, paddStartCount*2);
-					string paddEnd   = padd.Substring(paddStartCount*2, paddEndCount*2);
-
-					// Loop String To Encrypt
-					int strToCodeLen = args[2].Length;
-
-					for (int n = 0; n < strToCodeLen; n++) {						
-						// Move to start of key string if past end
-						if (keyPosition >= keyLength) { keyPosition = 0; }
-
-						// Determine Offset
-						offsetChar = Convert.ToChar(key.Substring(keyPosition, 1));
-						offsetInt  = Convert.ToByte(offsetChar);
-
-						// Get Char to Encode
-						toEncChar    = Convert.ToChar( secret.Substring( n, 1 ));
-						toEncCharInt = Convert.ToByte( toEncChar )  ;
-
-						// Encode only to characters 255
-						if ((toEncCharInt + offsetInt) > 0xFF) {
-							offsetInt =  offsetInt - 0xFF;
-						}
-
-						//Encode 
-						coded = coded + (toEncCharInt + offsetInt).ToString("X2");					
-
-
-						keyPosition = keyPosition + 1;
-					}
-
-
-					Console.Write(paddStart + coded + paddEnd);
+					Console.Write("Simple (En)(De)cryption: Usage 3 parameters:\n" +
+						"E or D for (E)ncode or (D)ecode\n" +
+						"FE for File(Encode) or FD for File(Decode)" +
+						"Key as string in \"\"\n" +
+						"String to Encode or Decode in \"\"\n" +
+						"by A Harper");
 
 				}
-				else if (args[0] == "D")
+				else
 				{
+					string key           = args[ 1 ];
+					string secret        = args[ 2 ];
+					char   toEncChar;
+					int    toEncCharInt;
+					string toDecChar;
+					int    toDecCharInt;
+					int    decodedInt;
+					int    keyPosition   = 0;
+					int    keyLength     = args[1].Length;
+					char   offsetChar;
+					int    offsetInt;
+					string coded         = "";
+					string decoded       = "";
+					string A2 = args[2];  
 
-					int actlen = secret.Length - paddStartCount*2 - paddEndCount*2;
-					coded = secret.Substring(paddStartCount*2, actlen);
-					//Console.Write(coded);
 
-					for (int n = 0; n < coded.Length; n=n+2)
+					if (args[0] == "FE") {
+						 A2 = System.IO.File.ReadAllText(args[2]);
+						 secret = A2;
+					}
+
+					if (args[0] == "E" || args[0] == "FE")
 					{
-						// Move to start of key string if past end
-						if (keyPosition >= keyLength) { keyPosition = 0; }
 
-						// Determine Offset
-						offsetChar = Convert.ToChar(key.Substring(keyPosition, 1));
-						offsetInt  = Convert.ToByte(offsetChar) ;
+						// Make Padding
+						string padd = randomString(paddStartCount + paddEndCount);
+						string paddStart = padd.Substring(0, paddStartCount * 2);
+						string paddEnd = padd.Substring(paddStartCount * 2, paddEndCount * 2);
 
-						// Get Char to DeEncode
-						toDecChar    = coded.Substring(n, 2);
-						toDecCharInt = Convert.ToInt32(toDecChar, 16);
+						// Loop String To Encrypt
+						int strToCodeLen = A2.Length;
 
-						// Encode only to characters 32 to 126
-						if (toDecCharInt - offsetInt <= 0 )
+						for (int n = 0; n < strToCodeLen; n++)
 						{
-							offsetInt = -offsetInt + 255;
+							// Move to start of key string if past end
+							if (keyPosition >= keyLength) { keyPosition = 0; }
+
+							// Determine Offset
+							offsetChar = Convert.ToChar(key.Substring(keyPosition, 1));
+							offsetInt = Convert.ToByte(offsetChar);
+
+							// Get Char to Encode
+							toEncChar = Convert.ToChar(secret.Substring(n, 1));
+							toEncCharInt = Convert.ToByte(toEncChar);
+
+							// Encode only to characters 255
+							if ((toEncCharInt + offsetInt) > 0xFF)
+							{
+								offsetInt = offsetInt - 0xFF;
+							}
+
+							//Encode 
+							coded = coded + (toEncCharInt + offsetInt).ToString("X2");
+
+
+							keyPosition = keyPosition + 1;
 						}
 
-						//Decode 
-						decoded = decoded + Convert.ToChar(toDecCharInt - offsetInt);				
 
-						keyPosition = keyPosition + 1;
+						if (args[0] == "E") { Console.Write(paddStart + coded + paddEnd); }
+						if (args[0] == "FE") { System.IO.File.WriteAllText(args[2] + ".enc",paddStart + coded + paddEnd); }								
+				
+					}
+					else if (args[0] == "D" || args[0] == "FD")
+					{
+						if (args[0] == "FD")
+						{
+							secret = System.IO.File.ReadAllText(args[2]);
+						}
+
+						int actlen = secret.Length - paddStartCount * 2 - paddEndCount * 2;
+						coded = secret.Substring(paddStartCount * 2, actlen);
+						//Console.Write(coded);
+
+						for (int n = 0; n < coded.Length; n = n + 2)
+						{
+							// Move to start of key string if past end
+							if (keyPosition >= keyLength) { keyPosition = 0; }
+
+							// Determine Offset
+							offsetChar = Convert.ToChar(key.Substring(keyPosition, 1));
+							offsetInt = Convert.ToByte(offsetChar);
+
+							// Get Char to DeEncode
+							toDecChar = coded.Substring(n, 2);
+							toDecCharInt = Convert.ToInt32(toDecChar, 16);
+
+							// Encode only to characters 32 to 126
+							if (toDecCharInt - offsetInt <= 0)
+							{
+								// offsetInt = -offsetInt + 255;
+								decodedInt = toDecCharInt - offsetInt + 255; 
+							}
+							else
+							{
+								decodedInt = toDecCharInt - offsetInt;
+							}
+
+
+							//Decode 
+							//decoded = decoded + Convert.ToChar(toDecCharInt - offsetInt);
+							  decoded = decoded + Convert.ToChar(decodedInt);
+
+							keyPosition = keyPosition + 1;
+						}
+
+						if (args[0] == "D")
+						{ Console.Write(decoded); }
+
+						if (args[0] == "FD")
+						{ System.IO.File.WriteAllText( args[2].Replace(".enc","")  , decoded); }
+
+					}
+					else
+					{
+						Console.Write("First Parameter Must be E or D!\n");
+						Console.Write(args[0] + "\n");
+						Console.Write(args[1] + "\n");
+						Console.Write(A2 + "\n");
 					}
 
-					Console.Write(decoded);
-
-					}
-				else {
-					Console.Write("First Parameter Must be E or D!\n");					
-					Console.Write(args[0] + "\n");
-					Console.Write(args[1] + "\n");
-					Console.Write(args[2] + "\n");
 				}
 
-			}
-
-		// Generate a random string with a given size  
-		string randomString(int slen)
-		{			
-			Random random = new Random();
-			string chx="";
-			for (int i = 0; i < slen; i++)
-			{
-					chx = chx +  Convert.ToInt64( (255 * random.NextDouble()) ).ToString("X2") ;
+			// Generate a random string with a given size  
+			string randomString(int slen)
+			{			
+				Random random = new Random();
+				string chx="";
+				for (int i = 0; i < slen; i++)
+				{
+						chx = chx +  Convert.ToInt64( (255 * random.NextDouble()) ).ToString("X2") ;
 				    
-			}
+				}
 			
-			return chx;
-		}
+				return chx;
+			}
 
+
+			}
+
+		}	
 
 	}
-
-	}
-    }
