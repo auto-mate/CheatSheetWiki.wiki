@@ -636,3 +636,191 @@ iterate array
     # sgd
     ## SGD = optim.SGD(model.parameters(), lr=learning_rate)
 
+
+
+Image recognition  
+
+Using Datatset of clothes images as png of 28*28 pixels, labels as 10 types from 0-9
+
+    import torch
+    import pandas as pnd
+    from skimage.io import imread
+    from sklearn.model_selection import train_test_split
+    from sklearn.metrics import accuracy_score
+    import numpy as np
+    import matplotlib.pyplot as plt
+    #import torchvision
+    #from torchvision import transforms, datasets
+
+    # train,csv of id	label
+    #               1	9
+    #               2	0
+    #               3	0
+    #               .......
+    # test,csv of  id	
+    #               1	
+    #               2	
+    #               3	
+    #               .....
+
+    # Load CSV Lists as arrays
+    train = pnd.read_csv('C:\\Users\\<user.name>\\Documents\\Python Scripts\\TorchTrain\\Train.csv') #60,000 entries
+    test  = pnd.read_csv('C:\\Users\\<user.name>\\Documents\\Python Scripts\\TorchTest\\Test.csv')   #10,000 entries
+
+    # loading training images as Arrays (Adds 60,000 Images)
+    train_img = []
+    for img_name in train['id']:
+        image_path = 'C:\\Users\\<user.name>\\Documents\\Python Scripts\\TorchTrain\\Train\\' + str(img_name) + '.png'
+        img = imread(image_path, as_gray=True)
+        img = img.astype('float32')
+        train_img.append(img)
+
+    # Convert Image Array to NUMPY array
+    train_x = np.array(train_img)
+    # Array of Known Results in csv under column Labels
+    train_y = train['label'].values
+
+
+    # Convert NUMPY Image Array to  1 dimensional array
+    train_x = train_x.reshape(-1, 28*28).astype('float32')
+
+    # Create small set for validating [If test size = 0.05 = 5% = 60000 split as 57000 for train,3000 for test]
+    # train_x.shape = (57000,784) val_x.shape = (3000,784)  [i.e 60000 images split where the images are 784 long arrays]
+    # train_y.shape = (57000,) val_y.shape = (3000,)        [i.e 60000 labels split (labels here = 0 - 9 )]
+    train_x, val_x, train_y, val_y = train_test_split(train_x,train_y, test_size = 0.05, stratify = train_y )
+
+
+    # BUILD MODEL
+    from torch.autograd import Variable
+    from torch.nn import Linear, ReLU, CrossEntropyLoss, Sequential
+    from torch.optim import Adam
+
+    # number of neurons in each layer (generaly 3 layers is good)
+    input_num_units = 28*28 # ( 784 or one per pixel )
+    hidden_num_units = 500     # A simple method to get a value would be 
+                              # input 784 + output 10 = 794/2 = Ave of 397 
+                              # picked 500 here as close to that 
+    output_num_units = 10      # Re classifications 0-9
+                              # Machine Mode - returns label / Regression Mode
+                              #                                returns value 
+                              # Label	Description
+                              # 0	T-shirt/top
+                              # 1	Trouser
+                              # 2	Pullover
+                              # 3	Dress
+                              # 4	Coat
+                              # 5	Sandal
+                              # 6	Shirt
+                              # 7	Sneaker
+                              # 8	Bag
+                              # 9	Ankle boot
+
+
+    # set remaining variables
+    epochs = 20 # cycles though training data can be 100's or 1000's 
+    learning_rate = 0.0005 # ofter between 0.0...1 and 1
+                          # higher value = quicker to drop assumptions
+                          # example methods for getting a value for this are 
+                          # Trial and Error / "Grid Search" Technique
+
+
+    # define model
+    model = Sequential(Linear(input_num_units, hidden_num_units),
+                      ReLU(),
+                      Linear(hidden_num_units, output_num_units))
+
+    # Sequential - complete internal parameters in sequence
+    # Linear     - applies linear transform to input 
+    # ReLU       - Rectified Linear Unit, an actiiavtion on the output 
+    #              before passing to next layer     
+
+    # loss function
+    loss_fn = CrossEntropyLoss() # between 1 and zero, 1 is bad 0 is perfect
+                                # nn.LogSoftmax() and nn.NLLLoss() in one class.
+
+    # define optimization algorithm: Using Adam Model
+    optimizer = Adam(model.parameters(), lr=learning_rate)
+
+
+    # training
+    train_losses = []
+    val_losses = []
+    for epoch in range(epochs):
+        avg_cost = 0
+        
+        # Variable is a wrapper for the tensor/matrix and operations applied to it, also holds gradient
+        # train_x is the 57k images as 1D matrix, train_y the 57k labels for train
+        # To be added >>> Notes on "requires_grad"
+        x, y = Variable(torch.from_numpy(train_x)), Variable(torch.from_numpy(train_y), requires_grad = False)
+        # val_x is the 3k images , val_y the 3k values for validate
+        x_val, y_val = Variable(torch.from_numpy(val_x)), Variable(torch.from_numpy(val_y), requires_grad = False)
+        #run train items through model
+        pred = model(x)
+        #run validate items through model
+        pred_val = model(x_val)
+
+        # get loss
+        loss = loss_fn(pred, y) # train loss
+        loss_val = loss_fn(pred_val, y_val) # test/validation loss
+        train_losses.append(loss)    # add to array
+        val_losses.append(loss_val)  # add to array
+
+        # perform backpropagation
+        loss.backward() # call back calc on CrossEntropyLoss() see docs re nn.NLLLoss() example.
+        optimizer.step() # single step (small learning rate and steps helps avoid becoming stuck in local minima values)
+        avg_cost = avg_cost + loss.data # gather loss data to track through Epochs below
+
+        if (epoch%2 != 0):             #Print Train loss every other cycle
+            print(epoch+1, avg_cost)
+
+
+    # plotting the training and validation loss [Commented out Use ]
+    plt.plot(train_losses, label='Training loss')
+    plt.plot(val_losses, label='Validation loss')
+    plt.legend()
+    plt.show()        
+
+    # get training accuracy
+    x, y = Variable(torch.from_numpy(train_x)), Variable(torch.from_numpy(train_y), requires_grad=False)
+    pred = model(x) # run data through calculated model
+
+    final_pred = np.argmax(pred.data.numpy(), axis=1)  # max value of each array in an array
+
+    accuracy_score(train_y, final_pred)  # compare max value of each pred array in an final_pred with actual labels for train
+
+    # get validation accuracy
+    x, y = Variable(torch.from_numpy(val_x)), Variable(torch.from_numpy(val_y), requires_grad=False)
+    pred = model(x)
+    final_pred = np.argmax(pred.data.numpy(), axis=1)
+
+    accuracy_score(val_y, final_pred) # compare max value of each array in an final_pred with actual labels for test
+
+    # loading test images
+    test_img = []
+    for img_name in test['id']:
+        image_path = 'C:\\Users\\<user.name>\\Documents\\Python Scripts\\TorchTest\\Test\\'  + str(img_name) + '.png'
+        img = imread(image_path, as_gray=True)
+      img = img.astype('float32')
+        test_img.append(img)
+
+    test_x = np.array(test_img)
+    test_x.shape
+
+    # converting the images to 1-D
+    test_x = test_x/train_x.max()
+    test_x = test_x.reshape(-1, 28*28).astype('float32')
+    test_x.shape
+
+    # getting the prediction for test images
+    prediction = np.argmax(model(torch.from_numpy(test_x)).data.numpy(), axis=1)
+
+    sample_submission = pnd.read_csv('C:\\Users\\<user.name>\\Documents\\Python Scripts\\submission.csv')
+    # first five rows of sample submission file
+    sample_submission.head()
+
+    # replacing the label with prediction
+    sample_submission['label'] = prediction
+    sample_submission.head()
+
+    # saving the file
+    sample_submission.to_csv('C:\\Users\\<user.name>\\Documents\\Python Scripts\\submissionOut.csv', index=False)
