@@ -16,4 +16,4 @@
                 0    1    0				
                 0    0    etc				
 							
-    Inverse	A*Inverse =  Identity		 (calc by sim equations or gaussian elimination)				
+    Inverse	A*Inverse =  Identity (calculate by simultaneous equations or Gaussian elimination)				
