@@ -12,8 +12,8 @@
 	        Associative A(B*C) = (A*B)C						
 	        Distributive A(B+C) = A*B + A*C						
 							
-    Identity 	1	0	0				
-	        0	1	0				
-	        0	0	etc				
+    Identity    1    0    0				
+                0    1    0				
+                0    0    etc				
 							
     Inverse	A*Inverse =  Identity		 (calc by sim equations or gaussian elimination)				
