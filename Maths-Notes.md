@@ -3,7 +3,7 @@
 
 ## Matrices 
 
-    Scalor 	1 number						
+    Scalar 	1 number						
     Vector	1 col or one row array						
     Matrix	2 dimensions cols and rows						
     Tensor	multiple dimensions row,col,axis						
