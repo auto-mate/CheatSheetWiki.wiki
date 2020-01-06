@@ -17,7 +17,8 @@
 [Print](#print)  
 [PyTorch](#pytorch)  
 [SQL Server Connection](#sql-server-connection)  
-[Strings](#strings)
+[Strings](#strings)  
+[WebSite Flask](#website-flask)  
 
 ## Calculator
 
@@ -824,3 +825,75 @@ Using Datatset of clothes images as png of 28*28 pixels, labels as 10 types from
 
     # saving the file
     sample_submission.to_csv('C:\\Users\\<user.name>\\Documents\\Python Scripts\\submissionOut.csv', index=False)
+
+
+
+
+# WebSite Flask
+
+    import pyodbc
+    from flask import Flask
+    app = Flask(__name__)
+
+
+    @app.route('/')
+    def hello():
+        return "Hello World!"
+
+
+    @app.route('/first/<Fname>')
+    def hello_fname(Fname):
+        return "Hello {}!".format(Fname)
+
+    @app.route('/last/<Lname>')
+    def hello_lname(Lname):
+        return "Hello {}!".format(Lname)
+
+    @app.route('/somePage')
+    def somepge():  
+      f = open("C:/temp/someFile.txt", "r")  
+      n = f.read()
+      f.close()  
+  
+      out =   "<HTML>"
+      out +=  "<head>"
+      out +=  "<link rel=\"stylesheet\" href=\"/static/style/py.css\" type=\"text/css\">" # NOTE need some file here
+      out +=  "</head>"
+      out +=  "<body>"
+      out +=  "<H1>Hello</H1>"+"OK"  
+      out +=  "<xmp>"+n+"</xmp>"  
+      out +=  "<button onclick=\"window.location.href='/first/Bob'\">Hello Bob</button>"
+      out +=  "</body>"
+      out +=  "</HTML>"
+      return out
+
+    @app.route('/sql')
+    def sqlData():
+      conn = pyodbc.connect('Driver={SQL Server};'
+                            'Server=SOME_SERVER;'
+                            'Database=SOME_DATABASE;'
+                            'Trusted_Connection=yes;')
+
+      cursor = conn.cursor()
+
+      rCount = 10
+
+      cursor.execute('SELECT TOP (' + str(rCount) + ') * '
+                     'FROM [SOME_DATABASE].[dbo].[SOME_TABLE]')
+
+      out = "<table>"
+
+      for row in cursor:
+        out += "<tr>"
+        for fld in row:
+          out += "<td>" + str(fld) + "</td>"    
+        out += "</tr>"  
+  
+      out += "</table></div>"
+
+      return out
+
+
+
+    if __name__ == '__main__':
+        app.run()
