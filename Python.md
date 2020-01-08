@@ -19,6 +19,7 @@
 [SQL Server Connection](#sql-server-connection)  
 [Strings](#strings)  
 [WebSite Flask](#website-flask)  
+[Flask Website With Plotly and Template](flask-website-with-plotly-and-template)
 
 ## Calculator
 
@@ -893,6 +894,232 @@ Using Datatset of clothes images as png of 28*28 pixels, labels as 10 types from
 
       return out
 
+
+
+    if __name__ == '__main__':
+        app.run()
+
+# Flask Website With Plotly and Template
+
+Structure
+
+![](https://github.com/auto-mate/CheatSheetWiki/blob/master/Folder1.png)
+
+\web1\static\style\py.css
+
+    H1 {color:red;}  
+
+\web1\templates\index.html
+
+
+    <!doctype html>
+    <html>
+    
+    <head>
+        <style type="text/css">
+            .header{
+                text-align: center;
+                background-color: rgb(136, 185, 229);
+                height: 70px;
+                line-height: 70px;
+            }
+            .chart{
+                margin-top: 30px;
+                text-align: center;
+            }
+        </style>
+    </head>
+    
+    <body>
+    
+        <div class="header">
+            <h2>
+                Plotly Chart Demo
+            </h2>
+        </div>
+    
+        <div id="chart" class="chart">
+        </div>
+    
+    </body>
+    
+        <!-- D3.js -->
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/3.5.6/d3.min.js"></script>
+        <script src="https://code.jquery.com/jquery-2.1.4.min.js"></script>
+        <!-- Plotly.js -->
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/plotly.js/1.33.1/plotly-basic.min.js"></script>
+    
+        <script type="text/javascript">
+            
+            var graphs = {{graphJSON | safe}};
+            
+            Plotly.plot('chart',graphs,{});        
+    
+        </script>
+    
+    </html>
+
+
+\web1\flaskTest.py
+
+    import pyodbc
+    import json
+    import numpy as np
+    import plotly
+    import plotly.graph_objs as go
+    from flask import Flask,render_template
+    app = Flask(__name__)
+
+
+    @app.route('/')
+    def hello():
+        return "Hello World!"
+
+
+    @app.route('/first/<Fname>')
+    def hello_fname(Fname):
+        return "Hello {}!".format(Fname)
+
+    @app.route('/last/<Lname>')
+    def hello_lname(Lname):
+        return "Hello {}!".format(Lname)
+
+    @app.route('/somePage')
+    def somepge():
+      
+      f = open("C:/temp/SomeFile.txt", "r")  
+      n = f.read()
+      f.close()  
+      
+      out =   "<HTML>"
+      out +=  "<head>"
+      out +=  "<link rel=\"stylesheet\" href=\"/static/style/py.css\" type=\"text/css\">" 
+      out +=  "</head>"
+      out +=  "<body>"
+      out +=  "<H1>Hello</H1>"+"OK"  
+      out +=  "<xmp>"+n+"</xmp>"  
+      out +=  "<button onclick=\"window.location.href='/first/Bob'\">Hello Bob</button>"
+      out +=  "</body>"
+      out +=  "</HTML>"
+      return out
+
+    @app.route('/sql')
+    def sqlData():
+      conn = pyodbc.connect('Driver={SQL Server};'
+                            'Server=SomeServer;'
+                            'Database=SomeDatabase;'
+                            'Trusted_Connection=yes;')
+
+      cursor = conn.cursor()
+
+      rCount = 10
+
+      cursor.execute('SELECT * FROM [SomeDatabase].[dbo].[SomeTable]')
+
+      out = "<table>"
+
+      for row in cursor:
+        out += "<tr>"
+        for fld in row:
+          out += "<td>" + str(fld) + "</td>"    
+        out += "</tr>"  
+      
+      out += "</table></div>"
+
+      return out
+
+    @app.route('/plotlyRender')
+    def lineRender():
+        count = 500
+        xScale = np.linspace(0, 100, count)
+        yScale = np.random.randn(count)
+    
+        # Create a scatter trace
+        trace = go.Scatter(
+            x = xScale,
+            y = yScale
+        )
+
+        # Change a scatter trace
+        trace = go.Bar(
+            x = xScale,
+            y = yScale
+        )    
+    
+        data = [trace]
+        graphJSON = json.dumps(data, cls=plotly.utils.PlotlyJSONEncoder)
+        return render_template('index.html',
+                                graphJSON=graphJSON)
+
+
+    @app.route('/plotly')
+    def line():
+        count = 500
+        xScale = np.linspace(0, 100, count)
+        yScale = np.random.randn(count)
+    
+        # Create a scatter trace
+        trace = go.Scatter(
+            x = xScale,
+            y = yScale
+        )
+
+        # Change a scatter trace
+        trace = go.Bar(
+            x = xScale,
+            y = yScale
+        )    
+    
+        data = [trace]
+        graphJSON = json.dumps(data, cls=plotly.utils.PlotlyJSONEncoder)
+        gString="""
+            <!doctype html>
+            <html>
+            
+            <head>
+                <style type="text/css">
+                    .header{
+                        text-align: center;
+                        background-color: rgb(136, 185, 229);
+                        height: 70px;
+                        line-height: 70px;
+                    }
+                    .chart{
+                        margin-top: 30px;
+                        text-align: center;
+                    }
+                </style>
+            </head>
+            
+            <body>
+            
+                <div class="header">
+                    <h2>
+                        Plotly Chart Demo
+                    </h2>
+                </div>
+            
+                <div id="chart" class="chart">
+                </div>
+            
+            </body>
+            
+                <!-- D3.js -->
+                <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/3.5.6/d3.min.js"></script>
+                <script src="https://code.jquery.com/jquery-2.1.4.min.js"></script>
+                <!-- Plotly.js -->
+                <script src="https://cdnjs.cloudflare.com/ajax/libs/plotly.js/1.33.1/plotly-basic.min.js"></script>
+            
+                <script type="text/javascript">
+                    
+                    Plotly.plot('chart',""" + graphJSON + """,{});        
+            
+                </script>
+            
+            </html>
+            """
+        
+        return gString
 
 
     if __name__ == '__main__':
