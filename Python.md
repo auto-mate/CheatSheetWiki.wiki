@@ -19,7 +19,8 @@
 [SQL Server Connection](#sql-server-connection)  
 [Strings](#strings)  
 [WebSite Flask](#website-flask)  
-[Flask Website With Plotly and Template](flask-website-with-plotly-and-template)
+[Flask Website With Plotly and Template](flask-website-with-plotly-and-template)  
+[Xml Data Extraction](xml-data-extraction)  
 
 ## Calculator
 
@@ -1124,3 +1125,19 @@ Structure
 
     if __name__ == '__main__':
         app.run()
+
+#Xml Data Extraction  
+
+    import xml.etree.ElementTree as ET  
+
+    # NB r"" for raw string  
+    # "//*" finds all elements re xquery
+    # check attributes of element if they contain 'name'
+    #   see if the value of name is 'ApplicationName'
+    #   if so print the text inside the tag
+
+    for myElement in ET.parse(r"C:/.../.../somefile.xml").findall("//*"):
+      elAttrib = myElement.attrib
+      if elAttrib.__contains__('name'):
+        if elAttrib['name'] == 'ApplicationName':
+          print(e.text)
