@@ -9,8 +9,9 @@
 [SQL](SQL)|[VB .Net](VB-.Net)|[VB VBA](VBA)|[VBS](VBS)
 [VS Code Snippets](VS-Code-Snippets)
 
-|Maths Notes|-|-|-|
+| Other ||||
 |-|-|-|-|
+[Maths Notes](maths-notes)
 
 ## My Style Guide
 
