@@ -9,6 +9,9 @@
 [SQL](SQL)|[VB .Net](VB-.Net)|[VB VBA](VBA)|[VBS](VBS)
 [VS Code Snippets](VS-Code-Snippets)
 
+|Maths Notes|-|-|-|
+|-|-|-|-|
+
 ## My Style Guide
 
 Max line width 80 characters. (120 at a push)  [displays well on A4 Portrait 80 or Landscape 120]
