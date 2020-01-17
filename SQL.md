@@ -19,6 +19,7 @@
 * [FirstLast](#firstlast)
 * [Grouping Sets](#grouping-sets)
 * [Hash](#hash)
+* [Kill](#kill)
 * [Lag](#lag) 
 * [Lead](#lead) 
 * [In](#in) 
@@ -737,3 +738,14 @@ OR with data conversions...
     BEGIN TRANSACTION  
     DELETE <TABLE> FROM WHERE <CRITERIA> /* Or Append Update Query Type */  
     ROLLBACK  
+## Kill
+
+    SP_Who2 'Active'  -- To View ID's  
+
+Then  
+
+    DBCC INPUTBUFFER (#) -- To View Selected Job Number  
+
+Then  
+
+    Kill #  -- To End Job    
