@@ -74,7 +74,7 @@ See especialy parts underlined with #####....
 
 				'Get Data From Input Box'
 				'#######################'
-                                 w.showInputBox({prompt:"whee",value:"China",password:true}).then(function(value) {console.log(value);MyFunc(value);})
+                                 w.showInputBox({prompt:"Enter User Data",value:"Mr Somename",password:true}).then(function(value) {console.log(value);MyFunc(value);})
 
 				'Open Save Dialog'
 				'################'
