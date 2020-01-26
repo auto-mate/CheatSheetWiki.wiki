@@ -1,5 +1,7 @@
 # Welcome to the CheatSheetWiki Menu Page
 
+[Advanced Search](https://github.com/search/advanced)
+
 | Language ||||
 |-|-|-|-|
 [ASP.Net](asp.net)|[Bash](Bash)|[CMD](CMD)|[CSharp](C-Sharp)
