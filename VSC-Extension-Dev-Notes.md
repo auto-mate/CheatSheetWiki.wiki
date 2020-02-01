@@ -97,3 +97,46 @@ See especialy parts underlined with #####....
       activate,
       deactivate
     }
+
+## Adding More Commands
+
+
+## in extention .js
+
+add new 
+
+    let disposable? = vscode.commands.registerCommand('extension.???', function () {
+          ???;
+     });
+
+add new
+
+    context.subscriptions.push(disposable?);
+
+
+## in package.json
+
+add new onCommand to activationEvents
+
+    "activationEvents": [		
+        "onCommand:extension.ah01",  
+	"onCommand:extension.ah02",  
+	"onCommand:extension.ah03"  
+
+add new command
+
+    "contributes": {  
+      "commands": [  
+         {  
+           "command": "extension.ah01",  
+           "title": "AH 01"  
+         },  
+         {  
+           "command": "extension.ah02",   
+           "title": "AH 02"  
+         },  
+         {  
+           "command": "extension.ah03",  
+           "title": "AH 03"  
+         }  
+    ]  
