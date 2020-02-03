@@ -50,6 +50,23 @@
 
     SELECT @MyVar
 
+OR GETTING FROM SQL QUERY (Example gets last user update time)
+
+    DECLARE @LU  datetime;  
+    
+    SELECT 
+      @LU = s.last_user_update 
+    FROM 
+      sys.tables t  
+    inner join 
+      sys.dm_db_index_usage_stats s  
+    on 
+       t.object_id=s.object_id  
+    where t.name = '<SOME-TABLE-NAME>'  
+    
+    /* SHOW VAR FROM SELECT STATEMENT*/  
+    SELECT @LU    
+
 ## CREATE
 
     /*
