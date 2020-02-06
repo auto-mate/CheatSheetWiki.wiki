@@ -38,6 +38,7 @@
 * [Running Totals](#running-totals)
 * [SELECT](#select)  
 * [SQLCMD](#sqlcmd)
+* [TRIGGERS](#triggers)
 * [UPDATE](#update)   
 * [UNION](#union)  
 * [Variables](#at-variable)  
@@ -767,3 +768,35 @@ Then
 Then  
 
     Kill #  -- To End Job    
+
+## TRIGGERS
+
+Example to Rollback an update if a field value of the update matches some criteria
+
+	USE [<DatabaseName>]  
+	GO  
+
+	CREATE TRIGGER   
+		[dbo].[<TriggerName>]  
+	ON  
+		[dbo].[<TableName>]  
+	AFTER 
+		INSERT,DELETE,UPDATE  
+	AS 
+	BEGIN  
+
+	   DECLARE @<SomeVarIfRequired> int  
+	   SELECT @<SomeVarIfRequired> = [<SomeField>] FROM INSERTED;  
+
+	   IF @<SomeVarIfRequired> >=|=<|>|<|= <SomeValueOrVariable>  
+	   BEGIN  
+		   ROLLBACK TRANSACTION  
+	   END   
+   
+	END
+	GO
+
+	ALTER TABLE [dbo].[forecast] ENABLE TRIGGER [<TriggerName>]  
+	GO  
+
+
