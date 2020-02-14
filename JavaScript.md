@@ -9,7 +9,7 @@
 * [getElementById](#getelementbyid)
 * [getElementsByTagName](#getelementsbytagname)
 
-[inject/reload external script](#inject-or-reload-external-script)  
+[Inject / Reload External Script](#inject-or-reload-external-script)  
 [onclick](#onclick)  
 [operators](#operators)  
 [ploty.js](#ploty-js)  
