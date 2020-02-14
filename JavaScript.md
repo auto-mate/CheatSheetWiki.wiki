@@ -9,7 +9,7 @@
 * [getElementById](#getelementbyid)
 * [getElementsByTagName](#getelementsbytagname)
 
-
+[inject/reload external script](#inject-or-reload-external-script)  
 [onclick](#onclick)  
 [operators](#operators)  
 [ploty.js](#ploty-js)  
@@ -428,3 +428,14 @@ e.g. in <button
     } 
 
     testPost();
+
+## Inject Or Reload External Script
+
+The blow will replace an existing script and force a reload.  This does not work if you try reinserting "OldScript" creation and insertion of a new element with document.createElement("script") is required for it to work.    
+
+    OldScript = document.getElementsByTagName("SCRIPT")[0];    
+    src = OldScript.src;    
+    NewScript = document.createElement("script");    
+    NewScript.src = src;    
+    OldScript.remove();    
+    document.getElementsByTagName("HEAD")[0].appendChild(NewScript);    
