@@ -2,6 +2,7 @@
 [Box](#box)  
 [Classes](#classes)  
 [Elements](#elements)  
+[Position](#position)  
 [Selectors](#selectors)  
 
 ## Elements
@@ -112,3 +113,15 @@ Pseudo
     Pseudo elements "::" non-state
       The :: pseudo represent entities that are not included in HTML.
       Example: p::first-line will match the first line of all <p> elements.
+
+## Position
+
+    absolute: position as required from 0,0 or rel to 0,0 of previous relative/absolute 
+    relative: position from where it would have been
+    fixed   : stays when scrolled 
+
+## Display
+
+    Inline - doesn't start a new row
+    Block - starts a new row
+    Inline-BLock - doesn't start a new row but can adjust height
