@@ -42,6 +42,8 @@ Simple Box where the main Div is positioned absolutely and relative items inside
 
 ## Selectors
 
+Basic
+
     Universal selector "*"
       Selects all elements. (NB namespaces can be used)
       Syntax: * 
