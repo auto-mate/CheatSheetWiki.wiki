@@ -1,7 +1,7 @@
 # CSS
 [Box](#box)  
 [Classes](#classes)  
-[Center An Element](#center-an-element)
+[Center An Element](#center-an-element)  
 [Display](#display)  
 [Elements](#elements)  
 [Position](#position)  
