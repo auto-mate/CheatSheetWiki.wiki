@@ -1,6 +1,7 @@
 # CSS
 [Box](#box)  
 [Classes](#classes)  
+[Display](#display)  
 [Elements](#elements)  
 [Position](#position)  
 [Selectors](#selectors)  
