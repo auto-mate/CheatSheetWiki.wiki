@@ -30,6 +30,7 @@
   * [TABLE Exits And Drop](#table-exits-and-drop)  
   * [Indexing](#indexing)
 * [Offset / Pagination](#pagination)
+* [Pivot](#pivot)  
 * [Procedures](#procedures)
 * [Recursive Queries](#recursive-queries)
 * [Rollup](#rollup)
@@ -800,3 +801,16 @@ Example to Rollback an update if a field value of the update matches some criter
 	GO  
 
 
+## Pivot
+
+Basic Form for SQL Server 
+
+    SELECT RowGroupField, Header1,..HeaderN  
+    FROM  
+    (SELECT AggregateField, ColGroupField, RowGroupField FROM Table) AS SOURCE  
+    PIVOT (  
+    	    AggregateFunction(AggregateField)  
+    FOR  
+    ColGroupField IN (values in ColGroupField)  
+    ) AS PIV  
+    ORDER BY RowGroupField  
