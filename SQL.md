@@ -814,3 +814,42 @@ Basic Form for SQL Server
     ColGroupField IN (values in ColGroupField)  
     ) AS PIV  
     ORDER BY RowGroupField  
+
+Dynamic Form SQL Server 
+
+	DECLARE @Headers Varchar(max);
+	DECLARE @OutStr Varchar(max);
+	DECLARE @OutComma Varchar(1);
+	DECLARE @Counter int;
+	DECLARE @Query Varchar(max);
+	SET @Counter = 0;
+	SET @OutStr = '';
+	SET @OutComma = '';
+
+	DECLARE prc_cursor CURSOR FOR SELECT DISTINCT <HeaderField> FROM [dbo].<TableName> WHERE <clause> ORDER BY <Header Field>
+	OPEN prc_cursor  
+	FETCH NEXT FROM prc_cursor INTO @Headers
+	WHILE @@FETCH_STATUS=0  
+	BEGIN  
+		IF @Counter > 0 
+		BEGIN
+			SET @OutComma = ',';
+		END
+		SET @OutStr = @OutStr + @OutComma +  '['  + @Headers + ']'
+		SET @Counter = @Counter + 1
+	FETCH NEXT FROM prc_cursor INTO @Headers
+	END  
+	CLOSE prc_cursor  
+	DEALLOCATE prc_cursor  
+
+	SET @Query= 'SELECT <rowField>,' + @OutStr + ' FROM 
+
+	(SELECT <rowField>,<HeaderField> ,<ValueField> FROM [dbo].<table> WHERE <clause>) AS SOURCE
+
+	PIVOT (
+	SUM(<ValueField>)
+	FOR <HeaderField> IN 
+	(' + @OutStr + ')
+	) AS PIV
+
+	exec(@Query)
