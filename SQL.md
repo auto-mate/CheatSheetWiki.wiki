@@ -39,6 +39,7 @@
 * [Running Totals](#running-totals)
 * [SELECT](#select)  
 * [SQLCMD](#sqlcmd)
+* [TEMPORARY TABLES](#temporary-tables)
 * [TRIGGERS](#triggers)
 * [UPDATE](#update)   
 * [UNION](#union)  
@@ -853,3 +854,8 @@ Dynamic Form SQL Server
 	) AS PIV
 
 	exec(@Query)
+
+## TEMPORARY TABLES
+
+use #TableName
+Drop Manually or will drop on connection ended
