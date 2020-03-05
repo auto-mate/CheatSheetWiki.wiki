@@ -22,6 +22,7 @@
 * [Kill](#kill)
 * [Lag](#lag) 
 * [Lead](#lead) 
+* [Log File Shrink](#log-file-shrink)
 * [In](#in) 
 * [MAKE TABLE](#make-table)  
 * [Openrowset](#openrowset)
@@ -859,3 +860,16 @@ Dynamic Form SQL Server
 
 use #TableName
 Drop Manually or will drop on connection ended
+
+## Log File Shrink
+
+Right Click On Database And Select _**Tasks/Shrink/Files/File Type = Log**_
+
+OR
+
+    USE [<dbname>]  
+    GO  
+    DBCC SHRINKFILE (N'<NameOfLog>' , 0, TRUNCATEONLY)  
+    GO  
+
+Get <NameOfLog> by Right Click On Database And Select _**Properties/Files/Logical Name**_
