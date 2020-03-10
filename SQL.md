@@ -6,7 +6,7 @@
   * [APPEND VALUE](#append-value)  
 * [BCP SQLSERVER](#bcp-sqlserver)
 * [Backup](#backup)
-* [CASE](#case)  
+* [CASE (switch)](#case)  
 * [CREATE](#create)  
 * [CUBE](#cube)  
 * [Cursor Example](#cursor-example)
