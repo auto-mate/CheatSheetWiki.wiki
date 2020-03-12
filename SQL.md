@@ -422,7 +422,7 @@ NB Add temporary a location with Write Access to [Everyone] if permissions error
 
     -- For Backup
     BACKUP DATABASE [databasename] 
-    TO  DISK = 'C:\path\filename.bak' 
+    TO  DISK = 'C:\backupPath\filename.bak' 
     WITH  
     COPY_ONLY , 
     NOFORMAT, 
@@ -431,8 +431,28 @@ NB Add temporary a location with Write Access to [Everyone] if permissions error
     NOUNLOAD,  
     STATS = 10
 
+    --NB May Need to change write access on C:\backupPath\
+
+
     -- For Restore [Can be on different server]
     RESTORE DATABASE [databasename] FROM DISK = 'C:\path\filename.bak'
+
+
+    --MORE RESTORE DETAILED VERSION  
+    -------------------------------  
+    --RUN FIRST TO GET Logical Names And FileNames  
+    RESTORE FILELISTONLY FROM DISK = N'\\path...to...\BackupFile.bak'	  
+    --RUN SECOND TO GET COPY TO DATABASE DEFAULT LOCATIONS (DATA/LOG)  
+    SELECT  
+      SERVERPROPERTY('InstanceDefaultDataPath') AS 'Data Files',  
+      SERVERPROPERTY('InstanceDefaultLogPath') AS 'Log Files'  
+    --RUN WITH DATA FROM ABOVE  
+    RESTORE DATABASE [<dbname>]  FROM DISK = N'\\path...to...\BackupFile.bak'	 
+    --   NB MOVE LogicalName and Filename from from FILELISTONLY above to path from Item on DB data being put on   
+    WITH MOVE '<Logical Name Data>' TO '\\newserverpath\<datafilename>'  ,   
+     MOVE '<Logical Name Log>'  TO '\\newserverpath\<logfilename>'  
+
+
 
 ## Cursor Example  
 
