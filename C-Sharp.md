@@ -1,5 +1,6 @@
 ## C Sharp
 
+[Automation](#automation)  
 [Basic DLL](#basic-dll)  
 [CurlIsh](#curlish)  
 [Directory List Recursive](#directory-list-recursive)  
@@ -655,3 +656,111 @@ Example to loop through and find windows with given text
 			}
 		}
 	}
+
+
+## Automation
+
+Add References to   
+  UIAutomationClient
+  UIAutomationClientsideProviders  
+  UIAutomationProvider  
+  UIAutomationTypes  
+
+Below reads window titles from two files else the CMD window includes the searched for strings and it finds the command window rather than the intended target.
+
+	using System;  
+	using System.Collections.Generic;  
+	using System.Linq;  
+	using System.Text;  
+	using System.Threading.Tasks;  
+	using System.Windows;  
+	using System.Runtime.InteropServices;  
+
+	using System.Windows.Automation;  
+
+	namespace ConsoleApp2  
+	{  
+		class Program  
+		{  
+			static void Main(string[] args)  
+			{  
+				if (args.Count() == 0)  
+				{  
+					Console.Write(TestFunc());  
+				}  
+				else  
+				{  
+					Console.Write(  
+						"Usage\n" +  
+						" : save <Part Of Top Window Title> in a file called \"winstrMainParam.txt\"\n" +  
+						" : save <Part Of Sub Window Title> in a file called \"winstrSecondParam.txt\"\n" +  
+						"   now run WinStrExists.exe in the command line.\n" +  
+						"   NB Case sensitive");  
+				}  
+			}  
+
+			static string TestFunc()  
+			{  
+				string z = "";  
+				int n = 0;  
+				bool mainFound = false;  
+				bool subFound = false;  
+				string MainWindowSearchString = "";  
+				string MatchRequest = "";  
+
+				if (System.IO.File.Exists("winstrMainParam.txt"))  
+				{  
+					MainWindowSearchString = System.IO.File.ReadAllText("winstrMainParam.txt");  
+				}  
+				else  
+				{  
+					return "No file winstrMainParam.txt";  
+				}  
+				if (System.IO.File.Exists("winstrSecondParam.txt"))  
+				{  
+					MatchRequest = System.IO.File.ReadAllText("winstrSecondParam.txt");  
+				}  
+				else  
+				{  
+					return "No file winstrSecondParam.txt";  
+				}  
+				AutomationElement x = AutomationElement.RootElement;  
+				AutomationElementCollection y = x.FindAll(System.Windows.Automation.TreeScope.Children,   Condition.TrueCondition);  
+				for (n = 0; n < y.Count; n++)  
+				{  
+					z = y[n].Current.Name;  
+					if (z.Contains(MainWindowSearchString))  
+					{  
+						mainFound = true;  
+						break;  
+					}  
+				}  
+				if (mainFound)  
+				{  
+					AutomationElementCollection a = y[n].FindAll(TreeScope.Subtree, Condition.TrueCondition);  
+
+					string w = "";  
+
+					for (n = 0; n < a.Count; n++)  
+					{  
+						w = a[n].Current.Name;  
+						if (w.Contains(MatchRequest))  
+						{  
+							subFound = true;  
+							break;  
+						}  
+					}  
+					if (subFound)  
+					{  
+						return "Matched As App [" + z + "] Window [" + w + "]";  
+					}  
+					else  
+					{  
+						return "NOT FOUND SECOND";  
+					}  
+				}  
+
+				return "NOT FOUND MAIN";  
+			}   
+                  }  
+             }  
