@@ -12,7 +12,7 @@
 [Selenium Example](#selenium-example)  
 [Simple Crypto](#simple-crypto)  
 [Text Box And Rich Text Box](#text-box-and-rich-text-box)  
-
+[WinApi](#winapi)
 
 ## Basic DLL
 
@@ -563,4 +563,95 @@ NB Run in comand line as  C:\...\dotnet projectname.dll
 
 		}	
 
+	}
+
+
+## WinApi
+
+Example to loop through and find windows with given text
+
+	using System;
+	using System.Collections.Generic;
+	using System.Linq;
+	using System.Text;
+	using System.Threading.Tasks;
+	using System.Windows;
+	using System.Runtime.InteropServices;
+	using System.Windows.Automation;
+
+
+	namespace Win32Application
+	{
+
+		public class Win32
+		{
+			[DllImport("User32.dll")]
+			public static extern Int32 FindWindow(String lpClassName, String lpWindowName);
+			[DllImport("User32.dll")]
+			public static extern Int32 SetForegroundWindow(int hWnd);
+			[DllImport("User32.dll")]
+			public static extern Boolean EnumChildWindows(int hWndParent, Delegate lpEnumFunc, int lParam);
+			[DllImport("User32.dll")]
+			public static extern Int32 GetWindowText(int hWnd, StringBuilder s, int nMaxCount);
+			[DllImport("User32.dll")]
+			public static extern Int32 GetWindowTextLength(int hwnd);
+			[DllImport("user32.dll", EntryPoint = "GetDesktopWindow")]
+			public static extern int GetDesktopWindow();
+			[DllImport("user32.dll", CharSet = CharSet.Unicode)]
+			public static extern IntPtr FindWindowEx(IntPtr parentHandle, IntPtr childAfter, string lclassName, string windowTitle);
+		}
+	}
+
+	namespace myApp
+	{
+		class Program
+		{
+			static void Main(string[] args)
+			{
+				Int32 txtLen;
+				IntPtr newHWND = new IntPtr();
+				bool foundString = false;
+				// Get Window Handle and its pointer
+				////////////////////////////////////
+				string MainWindowSearchString = "<SOME WINDOW TEXT>"
+			        Int32 hwnd = Win32Application.Win32.FindWindow(null, MainWindowSearchString);
+				IntPtr HWND = new IntPtr(hwnd);
+
+				do
+				{
+					newHWND = Win32Application.Win32.FindWindowEx(HWND, newHWND, null, null);
+					if (newHWND.ToString() != "0")
+					{
+						txtLen = Win32Application.Win32.GetWindowTextLength(newHWND.ToInt32());
+						StringBuilder title = new StringBuilder(txtLen + 1);
+						Win32Application.Win32.GetWindowText(newHWND.ToInt32(), title, txtLen + 1);
+						if (title.ToString().Length > 0)
+						{
+							string ttl = "";
+							string mr = "";
+							for (int n = 0; n < title.ToString().Length; n++)
+							{
+								if (!title.ToString()[n].Equals('\\'))
+								{
+									ttl += title.ToString()[n];
+								}
+							}
+							for (int n = 0; n < MatchRequest.Length; n++)
+							{
+								if (!MatchRequest[n].Equals('\\'))
+								{
+									mr += MatchRequest[n];
+								}
+							}
+							if (ttl.Contains(mr))
+							{
+								foundString = true;
+							}
+						}
+					}
+				} while (newHWND.ToString() != "0");
+				Console.WriteLine(foundString);
+				Console.ReadKey();
+			}
+		}
 	}
