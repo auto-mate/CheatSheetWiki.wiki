@@ -283,8 +283,8 @@ Rebuild all in a database
 	BEGIN  
 
 
-	SET @ex_str = 'ALTER INDEX ' + @id_name + ' ON ' + @tbl_name + ' REBUILD'
-	PRINT @ex_str
+	SET @ex_str = 'ALTER INDEX [' + @id_name + '] ON [' + @tbl_name + '] REBUILD'
+	EXEC(@ex_str)
 
 	FETCH NEXT FROM my_cursor INTO @id_name,@tbl_name
 	END  
