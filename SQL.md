@@ -255,6 +255,42 @@ Drop Index to Remove
         ON table1;  
     GO  
 
+Rebuild Index
+
+    ALTER INDEX <idxName> ON <tblName> REBUILD  
+
+Rebuild all in a database
+
+	USE <DatabaseName>
+	GO
+
+	DECLARE @ex_str Varchar(max)    
+	DECLARE @id_name Varchar(max)  
+	DECLARE @tbl_name Varchar(max)  
+	DECLARE my_cursor CURSOR FOR 
+
+		SELECT I.name,T.name FROM 
+			<DatabaseName>.sys.tables T,
+			<DatabaseName>.sys.indexes I  
+		WHERE 
+				T.object_id = I.object_id
+			AND I.type IN (1,2)
+			AND T.type = 'U'
+
+	OPEN my_cursor  
+	FETCH NEXT FROM my_cursor INTO @id_name,@tbl_name
+	WHILE @@FETCH_STATUS=0  
+	BEGIN  
+
+
+	SET @ex_str = 'ALTER INDEX ' + @id_name + ' ON ' + @tbl_name + ' REBUILD'
+	PRINT @ex_str
+
+	FETCH NEXT FROM my_cursor INTO @id_name,@tbl_name
+	END  
+	CLOSE my_cursor  
+	DEALLOCATE my_cursor      
+
 ## ROW NUMBER SELECTION
 
 See [pagination](#pagination)
