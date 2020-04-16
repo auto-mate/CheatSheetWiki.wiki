@@ -42,6 +42,7 @@
 * [SQLCMD](#sqlcmd)
 * [TEMPORARY TABLES](#temporary-tables)
 * [TRIGGERS](#triggers)
+* [Tuning](#tuning)
 * [UPDATE](#update)   
 * [UNION](#union)  
 * [Variables](#at-variable)  
@@ -938,3 +939,10 @@ OR
     GO  
 
 Get <NameOfLog> by Right Click On Database And Select _**Properties/Files/Logical Name**_
+
+## Tuning
+
+Database Engine Tuning Advisor (DTA.exe /? for command line params)
+Save SQL in File and select file as workload, select database(s) to tune and [Start Analysis], Copy recomendations to clipboard OR use Actions/Apply(or Save) Recommendations
+
+To run from SSMS right click in query pane Select Analyse query in DETA and run [Start Analysis]
