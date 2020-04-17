@@ -8,6 +8,7 @@
 * [Backup](#backup)
 * [CASE (switch)](#case)  
 * [CREATE](#create)  
+* [CROSS APPLY](#cross-apply)
 * [CUBE](#cube)  
 * [Cursor Example](#cursor-example)
 * [CONVERT](#convert)
@@ -946,3 +947,59 @@ Database Engine Tuning Advisor (DTA.exe /? for command line params)
 Save SQL in File and select file as workload, select database(s) to tune and [Start Analysis], Copy recomendations to clipboard OR use Actions/Apply(or Save) Recommendations
 
 To run from SSMS right click in query pane Select Analyse query in DETA and run [Start Analysis]
+
+Keep Indexes Per Table to arround 5 - 10 max.
+
+	/**************************************************************** 
+	SQL Texts run in the last 7 days sorted by the maximum time taken 
+	with the database name and split into the hour in which they 
+	were processed.
+	****************************************************************/
+
+	SELECT 
+		FORMAT(last_execution_time,'HH') Hr,
+		name,
+		text,
+		SUM(total_worker_time) [Worker Time]
+	FROM 
+		(
+		SELECT 
+			last_execution_time,
+			total_worker_time,
+			name,
+			text
+		FROM 
+			sys.dm_exec_query_stats ST
+		CROSS APPLY
+			(SELECT 
+				* 
+			 FROM 
+				sys.dm_exec_sql_text(ST.sql_handle) qp 
+			 INNER JOIN 
+				sys.databases db 
+			 ON 
+				qp.dbid = db.database_id ) TX
+		) RUN_DATA
+	WHERE 
+		last_execution_time BETWEEN 
+			CURRENT_TIMESTAMP-7 AND CURRENT_TIMESTAMP -- for Last 7 Days
+			-- OR For Specific Dates [CONVERT(datetime,'XXXX-XX-XX 00:00:00') AND CONVERT(datetime,'XXXX-XX-XX 23:59:59')]			
+	GROUP BY
+		last_execution_time,name,text
+	ORDER BY 
+		SUM(total_worker_time) DESC
+
+
+## Cross Apply
+
+Allows join to Functions that return Tables e.g. some of the built in functions
+
+    SELECT TOP 10  
+    	ST.last_execution_time, ST.total_worker_time, TX.dbid, TX.text  
+    FROM   
+    	sys.dm_exec_query_stats ST  /* Various Stats e.g when a query was run and the time it took */
+    CROSS APPLY  
+    	(SELECT * FROM sys.dm_exec_sql_text(ST.sql_handle)) TX  /* Using CROSS APPLY to  */
+
+
+
