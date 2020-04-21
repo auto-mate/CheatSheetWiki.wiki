@@ -259,7 +259,7 @@ Drop Index to Remove
 
 Rebuild Index
 
-    ALTER INDEX <idxName> ON <tblName> REBUILD  
+    ALTER INDEX <idxName>||<ALL> ON <tblName> REBUILD  
 
 Rebuild all in a database
 
