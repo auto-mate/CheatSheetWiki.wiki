@@ -463,6 +463,7 @@ NB Add temporary a location with Write Access to [Everyone] if permissions error
     BACKUP DATABASE [databasename] 
     TO  DISK = 'C:\backupPath\filename.bak' 
     WITH  
+    COMPRESSION,
     COPY_ONLY , 
     NOFORMAT, 
     SKIP, 
