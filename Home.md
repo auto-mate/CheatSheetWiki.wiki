@@ -104,3 +104,9 @@ Alt + Tab|Switch between open apps.
 Alt + F4|Close the active item, or exit the active app.
 Windows logo key + L|Lock your PC.
 Windows logo key + D|Display and hide the desktop.
+
+#### Explorer
+| Keys | Action |
+|-|-|
+Alt + Enter|Display properties for the selected item.
+
