@@ -122,6 +122,7 @@ Windows logo key + Shift + M|Restore minimized windows on the desktop.
 ****Windows logo key + P****|Select Presentation
 ****Windows logo key + period (.) or semicolon (;)****|Open emoji panel.
 ****Windows logo key + comma (,)****|Temporarily peek at the desktop.
+****Windows logo key + (+)****|Magnifier.
 Windows logo key + number|Open the desktop and start the app pinned to the taskbar in the position indicated by the number. If the app is already running, switch to that app.
 ****Ctrl + Alt + Tab****|Use the arrow keys to switch between all open apps (Sticky).
 
@@ -143,3 +144,8 @@ Windows logo key + R|Run Box
 |-|-|
 Alt + Enter|Display properties for the selected item.
 Windows logo key + E|Open Explorer
+Ctrl + mouse scroll wheel|Change the size and appearance of file and folder icons.
+Num Lock + asterisk (*)|Display all subfolders under the selected folder.
+Num Lock + plus (+)|Display the contents of the selected folder.
+Num Lock + minus (-)|Collapse the selected folder.
+Alt + P|Display the preview panel.
