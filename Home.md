@@ -111,6 +111,9 @@ Windows logo key + M|Minimise all Windows
 Windows logo key + R|Run Box
 ****Windows logo key + SHIFT + S****|Partial Screenshot
 ****Windows logo key + V****|View Clipboard History (Settings > Sys > Clpbrd,toggle Clpbrd history)
+****Windows logo key + period (.) or semicolon (;)****|Open emoji panel.
+****Windows logo key + comma (,)****|Temporarily peek at the desktop.
+****Windows logo key + Pause****|Display the System Properties dialog box.
 Ctrl + Right arrow|Move the cursor to the beginning of the next word.
 Ctrl + Left arrow|Move the cursor to the beginning of the previous word.
 Ctrl + Down arrow|Move the cursor to the beginning of the next paragraph.
@@ -118,6 +121,9 @@ Ctrl + Up arrow|Move the cursor to the beginning of the previous paragraph.
 ****Ctrl + Alt + Tab****|Use the arrow keys to switch between all open apps (Sticky).
 Ctrl + Shift + Esc|Open Task Manager
 Shift with any arrow key|Expand Select
+
+
+
 
 
 #### Explorer
