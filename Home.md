@@ -107,6 +107,7 @@ Windows logo key + D|Display and hide the desktop.
 Windows logo key + E|Open Explorer
 ****Windows logo key + I****|Open Settings
 Windows logo key + M|Minimise all Windows
+Windows logo key + Shift + M|Restore minimized windows on the desktop.
 ****Windows logo key + P****|Select Presentation
 Windows logo key + R|Run Box
 ****Windows logo key + SHIFT + S****|Partial Screenshot
@@ -114,6 +115,7 @@ Windows logo key + R|Run Box
 ****Windows logo key + period (.) or semicolon (;)****|Open emoji panel.
 ****Windows logo key + comma (,)****|Temporarily peek at the desktop.
 ****Windows logo key + Pause****|Display the System Properties dialog box.
+Windows logo key + number|Open the desktop and start the app pinned to the taskbar in the position indicated by the number. If the app is already running, switch to that app.
 Ctrl + Right arrow|Move the cursor to the beginning of the next word.
 Ctrl + Left arrow|Move the cursor to the beginning of the previous word.
 Ctrl + Down arrow|Move the cursor to the beginning of the next paragraph.
