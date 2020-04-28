@@ -90,3 +90,17 @@ Preffered on the line if room and v short else all at bottom with ref no's e.g.
 2. type:.pdf  
 3. name:Em* kind:=folder   
 4. name:Da type:.pdf  
+
+## Keyboard Shortcuts
+
+### Windows
+| Keys | Action |
+|-|-|
+Ctrl + X|Cut the selected item 
+Ctrl + C|(or Ctrl + Insert) Copy the selected item.
+Ctrl + V|(or Shift + Insert) Paste the selected item.
+Ctrl + Z|Undo an action.
+Alt + Tab|Switch between open apps.
+Alt + F4|Close the active item, or exit the active app.
+Windows logo key + L|Lock your PC.
+Windows logo key + D|Display and hide the desktop.
