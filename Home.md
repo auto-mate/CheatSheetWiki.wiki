@@ -108,7 +108,8 @@ Ctrl + Right arrow|Move the cursor to the beginning of the next word.
 Ctrl + Left arrow|Move the cursor to the beginning of the previous word.
 Ctrl + Down arrow|Move the cursor to the beginning of the next paragraph.
 Ctrl + Up arrow|Move the cursor to the beginning of the previous paragraph.
-Ctrl + Alt + Tab|Use the arrow keys to switch between all open apps.
+****Ctrl + Alt + Tab****|Use the arrow keys to switch between all open apps (Sticky).
+Ctrl + Shift + Esc|Open Task Manager
 
 #### Explorer
 | Keys | Action |
