@@ -94,35 +94,45 @@ Preffered on the line if room and v short else all at bottom with ref no's e.g.
 ## Keyboard Shortcuts
 
 ### Windows
+
+#### Edit, Cut and Paste
 | Keys | Action |
 |-|-|
 Ctrl + X|Cut the selected item 
 Ctrl + C|(or Ctrl + Insert) Copy the selected item.
 Ctrl + V|(or Shift + Insert) Paste the selected item.
 Ctrl + Z|Undo an action.
-Alt + Tab|Switch between open apps.
-Alt + F4|Close the active item, or exit the active app.
-Windows logo key + L|Lock your PC.
-Windows logo key + D|Display and hide the desktop.
-Windows logo key + E|Open Explorer
-****Windows logo key + I****|Open Settings
-Windows logo key + M|Minimise all Windows
-Windows logo key + Shift + M|Restore minimized windows on the desktop.
-****Windows logo key + P****|Select Presentation
-Windows logo key + R|Run Box
-****Windows logo key + SHIFT + S****|Partial Screenshot
 ****Windows logo key + V****|View Clipboard History (Settings > Sys > Clpbrd,toggle Clpbrd history)
-****Windows logo key + period (.) or semicolon (;)****|Open emoji panel.
-****Windows logo key + comma (,)****|Temporarily peek at the desktop.
-****Windows logo key + Pause****|Display the System Properties dialog box.
-Windows logo key + number|Open the desktop and start the app pinned to the taskbar in the position indicated by the number. If the app is already running, switch to that app.
 Ctrl + Right arrow|Move the cursor to the beginning of the next word.
 Ctrl + Left arrow|Move the cursor to the beginning of the previous word.
 Ctrl + Down arrow|Move the cursor to the beginning of the next paragraph.
 Ctrl + Up arrow|Move the cursor to the beginning of the previous paragraph.
-****Ctrl + Alt + Tab****|Use the arrow keys to switch between all open apps (Sticky).
-Ctrl + Shift + Esc|Open Task Manager
 Shift with any arrow key|Expand Select
+
+
+#### View
+| Keys | Action |
+|-|-|
+Alt + Tab|Switch between open apps.
+Alt + F4|Close the active item, or exit the active app.
+****Windows logo key + SHIFT + S****|Partial Screenshot
+Windows logo key + D|Display and hide the desktop.
+Windows logo key + M|Minimise all Windows
+Windows logo key + Shift + M|Restore minimized windows on the desktop.
+****Windows logo key + P****|Select Presentation
+****Windows logo key + period (.) or semicolon (;)****|Open emoji panel.
+****Windows logo key + comma (,)****|Temporarily peek at the desktop.
+Windows logo key + number|Open the desktop and start the app pinned to the taskbar in the position indicated by the number. If the app is already running, switch to that app.
+****Ctrl + Alt + Tab****|Use the arrow keys to switch between all open apps (Sticky).
+
+#### Info Security and Settings
+| Keys | Action |
+|-|-|
+Windows logo key + L|Lock your PC.
+Ctrl + Shift + Esc|Open Task Manager
+****Windows logo key + I****|Open Settings
+Windows logo key + R|Run Box
+****Windows logo key + Pause****|Display the System Properties dialog box.
 
 
 
@@ -132,4 +142,4 @@ Shift with any arrow key|Expand Select
 | Keys | Action |
 |-|-|
 Alt + Enter|Display properties for the selected item.
-
+Windows logo key + E|Open Explorer
