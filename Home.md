@@ -110,6 +110,7 @@ Windows logo key + M|Minimise all Windows
 ****Windows logo key + P****|Select Presentation
 Windows logo key + R|Run Box
 ****Windows logo key + SHIFT + S****|Partial Screenshot
+****Windows logo key + V****|View Clipboard History (Settings > Sys > Clpbrd,toggle Clpbrd history)
 Ctrl + Right arrow|Move the cursor to the beginning of the next word.
 Ctrl + Left arrow|Move the cursor to the beginning of the previous word.
 Ctrl + Down arrow|Move the cursor to the beginning of the next paragraph.
