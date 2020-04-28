@@ -104,12 +104,20 @@ Alt + Tab|Switch between open apps.
 Alt + F4|Close the active item, or exit the active app.
 Windows logo key + L|Lock your PC.
 Windows logo key + D|Display and hide the desktop.
+Windows logo key + E|Open Explorer
+****Windows logo key + I****|Open Settings
+Windows logo key + M|Minimise all Windows
+****Windows logo key + P****|Select Presentation
+Windows logo key + R|Run Box
+****Windows logo key + SHIFT + S****|Partial Screenshot
 Ctrl + Right arrow|Move the cursor to the beginning of the next word.
 Ctrl + Left arrow|Move the cursor to the beginning of the previous word.
 Ctrl + Down arrow|Move the cursor to the beginning of the next paragraph.
 Ctrl + Up arrow|Move the cursor to the beginning of the previous paragraph.
 ****Ctrl + Alt + Tab****|Use the arrow keys to switch between all open apps (Sticky).
 Ctrl + Shift + Esc|Open Task Manager
+Shift with any arrow key|Expand Select
+
 
 #### Explorer
 | Keys | Action |
