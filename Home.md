@@ -104,6 +104,11 @@ Alt + Tab|Switch between open apps.
 Alt + F4|Close the active item, or exit the active app.
 Windows logo key + L|Lock your PC.
 Windows logo key + D|Display and hide the desktop.
+Ctrl + Right arrow|Move the cursor to the beginning of the next word.
+Ctrl + Left arrow|Move the cursor to the beginning of the previous word.
+Ctrl + Down arrow|Move the cursor to the beginning of the next paragraph.
+Ctrl + Up arrow|Move the cursor to the beginning of the previous paragraph.
+Ctrl + Alt + Tab|Use the arrow keys to switch between all open apps.
 
 #### Explorer
 | Keys | Action |
