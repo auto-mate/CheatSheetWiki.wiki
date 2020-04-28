@@ -15,6 +15,9 @@
 |-|-|-|-|
 [Maths Notes](maths-notes)
 
+[My Style Guide](#my-style-guide)  
+[Keyboard Shortcuts](#keyboard-shortcuts)
+
 ## My Style Guide
 
 Max line width 80 characters. (120 at a push)  [displays well on A4 Portrait 80 or Landscape 120]
