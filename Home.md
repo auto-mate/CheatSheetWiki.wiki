@@ -15,8 +15,9 @@
 |-|-|-|-|
 [Maths Notes](maths-notes)
 
-[My Style Guide](#my-style-guide)  
 [Keyboard Shortcuts](#keyboard-shortcuts)
+[My Style Guide](#my-style-guide)  
+[#Narrator](#narrator)
 
 ## My Style Guide
 
@@ -149,3 +150,15 @@ Num Lock + asterisk (*)|Display all subfolders under the selected folder.
 Num Lock + plus (+)|Display the contents of the selected folder.
 Num Lock + minus (-)|Collapse the selected folder.
 Alt + P|Display the preview panel.
+
+### Narrator
+
+If you can bear it......  
+Works a bit in word and Notepad.  
+
+| Keys | Action |
+|-|-|
+Control|Silence the thing (only for a moment!)
+CapsLock/Insert + R| Read from cursor
+CapsLock/Insert + W| Read window
+Windows logo key + Control + Enter|Open/Close
