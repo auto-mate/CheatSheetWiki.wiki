@@ -167,10 +167,30 @@ Run Procedure from Command Line
 
     -- HERE VALE SET TO PREVIOUS VALUE WITH " REMOVED (CAN BE ONE QUERY)  
 
-    USE Database  
+    USE Database 
+    GO   
     UPDATE [database].[dbo].[table] SET [FieldX]=REPLACE([FieldX],'"','')  
     UPDATE [database].[dbo].[table] SET [FieldY]=REPLACE([FieldY],'"','')  
 
+
+
+    UPDATE
+    	    <AliasName>
+    SET 
+	    <FldToUpdate> = <JoinTable>.<FieldToGetNewValFrom>
+    FROM 
+	    <Table> <AliasName>
+    INNER JOIN
+	    (SELECT * FROM <JoinTable> WHERE <JoinClause>) <JoinAlias>
+    ON
+	    <AliasName>.<JoinFieldName> = <JoinAlias>.<JoinFieldName>
+	AND <AliasName>.<JoinFieldName> = <JoinAlias>.<JoinFieldName>
+
+    WHERE 
+	    <SomeClause>
+
+
+ROLLBACK
 
 ## DELETE
 
