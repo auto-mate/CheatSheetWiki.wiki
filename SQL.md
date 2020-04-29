@@ -139,9 +139,9 @@ Run a Procedure with 1 Parameter Set AND One using Default Value
 
 Run Procedure from Command Line  
 
-    sqlcmd -S Server\Address -E -Q "DECLARE @Param1 varchar(max)='100';EXECUTE databaseName.dbo.ProcedureName @Param1"  
+    sqlcmd -S <Server\Address> -E -Q "DECLARE @Param1 varchar(max)='100';EXECUTE databaseName.dbo.ProcedureName @Param1"  
 
-
+    sqlcmd -S <Server\Address> -E -d <SOME_DATABASE> -Q "exec <SOMEPROC> @variable=$(SOME_PARAM)" /v <SOME_PARAM>=<SOME_VAL>
 
 ## SELECT
 
