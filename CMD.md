@@ -1,6 +1,7 @@
 # CMD
 
 * [Clip](#clip)
+* [Dir of Sub Dirs](#dir-of-sub-dirs)
 * [FOR List](#for_list)
 * [FINDSTR](#findstr)
 * [Groups](#groups)
@@ -222,3 +223,6 @@ To show membership of groups
 
 
 
+## Dir of Sub Dirs
+
+    DIR C:\path /B /AD /S
