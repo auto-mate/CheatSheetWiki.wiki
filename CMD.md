@@ -2,6 +2,7 @@
 
 * [Clip](#clip)
 * [Dir of Sub Dirs](#dir-of-sub-dirs)
+* [Escape Charachters](#escape-charachters)
 * [FOR List](#for_list)
 * [FINDSTR](#findstr)
 * [Groups](#groups)
@@ -226,3 +227,31 @@ To show membership of groups
 ## Dir of Sub Dirs
 
     DIR C:\path /B /AD /S
+
+
+## Escape Charachters
+
+Per Rob Vanderwoude @ https://www.robvanderwoude.com/escapechars.php
+
+    %	%%	 
+    ^	^^	May not always be required in doublequoted strings, but it won't hurt
+    &	^&
+    <	^<
+    >	^>
+    |	^|
+    '	^'	Required only in the FOR /F "subject" (i.e. between the parenthesis), unless backq is used
+    `	^`	Required only in the FOR /F "subject" (i.e. between the parenthesis), if backq is used
+    ,	^,	Required only in the FOR /F "subject" (i.e. between the parenthesis), even in doublequoted strings
+    ;	^;
+    =	^=
+    (	^(
+    )	^)
+    !	^^!	Required only when delayed variable expansion is active
+    "	""	Required only inside the search pattern of FIND
+    \	\\	Required only inside the regex pattern of FINDSTR
+    [	\[
+    ]	\]
+    "	\"
+    .	\.
+    *	\*
+    ?	\?
