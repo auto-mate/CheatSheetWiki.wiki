@@ -1396,3 +1396,30 @@ Use define
     ECHO MY_CONST;
 
     ?>
+
+Some Constants fro phpfiddle
+
+PHP_BINDIR /opt/alt/php73/usr/bin
+PHP_CONFIG_FILE_PATH /opt/alt/php73/etc
+PHP_CONFIG_FILE_SCAN_DIR /opt/alt/php73/link/conf
+PHP_DEBUG 0
+PHP_EOL
+PHP_EXTENSION_DIR /opt/alt/php73/usr/lib64/php/modules
+PHP_EXTRA_VERSION
+PHP_LIBDIR /opt/alt/php73/usr/lib64
+PHP_MAJOR_VERSION 7
+PHP_OS Linux
+PHP_PREFIX /opt/alt/php73
+PHP_SESSION_ACTIVE 2
+PHP_SHLIB_SUFFIX so
+PHP_SYSCONFDIR /opt/alt/php73/etc
+PHP_URL_PATH 5
+PHP_URL_QUERY 6
+PHP_URL_USER 3
+PHP_VERSION 7.3.17
+PHP_VERSION_ID 70317
+php_ini_loaded_file() /opt/alt/php73/etc/php.ini
+php_ini_scanned_files() /opt/alt/php73/link/conf/alt_php.ini
+php_sapi_name() litespeed
+php_uname() Linux sv26.byethost26.org 3.10.0-962.3.2.lve1.5.32.el7.x86_64 #1 SMP Fri Feb 28 07:18:51 EST 2020 x86_64
+phpversion() 7.3.17
