@@ -1,7 +1,8 @@
 # PHP
 
 [Access Object Variables](#access-object-variables)  
-[Arrays](#arrays)  
+[Arrays](#arrays)
+[Constants](#constants)    
 [Cookies](#cookies)  
 [Dates](#dates)  
 [Documentor](#documentor)  
@@ -1366,3 +1367,15 @@ To manage access
 
 
         </table>
+
+## Constants
+
+Use define
+ 
+    <?php
+
+    define("MY_CONST","Yum");
+
+    ECHO MY_CONST;
+
+    ?>
