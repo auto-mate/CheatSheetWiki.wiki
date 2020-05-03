@@ -1,7 +1,7 @@
 # PHP
 
 [Access Object Variables](#access-object-variables)  
-[Arrays](#arrays)
+[Arrays](#arrays)  
 [Constants](#constants)    
 [Cookies](#cookies)  
 [Dates](#dates)  
@@ -253,6 +253,24 @@ See Also foreach
      echo $ArrVar[0] . ", " . $ArrVar[1] . " and " . $ArrVar[2] . ".";   
      echo "<BR>";  
      echo count($ArrVar);  
+
+
+
+
+    define("SOME_DEFINED_CONSTANT","Yum");  
+      
+    $request = [  
+	'WebAuthenticationDetail' => [  
+		'UserCredential' => [  
+			'Key' => "SomeKey",  
+			'Password' => SOME_DEFINED_CONSTANT  
+		],  
+        ]  
+    ];  
+
+
+var_dump($request);
+
 
 **PUSH**
 
