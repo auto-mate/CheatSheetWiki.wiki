@@ -255,7 +255,7 @@ See Also foreach
      echo count($ArrVar);  
 
 
-
+OR
 
     define("SOME_DEFINED_CONSTANT","Yum");  
       
