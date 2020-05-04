@@ -10,7 +10,7 @@
 * [getElementsByTagName](#getelementsbytagname)
 
 [Inject / Reload External Script](#inject-or-reload-external-script)  
-[Image From String](#image-from-string)
+[Image From String](#image-from-string)  
 [onclick](#onclick)  
 [operators](#operators)  
 [ploty.js](#ploty-js)  
