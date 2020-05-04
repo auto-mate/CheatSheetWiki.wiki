@@ -24,6 +24,7 @@
 [Try Catch](#try-catch)  
 [shell_exec](#shell_exec)
 [Switch](#switch)  
+[var_dump](#var_dump)  
 [Variables](#variables)  
 [Using Data From SQL Server](#using-data-from-sql-server)    
 [XML](#xml)
@@ -1423,3 +1424,11 @@ php_ini_scanned_files() /opt/alt/php73/link/conf/alt_php.ini
 php_sapi_name() litespeed  
 php_uname() Linux sv26.byethost26.org 3.10.0-962.3.2.lve1.5.32.el7.x86_64 #1 SMP Fri Feb 28 07:18:51 EST 2020 x86_64  
 phpversion() 7.3.17  
+
+## var_dump
+
+show full length vars when using xdebug by adding this to the top of a script
+
+    ini_set("xdebug.var_display_max_children", -1);  
+    ini_set("xdebug.var_display_max_data", -1);  
+    ini_set("xdebug.var_display_max_depth", -1);  
