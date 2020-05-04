@@ -10,6 +10,7 @@
 * [getElementsByTagName](#getelementsbytagname)
 
 [Inject / Reload External Script](#inject-or-reload-external-script)  
+[Image From String](#image-from-string)
 [onclick](#onclick)  
 [operators](#operators)  
 [ploty.js](#ploty-js)  
@@ -439,3 +440,13 @@ The blow will replace an existing script and force a reload.  This does not work
     NewScript.src = src;    
     OldScript.remove();    
     document.getElementsByTagName("HEAD")[0].appendChild(NewScript);    
+
+## Image From String  
+
+    /*  PHP Based Example For png File  */  
+
+    echo "<img id='lbl' src='' >";
+
+    echo "<script>  
+    document.getElementById('lbl').src = \"data:image/png;base64," .  base64_encode($ImageStringPng) . "\";  
+    </script>";
