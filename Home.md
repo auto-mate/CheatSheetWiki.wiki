@@ -15,9 +15,10 @@
 |-|-|-|-|
 [Maths Notes](maths-notes)
 
-[Keyboard Shortcuts](#keyboard-shortcuts)
+[Keyboard Shortcuts](#keyboard-shortcuts)  
 [My Style Guide](#my-style-guide)  
-[#Narrator](#narrator)
+[Narrator](#narrator)  
+[TinyMCE](#tinymce)    
 
 ## My Style Guide
 
@@ -164,7 +165,7 @@ CapsLock/Insert + W| Read window
 Windows logo key + Control + Enter|Open/Close
 
 
-TinyMCE
+## TinyMCE
 
     <!DOCTYPE html>
     <html>
