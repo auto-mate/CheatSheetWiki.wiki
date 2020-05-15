@@ -5,6 +5,7 @@
 [CurlIsh](#curlish)  
 [Directory List Recursive](#directory-list-recursive)  
 [Excel Example](#excel-example)  
+[Exit](#exit)
 [File List Recursive](#file-list-recursive)  
 [Forms From Form Project Debug Help](#forms-from-form-project-debug-help)  
 [Forms From Scratch](#forms-from-scratch)  
@@ -764,3 +765,11 @@ Below reads window titles from two files else the CMD window includes the search
 			}   
                   }  
              }  
+
+
+## Exit (quit end out of program)
+
+    //  Form  
+    System.Windows.Forms.Application.Exit();  
+    //  Console  
+    System.Environment.Exit(0);  
