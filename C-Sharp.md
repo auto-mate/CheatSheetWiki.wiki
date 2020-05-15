@@ -2,6 +2,7 @@
 
 [Automation](#automation)  
 [Basic DLL](#basic-dll)  
+[Cast Convert](#cast convert)
 [CurlIsh](#curlish)  
 [Directory List Recursive](#directory-list-recursive)  
 [Excel Example](#excel-example)  
@@ -773,3 +774,7 @@ Below reads window titles from two files else the CMD window includes the search
     System.Windows.Forms.Application.Exit();  
     //  Console  
     System.Environment.Exit(0);  
+
+## Cast Convert]
+
+    int myInt = Convert.ToInt64(myString);  
