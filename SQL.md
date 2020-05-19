@@ -947,7 +947,12 @@ Dynamic Form SQL Server
 ## TEMPORARY TABLES
 
 use #TableName
-Drop Manually or will drop on connection ended
+Drop Manually or will drop on connection ended. NB double dot .. chooses default Schema.
+
+    IF OBJECT_ID('tempDb..#someTempTable','U') IS NOT NULL  
+    BEGIN  
+    	DROP TABLE #someTempTable  
+    END  
 
 ## Log File Shrink
 
