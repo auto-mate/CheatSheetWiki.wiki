@@ -1,4 +1,5 @@
-[InternetExplorer Object Notes](InternetExplorer-object-notes)  
+[Include Method](#include-method)  
+[InternetExplorer Object Notes](#internetexplorer-object-notes)  
 [References](#references)  
 [Snippets](#snippets)  
 
@@ -465,3 +466,13 @@ e.g.
 
 
 ********
+
+
+# Include Method
+
+Read Script from a file into var e.g. fileText  
+ExecuteGlobal fileText.  
+
+Usefull for debug in vbsEdit open all files and debug will pass to file called in this manner.  
+
+
