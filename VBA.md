@@ -471,7 +471,7 @@ e.g.
 # Include Method
 
 Read Script from a file into var e.g. fileText  
-ExecuteGlobal fileText.  
+    ExecuteGlobal fileText  
 
 Usefull for debug in vbsEdit open all files and debug will pass to file called in this manner.  
 
