@@ -408,3 +408,12 @@ functions
 variables and for loops  
 
      awk 'myVar = 2; { for ( i = 0; i < 5; i++)  { print myVar i  ; myVar++; } }'  
+
+some bult in functions  
+
+    { gsub(/Britain/, "United Kingdom"); print } # global sub via regex    
+    { print length(x) ;}  # len of string  
+    split("cul-de-sac", a, "-", seps)  # puts split items in array a[n] "-" into array seps[n]  
+    sub(/at/, "ith", str) # one sub  
+    substr(string, 3, 3)  # substring  
+    
