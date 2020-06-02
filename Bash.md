@@ -33,7 +33,7 @@
   apt-get  |Search for and install software packages   
   aptitude |Search for and install software packages   
   aspell   |Spell Checker  
-  awk      \Find and Replace text, db sort/validate/index [awk](#awk)  
+  awk      |Find and Replace text, db sort/validate/index [awk](#awk)  
 
 ## b  
 | cmd | desc |
@@ -386,7 +386,7 @@ bzip2    |Compress or decompresss named file(s)
 awk 'program' file to parse e.g.  
 ex 1 print the first record where the file is delimeted by a single space and the fist record does not contain "e"
 
-   awk 'BEGIN {FS=" "} $1 !~ /e/ {print $1}' Documents/somedata.txt  
+    awk 'BEGIN {FS=" "} $1 !~ /e/ {print $1}' Documents/somedata.txt  
 
 
 
