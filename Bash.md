@@ -388,6 +388,11 @@ ex 1 print the first record where the file is delimeted by a single space and th
 
     awk 'BEGIN {FS=" "} $1 !~ /e/ {print $1}' Documents/somedata.txt  
 
+Can have a BEGIN and END section where actions are completed before and after the inputed data or file e.g.
 
+     awk 'BEGIN {FS=" "; print "FILE START";} $1 !~ /e/ {print $1;} END { print "FILE END";}' Documents/somedata.txt  
 
- 
+Use of if  
+
+     awk 'BEGIN {FS=" "; print "FILE START"}  {if ($1 == "ping") {print "YES > "$1} else {print "NO > "$1} } END { print "FILE END"}'  Documents/somedata.txt  
+     
