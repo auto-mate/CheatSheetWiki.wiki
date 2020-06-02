@@ -400,6 +400,7 @@ Use of if
      else {print "NO > "$1} } END { print "FILE END"}'  Documents/somedata.txt  
      
 functions
-    awk 'function n(v)  { x = length(v); return x } ; \  
-    BEGIN { FS=" "; print "FILE START";}  {print n($1)":"$1;}  \  
-    END { print "FILE END"}' documents/writelog.bat  
+
+     awk 'function n(v)  { x = length(v); return x } ; \  
+     BEGIN { FS=" "; print "FILE START";}  {print n($1)":"$1;}  \  
+     END { print "FILE END"}' documents/writelog.bat  
