@@ -399,3 +399,7 @@ Use of if
      awk 'BEGIN {FS=" "; print "FILE START"}  {if ($1 == "ping") {print "YES > "$1} \
      else {print "NO > "$1} } END { print "FILE END"}'  Documents/somedata.txt  
      
+functions
+    awk 'function n(v)  { x = length(v); return x } ; \  
+    BEGIN { FS=" "; print "FILE START";}  {print n($1)":"$1;}  \  
+    END { print "FILE END"}' documents/writelog.bat  
