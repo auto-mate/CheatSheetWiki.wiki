@@ -32,6 +32,7 @@
   * [TABLE Exits And Drop](#table-exits-and-drop)  
   * [Indexing](#indexing)
 * [Offset / Pagination](#pagination)
+* [Orphaned Accounts](#orphaned-accounts)
 * [Pivot](#pivot)  
 * [Procedures](#procedures)
 * [Recursive Queries](#recursive-queries)
@@ -1028,4 +1029,23 @@ Allows join to Functions that return Tables e.g. some of the built in functions
     	(SELECT * FROM sys.dm_exec_sql_text(ST.sql_handle)) TX  /* Using CROSS APPLY to  */
 
 
+
+## Orphaned Accounts  
+
+orphaned dbo fix with  
+
+    USE <DatabaseName>   
+    GO  
+    EXEC sp_changedbowner 'newownerName|domain\NewOwner'  
+
+orphaned account fix with 
+
+    USE <DatabaseName>   
+    GO  
+    EXEC sp_change_users_login 'Update_One', 'orphanedUser','newExistingServerUser'  
+
+
+
+
+ 
 
