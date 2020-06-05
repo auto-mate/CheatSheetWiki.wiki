@@ -1,6 +1,7 @@
 # SQL
 * [@ At Variable](#at-variable)  
-* [ALTER TABLE](#alter-table)
+* [Accounts](#orphaned-accounts)  
+* [ALTER TABLE](#alter-table)  
 * [APPEND](#append)  
   * [TABLE INTO TABLE](#table-into-table)  
   * [APPEND VALUE](#append-value)  
@@ -24,6 +25,7 @@
 * [Lag](#lag) 
 * [Lead](#lead) 
 * [Log File Shrink](#log-file-shrink)
+* [Logins](#orphaned-accounts)  
 * [In](#in) 
 * [MAKE TABLE](#make-table)  
 * [Openrowset](#openrowset)
@@ -1044,8 +1046,19 @@ orphaned account fix with
     GO  
     EXEC sp_change_users_login 'Update_One', 'orphanedUser','newExistingServerUser'  
 
+create server login (windows)
 
-
-
+    USE [master]  
+    GO  
+    CREATE LOGIN [<domain\username>] FROM WINDOWS WITH DEFAULT_DATABASE=[<dbname>]  
+    GO  
  
+List db users  
 
+    USE <DatabaseName>   
+    GO  
+    SELECT * FROM sys.sysusers  
+
+List server users  
+
+    SELECT * FROM master.sys.syslogins  
