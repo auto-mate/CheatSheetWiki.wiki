@@ -17,6 +17,7 @@
 * [Taskkill](#taskkill)
 * [WMIC](#wmic)
 * [Useful Commands](#useful-commands)
+* [User ACL Functions](#user-acl-functions)  
 * [Variables Set](#variables-set)
 
 ### FOR List
@@ -255,3 +256,24 @@ Per Rob Vanderwoude @ https://www.robvanderwoude.com/escapechars.php
     .	\.
     *	\*
     ?	\?
+
+
+## User ACL Functions  
+
+### Show folders and subfolders of a user  
+
+    icacls <folder>\*. /findsid "domain\username" /T /C /L  
+
+*. = directory  
+/T = recursive  
+/C = Continue on Fail  
+/L = Includes Symbolic Links  
+
+### Remove User From Folder/Subfolders  
+
+    icacls <folder> /remove "domain\username" /T /C   
+
+/T = recursive  
+/C = Continue on Fail  
+
+NB No \ after folder name  
