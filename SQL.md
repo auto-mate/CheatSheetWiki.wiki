@@ -23,6 +23,7 @@
 * [Hash](#hash)
 * [Kill](#kill)
 * [Lag](#lag) 
+* [Last Login Change Date](last-login-change-date)  
 * [Lead](#lead) 
 * [Log File Shrink](#log-file-shrink)
 * [Logins](#orphaned-accounts)  
@@ -52,6 +53,7 @@
 * [Variables](#at-variable)  
 * [View Views](#view-views)
 * [WHILE LOOP](#while-loop)  
+* [XPCmdShellEnabled](#xpcmdshellenabled)  
 
 ## At Variable
 
@@ -1066,3 +1068,7 @@ List server users
 ## Last Login Change Date  
 
     SELECT LOGINPROPERTY('YourLoginName', 'PasswordLastSetTime');  
+
+# XPCmdShellEnabled  
+
+Right click on database select Facets then Server Configuration then XPCmdShellEnabled and set to true or false.
