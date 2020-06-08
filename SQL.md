@@ -1062,3 +1062,7 @@ List db users
 List server users  
 
     SELECT * FROM master.sys.syslogins  
+
+## Last Login Change Date  
+
+    SELECT LOGINPROPERTY('YourLoginName', 'PasswordLastSetTime');  
