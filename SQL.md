@@ -1069,6 +1069,6 @@ List server users
 
     SELECT LOGINPROPERTY('YourLoginName', 'PasswordLastSetTime');  
 
-# XPCmdShellEnabled  
+## XPCmdShellEnabled  
 
 Right click on database select Facets then Server Configuration then XPCmdShellEnabled and set to true or false.
