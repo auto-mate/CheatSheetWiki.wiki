@@ -23,6 +23,7 @@
 [Sessions](#sessions)  
 [Try Catch](#try-catch)  
 [shell_exec](#shell_exec)
+[SQL Server Error](#sqlserver-error)
 [Switch](#switch)  
 [var_dump](#var_dump)  
 [Variables](#variables)  
@@ -1432,3 +1433,9 @@ show full length vars when using xdebug by adding this to the top of a script
     ini_set("xdebug.var_display_max_children", -1);  
     ini_set("xdebug.var_display_max_data", -1);  
     ini_set("xdebug.var_display_max_depth", -1);  
+
+
+## SQL Server Error  
+  
+sqlsrv_query can return incorrect results when multiple steps are taken in a query or cursor.  Use "SET Nocount ON" before each statement/section  
+
