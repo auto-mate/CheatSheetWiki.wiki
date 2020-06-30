@@ -418,6 +418,9 @@ some bult in functions
     substr(string, 3, 3)  # substring  
     
 
+Sample AWK program to make SQL inset from delimetered file.  
+
+
     # AWK PROGRAM TO CONVERT | DELIMITED FILE TO SQL INSERT STATEMENTS  
     ##################################################################  
 
