@@ -16,6 +16,7 @@
 * [DELETE](#delete)  
 * [DROP](#drop)  
 * [DTEXEC.EXE](#dtexec)  
+* [Encryption Simple](#encryption_simple)  
 * [Exists](#exists)
 * [FORMAT](#format)
 * [FirstLast](#firstlast)
@@ -1120,3 +1121,16 @@ Source https://blog.sqlauthority.com/2011/01/03/sql-server-2008-missing-index-sc
 		dm_mid.database_ID = DB_ID()
 	ORDER BY 
 		Avg_Estimated_Impact DESC
+
+
+## Encryption Simple
+Before starting ensure the required column is a large enough varbinary() 
+
+    use <databaseName>  
+    go
+
+    INSERT INTO <someTable> SELECT '<usersUID>',ENCRYPTBYPASSPHRASE('SomeTextForAKey','UsersPassWord')  
+
+    /* TO VIEW WHERE WE WROTE TO A FIELD CALLED [password] */
+    SELECT CONVERT(varchar, DECRYPTBYPASSPHRASE( 'SomeTextForAKey', [password] ) ) from  <someTable>
+
