@@ -16,7 +16,7 @@
 * [DELETE](#delete)  
 * [DROP](#drop)  
 * [DTEXEC.EXE](#dtexec)  
-* [Encryption Simple](#encryption_simple)  
+* [Encryption Simple](#encryption-simple)  
 * [Exists](#exists)
 * [FORMAT](#format)
 * [FirstLast](#firstlast)
