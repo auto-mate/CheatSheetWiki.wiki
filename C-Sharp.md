@@ -13,6 +13,7 @@
 [Forms From Scratch](#forms-from-scratch)  
 [Message Box](#message-box)  
 [Multiple Code Files](#multiple-code-files)  
+[Printing](#printing)  
 [Selenium Example](#selenium-example)  
 [Simple Crypto](#simple-crypto)  
 [SQL Connection](#sql-connection)  
@@ -843,4 +844,45 @@ Reading Command Output:
         public const string passPhase = "<SOME_PASS_PHRASE>";
         public const string appDir = @"C:\Temp";
     }
+
+## Printing  
+
+            /* EXAMPLE PRINTS ABARCODE PNG FILE */
+
+            // create print dialog to choose printer etc and
+            // print preview dialog to confirm happy before print
+            PrintDialog        pDlg  = new PrintDialog();
+            PrintPreviewDialog ppDlg = new PrintPreviewDialog();
+
+            // show print dialog
+            pDlg.ShowDialog();            
+            
+            // create a PrintDocument
+            System.Drawing.Printing.PrintDocument prtDoc = new System.Drawing.Printing.PrintDocument();
+
+            // add data of what to print and parameters
+            prtDoc.PrintPage += (a,b) =>
+            {
+                // add the image from a file
+                Image bCodeLbl = Image.FromFile(@"<PATH TO FILE>");
+
+                // add 3 points to align and size image
+                System.Drawing.Point[] MyPoints = new System.Drawing.Point[] {
+
+                 new System.Drawing.Point{X = 10  ,Y = 10  },
+                 new System.Drawing.Point{X = 500  ,Y = 10 },
+                 new System.Drawing.Point{X = 10 ,Y = 500  },
+            };
+                
+                // create the data for printing from the image and coordinates)
+                b.Graphics.DrawImage(bCodeLbl, MyPoints);
+
+            };
+
+            // can use  prtDoc.PrinterSettings.PrinterName to confirm/check printer
+
+            // tell print preview what document to use and display for user to OK or reject
+            ppDlg.Document = prtDoc;
+            ppDlg.Show();
+
 
