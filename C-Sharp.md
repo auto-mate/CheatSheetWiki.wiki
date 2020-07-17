@@ -14,7 +14,8 @@
 [Multiple Code Files](#multiple-code-files)  
 [Selenium Example](#selenium-example)  
 [Simple Crypto](#simple-crypto)  
-[Start External App]([start-external-app)
+[SQL Connection](#sql-connection)  
+[Start External App](#start-external-app)
 [Text Box And Rich Text Box](#text-box-and-rich-text-box)  
 [WinApi](#winapi)
 
@@ -811,3 +812,23 @@ Reading Command Output:
             {
                 cmdOutputData.Add(vs.StandardOutput.ReadLine());
             }
+
+## SQL Connection  
+
+    private string getPassword() {    
+
+            string pw = "";  
+
+            System.Data.SqlClient.SqlConnection con = new System.Data.SqlClient.SqlConnection();  
+            con.ConnectionString = "Data Source=<SERVER_NAME>;Initial Catalog=<DATABASE_NAME>;Integrated Security=SSPI;";    
+            con.Open();  
+            System.Data.SqlClient.SqlCommand cmd = con.CreateCommand();  
+            cmd.CommandText = "SELECT CONVERT(varchar, DECRYPTBYPASSPHRASE('<PASSPHRASE>',<fieldWithEncryptedPassword>)) from <TABLENAME>";  
+            System.Data.SqlClient.SqlDataReader dr = cmd.ExecuteReader();  
+            while (dr.Read()) {             
+                    pw = dr.GetValue(0).ToString().Trim();                    
+            }  
+            con.Close();  
+            
+            return pw;  
+        }  
