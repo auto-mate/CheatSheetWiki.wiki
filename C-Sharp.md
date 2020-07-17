@@ -19,6 +19,7 @@
 [SQL Connection](#sql-connection)  
 [Start External App](#start-external-app)
 [Text Box And Rich Text Box](#text-box-and-rich-text-box)  
+[WebClient](#webclient)
 [WinApi](#winapi)
 
 ## Basic DLL
@@ -885,4 +886,33 @@ Reading Command Output:
             ppDlg.Document = prtDoc;
             ppDlg.Show();
 
+
+
+## WebClient  
+
+                // Address for Data Request
+                string webAddr = "http://<SOME_WEB_ADDRESS>";
+
+                // create web client to mange request
+                System.Net.WebClient wc = new System.Net.WebClient();
+
+                // download reply data as string
+                string dl = wc.DownloadString(webAddr);
+
+                   // If there is an image say a label you wish to extract and save
+                   // get start position of base64 image string
+                   int imgTxtStart = dl.IndexOf("data:image/png;base64,") + 22;
+                   // get length of base64 image string
+                   int imgTxtLen = dl.IndexOf("<STRING AT END OF IMAGE>") - imgTxtStart; 
+                   // extract the base64 image string
+                   string imgTxt = dl.Substring(imgTxtStart, imgTxtLen - <INT AS REQUIRED>);
+                   // convert string to bytes
+                   byte[] imBytes = Convert.FromBase64String(imgTxt);
+
+                   // create memory stream to hold image byte data
+                   System.IO.MemoryStream ms = new System.IO.MemoryStream(imBytes);
+                   // create image from byte string
+                   Image label = Image.FromStream(ms);
+                   // save label image
+                   label.Save("C:\\temp\\label.png");
 
