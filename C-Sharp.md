@@ -17,7 +17,8 @@
 [Selenium Example](#selenium-example)  
 [Simple Crypto](#simple-crypto)  
 [SQL Connection](#sql-connection)  
-[Start External App](#start-external-app)
+[Start External App](#start-external-app)  
+[Switch](switch)  
 [Text Box And Rich Text Box](#text-box-and-rich-text-box)  
 [WebClient](#webclient)  
 [WinApi](#winapi)
@@ -916,3 +917,19 @@ Reading Command Output:
                    // save label image
                    label.Save("C:\\temp\\label.png");
 
+## Switch  
+
+    String Res;
+
+    Switch (<SOME_VAR>) 
+      {
+
+        case "<SOME_VAL_VAR_MIGHT_HOLD>":
+            <SOME_CMD E.G> Res = 1;
+        break;
+
+        case "<SOME_VAL_VAR_MIGHT_HOLD>":
+            <SOME_CMD E.G> Res = 2;
+        break;
+        // etc
+    }
