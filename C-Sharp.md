@@ -14,6 +14,7 @@
 [Multiple Code Files](#multiple-code-files)  
 [Selenium Example](#selenium-example)  
 [Simple Crypto](#simple-crypto)  
+[Start External App]([start-external-app)
 [Text Box And Rich Text Box](#text-box-and-rich-text-box)  
 [WinApi](#winapi)
 
@@ -778,3 +779,35 @@ Below reads window titles from two files else the CMD window includes the search
 ## Cast Convert]
 
     int myInt = Convert.ToInt64(myString);  
+
+
+## Start External App  
+
+    System.Diagnostics.Process.Start("http://bbc.co.uk");  
+
+With options - create process vs and run cscript with parameters. NB use or credentials
+
+            System.Diagnostics.Process vs = new System.Diagnostics.Process();  
+            vs.StartInfo.RedirectStandardError = true;  
+            vs.StartInfo.RedirectStandardOutput = true;  
+            vs.StartInfo.FileName = "cscript";  
+            vs.StartInfo.WorkingDirectory = constants.appDir; // string - here from class constants
+            vs.StartInfo.Arguments = script + " " + arg;  // string variables used but not shown in this code
+            vs.StartInfo.UseShellExecute = false;  
+            vs.StartInfo.WindowStyle = System.Diagnostics.ProcessWindowStyle.Hidden;  
+            vs.StartInfo.CreateNoWindow = true;  
+            // credentials  
+            vs.StartInfo.UserName = "<WINDOWS_UID>";  
+            vs.StartInfo.PasswordInClearText = getPassword();  // String from function
+            vs.StartInfo.Domain = "<WINDOWS_DOMAIN>";  
+            vs.Start();
+            // Dont continue until vbs scriot is complete                
+            vs.WaitForExit();
+
+Reading Command Output:  
+
+            ArrayList cmdOutputData = new ArrayList();
+            while (!vs.StandardOutput.EndOfStream)
+            {
+                cmdOutputData.Add(vs.StandardOutput.ReadLine());
+            }
