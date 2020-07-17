@@ -11,6 +11,7 @@
 [File List Recursive](#file-list-recursive)  
 [Forms From Form Project Debug Help](#forms-from-form-project-debug-help)  
 [Forms From Scratch](#forms-from-scratch)  
+[Image in picture box](#image-in-picture-box)  
 [Message Box](#message-box)  
 [Multiple Code Files](#multiple-code-files)  
 [Printing](#printing)  
@@ -933,3 +934,12 @@ Reading Command Output:
         break;
         // etc
     }
+
+
+## Image in picture box  
+
+            // for picture box called imgLabel 
+
+            this.imgLabel.ImageLocation = "<SOME IMAGE FILE LOCATION OK WITH PNG>";            
+            this.imgLabel.Refresh();
+
