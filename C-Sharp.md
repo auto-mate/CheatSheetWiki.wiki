@@ -3,6 +3,7 @@
 [Automation](#automation)  
 [Basic DLL](#basic-dll)  
 [Cast Convert](#cast-convert)  
+[Constants in a Class](#constants-in-a-class)  
 [CurlIsh](#curlish)  
 [Directory List Recursive](#directory-list-recursive)  
 [Excel Example](#excel-example)  
@@ -832,3 +833,14 @@ Reading Command Output:
             
             return pw;  
         }  
+
+
+## Constants in a Class
+
+
+    static class constants
+    {
+        public const string passPhase = "<SOME_PASS_PHRASE>";
+        public const string appDir = @"C:\Temp";
+    }
+
