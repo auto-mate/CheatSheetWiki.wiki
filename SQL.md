@@ -1144,8 +1144,8 @@ Steps
 * Create a function to allocate work based on App Name, User etc  
 * Alter the Govenor to use the function  
 * Reconfigure the Govenor  
-
-    /*  
+  
+     /*    
      Items to use in classification function  
      SELECT SUSER_NAME(),USER_NAME(),SCHEMA_ID(),  
             NT_CLIENT(),HOST_NAME(),APP_NAME(),   
