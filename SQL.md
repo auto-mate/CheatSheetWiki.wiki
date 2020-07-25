@@ -1139,22 +1139,23 @@ Before starting ensure the required column is a large enough varbinary()
 
 Slightly ammended from SQL Authority  
 Steps 
-* Set up Resource Pools with restrictions  
-* Set up workgroups that point to the Pools  
-* Create a function to allocate work based on App Name, User etc  
-* Alter the Govenor to use the function  
-* Reconfigure the Govenor  
-  
-     /*    
-     Items to use in classification function  
-     SELECT SUSER_NAME(),USER_NAME(),SCHEMA_ID(),  
-            NT_CLIENT(),HOST_NAME(),APP_NAME(),   
-            DATEPART(HOUR,SYSDATETIME())  
-    */  
+Set up Resource Pools with restrictions  
+Set up workgroups that point to the Pools  
+Create a function to allocate work based on App Name, User etc  
+Alter the Govenor to use the function  
+Reconfigure the Govenor  
 
-    
-    /* Step 1: Create Resource Pools */  
-    
+    -----------------------------------------------  
+    -- Sample items that csan be used in classification function  
+    -- SELECT SUSER_NAME(),USER_NAME(),SCHEMA_ID(),  
+    --        NT_CLIENT(),HOST_NAME(),APP_NAME(),   
+    --        DATEPART(HOUR,SYSDATETIME())  
+    -----------------------------------------------    
+
+    -----------------------------------------------  
+    -- Step 1: Create Resource Pool  
+    -----------------------------------------------  
+    -- Creating Resource Pool1  
     CREATE RESOURCE POOL Pool1  
     WITH  
     ( MIN_CPU_PERCENT =  0,  
@@ -1163,44 +1164,46 @@ Steps
       MIN_MEMORY_PERCENT =  0,  
       MAX_MEMORY_PERCENT = 30  
       
-      /* additional options  
-        
-      AFFINITY SCHEDULER = (0 TO 63, 128 TO 191),    
+      -- additional options  
+      ---------------------  
+      -- AFFINITY SCHEDULER = (0 TO 63, 128 TO 191),  
       
-      MIN_IOPS_PER_VOLUME = value    
-      MAX_IOPS_PER_VOLUME = value */  
+      -- MIN_IOPS_PER_VOLUME = value    
+      -- MAX_IOPS_PER_VOLUME = value   
     )  
     GO  
-    /* Creating Resource Pool2  */
+      
+    -- Creating Resource Pool2  
     CREATE RESOURCE POOL Pool2  
     WITH  
     ( MIN_CPU_PERCENT =  50,  
       MAX_CPU_PERCENT = 100,  
         
       MIN_MEMORY_PERCENT =  50,  
-      MAX_MEMORY_PERCENT = 100
+      MAX_MEMORY_PERCENT = 100  
         
-      /* additional options  
-        
-       AFFINITY SCHEDULER = (0 TO 63, 128 TO 191),    
-  
-      MIN_IOPS_PER_VOLUME = value    
-      MAX_IOPS_PER_VOLUME = value   
-    )  
+      -- additional options  
+      ---------------------  
+      -- AFFINITY SCHEDULER = (0 TO 63, 128 TO 191),  
+      
+      -- MIN_IOPS_PER_VOLUME = value  
+      -- MAX_IOPS_PER_VOLUME = value     
+    )    
     GO  
 
 
 
-    /* Step 2: Create Workload Group */  
-    /* Creating Workload Group for Pool1 */  
-    CREATE WORKLOAD GROUP WGroup1  
-    USING Pool1 ;  
-    GO  
-    
-    /* Creating Workload Group for Pool2 */  
-    CREATE WORKLOAD GROUP WGroup2  
-    USING Pool2 ;  
-    GO  
+-----------------------------------------------
+-- Step 2: Create Workload Group
+-----------------------------------------------
+-- Creating Workload Group for Pool1
+CREATE WORKLOAD GROUP WGroup1
+USING Pool1 ;
+GO
+-- Creating Workload Group for Pool2
+CREATE WORKLOAD GROUP WGroup2
+USING Pool2 ;
+GO
 
 
 --------------------------------------------------
@@ -1253,3 +1256,4 @@ DROP RESOURCE POOL Pool2
 GO
 ALTER RESOURCE GOVERNOR RECONFIGURE
 GO
+  
