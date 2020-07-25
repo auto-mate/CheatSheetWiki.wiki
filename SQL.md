@@ -40,7 +40,8 @@
 * [Orphaned Accounts](#orphaned-accounts)
 * [Pivot](#pivot)  
 * [Procedures](#procedures)
-* [Recursive Queries](#recursive-queries)
+* [Recursive Queries](#recursive-queries)  
+* [Resource Governor](#resource-governor)  
 * [Rollup](#rollup)
 * [Rollback](#rollback)
 * [ROW NUMBER SELECTION](#row-number-selection)
@@ -1134,3 +1135,123 @@ Before starting ensure the required column is a large enough varbinary()
     /* TO VIEW WHERE WE WROTE TO A FIELD CALLED [password] */
     SELECT CONVERT(varchar, DECRYPTBYPASSPHRASE( 'SomeTextForAKey', [password] ) ) from  <someTable>
 
+## Resource Governor  
+
+Slightly ammended from SQL Authority
+Steps 
+* Set up Resource Pools with restrictions  
+* Set up workgroups that point to the Pools  
+* Create a function to allocate work based on App Name, User etc  
+* Alter the Govenor to use the function  
+* Reconfigure the Govenor  
+
+	-----------------------------------------------
+	-- Sample items that csan be used in classification function
+	-- SELECT SUSER_NAME(),USER_NAME(),SCHEMA_ID(),
+	--        NT_CLIENT(),HOST_NAME(),APP_NAME(), 
+	--        DATEPART(HOUR,SYSDATETIME())
+	-----------------------------------------------
+
+	-----------------------------------------------
+	-- Step 1: Create Resource Pool
+	-----------------------------------------------
+	-- Creating Resource Pool1
+	CREATE RESOURCE POOL Pool1
+	WITH
+	( MIN_CPU_PERCENT =  0,
+	  MAX_CPU_PERCENT = 30,
+
+	  MIN_MEMORY_PERCENT =  0,
+	  MAX_MEMORY_PERCENT = 30
+  
+	  -- additional options
+	  ---------------------
+	  -- AFFINITY SCHEDULER = (0 TO 63, 128 TO 191),  
+
+	  -- MIN_IOPS_PER_VOLUME = value  
+	  -- MAX_IOPS_PER_VOLUME = value 
+	)
+	GO
+	-- Creating Resource Pool2
+	CREATE RESOURCE POOL Pool2
+	WITH
+	( MIN_CPU_PERCENT =  50,
+	  MAX_CPU_PERCENT = 100,
+  
+	  MIN_MEMORY_PERCENT =  50,
+	  MAX_MEMORY_PERCENT = 100
+  
+	  -- additional options
+	  ---------------------
+	  -- AFFINITY SCHEDULER = (0 TO 63, 128 TO 191),  
+  
+	  -- MIN_IOPS_PER_VOLUME = value  
+	  -- MAX_IOPS_PER_VOLUME = value 
+	)
+	GO
+
+
+
+	-----------------------------------------------
+	-- Step 2: Create Workload Group
+	-----------------------------------------------
+	-- Creating Workload Group for Pool1
+	CREATE WORKLOAD GROUP WGroup1
+	USING Pool1 ;
+	GO
+	-- Creating Workload Group for Pool2
+	CREATE WORKLOAD GROUP WGroup2
+	USING Pool2 ;
+	GO
+
+
+	--------------------------------------------------
+	-- Step 3: Create Function to Route Workload Group
+	--------------------------------------------------
+	CREATE FUNCTION dbo.Classifier()
+		RETURNS SYSNAME
+		WITH SCHEMABINDING
+		AS
+		BEGIN
+			DECLARE @WorkloadGroup AS SYSNAME
+			IF      ( SUSER_NAME() = 'User1' )
+				SET @WorkloadGroup = 'WGroup1'
+			ELSE IF ( SUSER_NAME() = 'User2' )
+				SET @WorkloadGroup = 'WGroup2'
+			ELSE
+				SET @WorkloadGroup = 'default'
+			RETURN @WorkloadGroup
+		END
+	GO
+
+	-----------------------------------------------
+	-- Step 4: Enable Resource Governer
+	-- with Function Classifier
+	-----------------------------------------------
+	ALTER RESOURCE GOVERNOR
+	WITH ( CLASSIFIER_FUNCTION = dbo.Classifier );
+	GO
+	ALTER RESOURCE GOVERNOR RECONFIGURE
+	GO
+
+
+	-----------------------------------------------
+	-- Step 5: Clean Up
+	-- Run  to clean up test 
+	-----------------------------------------------
+	ALTER RESOURCE GOVERNOR WITH (CLASSIFIER_FUNCTION = NULL)
+	GO
+	ALTER RESOURCE GOVERNOR DISABLE
+	GO
+	DROP FUNCTION dbo.Classifier
+	GO
+	DROP WORKLOAD GROUP WGroup1
+	GO
+	DROP WORKLOAD GROUP WGroup2
+	GO
+	DROP RESOURCE POOL Pool1
+	GO
+	DROP RESOURCE POOL Pool2
+	GO
+	ALTER RESOURCE GOVERNOR RECONFIGURE
+	GO
