@@ -1229,32 +1229,32 @@ Reconfigure the Govenor
     -----------------------------------------------  
     -- Step 4: Enable Resource Governer  
     -- with Function Classifier  
-    -----------------------------------------------  
-ALTER RESOURCE GOVERNOR
-WITH ( CLASSIFIER_FUNCTION = dbo.Classifier );
-GO
-ALTER RESOURCE GOVERNOR RECONFIGURE
-GO
+    -----------------------------------------------    
+    ALTER RESOURCE GOVERNOR  
+    WITH ( CLASSIFIER_FUNCTION = dbo.Classifier );  
+    GO  
+    ALTER RESOURCE GOVERNOR RECONFIGURE  
+    GO  
 
 
------------------------------------------------
--- Step 5: Clean Up
--- Run  to clean up test 
------------------------------------------------
-ALTER RESOURCE GOVERNOR WITH (CLASSIFIER_FUNCTION = NULL)
-GO
-ALTER RESOURCE GOVERNOR DISABLE
-GO
-DROP FUNCTION dbo.Classifier
-GO
-DROP WORKLOAD GROUP WGroup1
-GO
-DROP WORKLOAD GROUP WGroup2
-GO
-DROP RESOURCE POOL Pool1
-GO
-DROP RESOURCE POOL Pool2
-GO
-ALTER RESOURCE GOVERNOR RECONFIGURE
-GO
+  -----------------------------------------------  
+  -- Step 5: Clean Up  
+  -- Run  to clean up test 
+  -----------------------------------------------  
+  ALTER RESOURCE GOVERNOR WITH (CLASSIFIER_FUNCTION = NULL)  
+  GO  
+  ALTER RESOURCE GOVERNOR DISABLE  
+  GO  
+  DROP FUNCTION dbo.Classifier  
+  GO  
+  DROP WORKLOAD GROUP WGroup1  
+  GO  
+  DROP WORKLOAD GROUP WGroup2  
+  GO  
+  DROP RESOURCE POOL Pool1  
+  GO  
+  DROP RESOURCE POOL Pool2  
+  GO  
+  ALTER RESOURCE GOVERNOR RECONFIGURE  
+  GO  
   
