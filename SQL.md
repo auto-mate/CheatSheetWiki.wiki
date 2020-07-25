@@ -1193,22 +1193,23 @@ Reconfigure the Govenor
 
 
 
------------------------------------------------
--- Step 2: Create Workload Group
------------------------------------------------
--- Creating Workload Group for Pool1
-CREATE WORKLOAD GROUP WGroup1
-USING Pool1 ;
-GO
--- Creating Workload Group for Pool2
-CREATE WORKLOAD GROUP WGroup2
-USING Pool2 ;
-GO
+    -----------------------------------------------  
+    -- Step 2: Create Workload Group  
+    -----------------------------------------------  
+    -- Creating Workload Group for Pool1  
+    CREATE WORKLOAD GROUP WGroup1  
+    USING Pool1 ;  
+    GO  
+
+    -- Creating Workload Group for Pool2  
+    CREATE WORKLOAD GROUP WGroup2  
+    USING Pool2 ;  
+    GO  
 
 
---------------------------------------------------
--- Step 3: Create Function to Route Workload Group
---------------------------------------------------
+    --------------------------------------------------  
+    -- Step 3: Create Function to Route Workload Group  
+    --------------------------------------------------  
 CREATE FUNCTION dbo.Classifier()
 	RETURNS SYSNAME
 	WITH SCHEMABINDING
