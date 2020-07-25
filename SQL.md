@@ -1209,27 +1209,27 @@ Reconfigure the Govenor
 
     --------------------------------------------------  
     -- Step 3: Create Function to Route Workload Group  
-    --------------------------------------------------  
-CREATE FUNCTION dbo.Classifier()
-	RETURNS SYSNAME
-	WITH SCHEMABINDING
-	AS
-	BEGIN
-		DECLARE @WorkloadGroup AS SYSNAME
-		IF      ( SUSER_NAME() = 'User1' )
-			SET @WorkloadGroup = 'WGroup1'
-		ELSE IF ( SUSER_NAME() = 'User2' )
-			SET @WorkloadGroup = 'WGroup2'
-		ELSE
-			SET @WorkloadGroup = 'default'
-		RETURN @WorkloadGroup
-	END
-GO
+    --------------------------------------------------   
+    CREATE FUNCTION dbo.Classifier()  
+	    RETURNS SYSNAME  
+	    WITH SCHEMABINDING  
+	    AS  
+	    BEGIN  
+	  	    DECLARE @WorkloadGroup AS SYSNAME  
+		    IF      ( SUSER_NAME() = 'User1' )  
+			    SET @WorkloadGroup = 'WGroup1'  
+		    ELSE IF ( SUSER_NAME() = 'User2' )  
+			    SET @WorkloadGroup = 'WGroup2'  
+		    ELSE  
+			    SET @WorkloadGroup = 'default'  
+		    RETURN @WorkloadGroup  
+	    END  
+    GO  
 
------------------------------------------------
--- Step 4: Enable Resource Governer
--- with Function Classifier
------------------------------------------------
+    -----------------------------------------------  
+    -- Step 4: Enable Resource Governer  
+    -- with Function Classifier  
+    -----------------------------------------------  
 ALTER RESOURCE GOVERNOR
 WITH ( CLASSIFIER_FUNCTION = dbo.Classifier );
 GO
