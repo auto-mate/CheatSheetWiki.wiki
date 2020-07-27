@@ -1,6 +1,7 @@
 # Python
 
 [Add No To String](#add-no-to-string)  
+[Arguments](#arguments)  
 [Array](#array)  
 [Calculator](#calculator)  
 [Class](#class)  
@@ -1141,3 +1142,18 @@ Structure
       if elAttrib.__contains__('name'):
         if elAttrib['name'] == 'ApplicationName':
           print(e.text)
+
+## Arguments  
+
+Run as c:\python someProg.py "SomeArg" "SomeOtherArg"  
+
+    # load sys  (needed for sys.argv)  
+    import sys  
+      
+    x = sys.argv  # Read all into Array
+    print(x[0]) # Item 1 is Script Name  
+    print(x[1]) # Arg 1   
+    print(x[2]) # Arg 2 etc...  
+    
+    print(len(x)) # use len to see how many arguments 
+
