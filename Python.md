@@ -19,6 +19,7 @@
 [PyTorch](#pytorch)  
 [SQL Server Connection](#sql-server-connection)  
 [Strings](#strings)  
+[Substring](#substring)  
 [WebSite Flask](#website-flask)  
 [Flask Website With Plotly and Template](flask-website-with-plotly-and-template)  
 [Xml Data Extraction](xml-data-extraction)  
@@ -1157,3 +1158,14 @@ Run as c:\python someProg.py "SomeArg" "SomeOtherArg"
     
     print(len(x)) # use len to see how many arguments 
 
+## Substring  
+
+    tStr = "Hello World"
+
+    print(tStr[0:])   # From Beginning To End       >>> "Hello World"  
+    print(tStr[1:])   # From 2nd Char  To End       >>> "ello World"  
+    print(tStr[1:2])  # From 2nd Char  To 2nd Char  >>> "e"  
+    print(tStr[1:4])  # From 2nd Char  To 4th Char  >>> "ell"  
+    print(tStr[0:4])  # From 1st Char  To 4th Char  >>> "Hell"  
+      
+    # print(tStr[x:y])  # From x (starting at 0)  To y (starting at 1)  
