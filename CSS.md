@@ -5,7 +5,7 @@
 [Display](#display)  
 [Elements](#elements)  
 [Position](#position)  
-[Print Screen and media](print-screen-and-media)  
+[Print Screen and media](#print-screen-and-media)  
 [Selectors](#selectors)  
 
 ## Elements
