@@ -5,6 +5,7 @@
 [Display](#display)  
 [Elements](#elements)  
 [Position](#position)  
+[Print Screen and media](print-screen-and-media)  
 [Selectors](#selectors)  
 
 ## Elements
@@ -135,3 +136,27 @@ Pseudo
     position: absolute/fixed;  
     width: 20%;  
     background-color: aquamarine;  
+
+## Print Screen and media  
+
+Wrap all screen and media separately for completely different views
+
+    <html>  
+    <head>  
+    <style>  
+      @media print {  
+          p {  
+            color:red;  
+            }  
+     }  
+     @media screen {  
+         p {  
+           color:blue;  
+           }  
+    }                 
+    </style>          
+    </head>  
+    <body>  
+    <p>Hello</p>  
+    </body>    
+    </html>  
