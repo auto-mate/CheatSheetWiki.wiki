@@ -1,6 +1,7 @@
 # SQL
 * [@ At Variable](#at-variable)  
 * [Accounts](#orphaned-accounts)  
+* [AD and LDAP](#ad-and-ldap)  
 * [ALTER TABLE](#alter-table)  
 * [APPEND](#append)  
   * [TABLE INTO TABLE](#table-into-table)  
@@ -25,6 +26,7 @@
 * [Kill](#kill)
 * [Lag](#lag) 
 * [Last Login Change Date](last-login-change-date)  
+* [LDAP and AD](#ad-and-ldap)  
 * [Lead](#lead) 
 * [Log File Shrink](#log-file-shrink)
 * [Logins](#orphaned-accounts)  
@@ -810,8 +812,8 @@ https://docs.microsoft.com/en-us/sql/relational-databases/import-export/non-xml-
 SQL to Use CSV File
 
     SELECT * INTO DELETE_THIS  FROM  
-    OPENROWSET (BULK N'C:\Users\andrew.harper\GETSAP\csv\test.csv',
-                 FORMATFILE ='C:\Users\andrew.harper\GETSAP\csv\test.fmt', CODEPAGE = '65001') as MyCSV;  
+    OPENROWSET (BULK N'C:\Users\<USER>\GETSAP\csv\test.csv',
+                 FORMATFILE ='C:\Users\<USER>\GETSAP\csv\test.fmt', CODEPAGE = '65001') as MyCSV;  
 
 
 OR with data conversions...
@@ -831,8 +833,8 @@ OR with data conversions...
     Class,
     Code
     FROM  
-    OPENROWSET (BULK N'C:\Users\andrew.harper\GETSAP\csv\test.csv',
-               FORMATFILE ='C:\Users\andrew.harper\GETSAP\csv\test.fmt', CODEPAGE = '65001') as MyCSV;  
+    OPENROWSET (BULK N'C:\Users\<USER>\GETSAP\csv\test.csv',
+               FORMATFILE ='C:\Users\<USER>\GETSAP\csv\test.fmt', CODEPAGE = '65001') as MyCSV;  
 
 ## Lag  
 
@@ -1258,3 +1260,67 @@ Reconfigure the Govenor
     ALTER RESOURCE GOVERNOR RECONFIGURE  
     GO  
   
+# AD And LDAP
+
+Add server 
+NB change rmtuser/rmtpassword
+
+    USE [master]
+    GO 
+    EXEC master.dbo.sp_addlinkedserver @server = N'ADSI', @srvproduct=N'Active Directory Service Interfaces', @provider=N'ADSDSOObject', @datasrc=N'adsdatasource'
+    EXEC master.dbo.sp_addlinkedsrvlogin @rmtsrvname=N'ADSI',@useself=N'False',@locallogin=NULL,@rmtuser=N'DOMAIN\user',@rmtpassword='password'
+    GO 
+    EXEC master.dbo.sp_serveroption @server=N'ADSI', @optname=N'collation compatible',  @optvalue=N'false'
+    GO 
+    EXEC master.dbo.sp_serveroption @server=N'ADSI', @optname=N'data access', @optvalue=N'true'
+    GO 
+    EXEC master.dbo.sp_serveroption @server=N'ADSI', @optname=N'dist', @optvalue=N'false'
+    GO 
+    EXEC master.dbo.sp_serveroption @server=N'ADSI', @optname=N'pub', @optvalue=N'false'
+    GO 
+    EXEC master.dbo.sp_serveroption @server=N'ADSI', @optname=N'rpc', @optvalue=N'false'
+    GO 
+    EXEC master.dbo.sp_serveroption @server=N'ADSI', @optname=N'rpc out', @optvalue=N'false'
+    GO 
+    EXEC master.dbo.sp_serveroption @server=N'ADSI', @optname=N'sub', @optvalue=N'false'
+    GO 
+    EXEC master.dbo.sp_serveroption @server=N'ADSI', @optname=N'connect timeout', @optvalue=N'0'
+    GO 
+    EXEC master.dbo.sp_serveroption @server=N'ADSI', @optname=N'collation name', @optvalue=null
+    GO 
+    EXEC master.dbo.sp_serveroption @server=N'ADSI', @optname=N'lazy schema validation',  @optvalue=N'false'
+    GO 
+    EXEC master.dbo.sp_serveroption @server=N'ADSI', @optname=N'query timeout', @optvalue=N'0'
+    GO 
+    EXEC master.dbo.sp_serveroption @server=N'ADSI', @optname=N'use remote collation',  @optvalue=N'true'
+    GO 
+    EXEC master.dbo.sp_serveroption @server=N'ADSI', @optname=N'remote proc transaction promotion', @optvalue=N'true'
+    GO
+
+Read Groups
+NB 900 Record Limit and link needs setting as above first change rmtuser/rmtpassword
+
+    select  TOP 900 *  
+    from    OpenQuery(ADSI, '
+        SELECT  samaccountname,mail,sn,name, cn, objectCategory
+        FROM    ''LDAP://DOMAIN.com''
+        WHERE   objectCategory=''group'' 
+        ORDER BY cn
+        ')
+
+Read Users
+
+    SELECT TOP 900 * 
+    FROM OpenQuery (
+        ADSI,
+            'SELECT c,cn,displayName,givenname,homedrive,
+                    initials,name,objectCategory,profilePath,sAMAccountNAme,SN,title,
+                    userAccountControl,userPrincipalName,company,department,location,
+                    manager,pwdLastSet,dnsHostName
+             FROM 
+                    ''LDAP://DOMAIN''
+             WHERE 
+                    objectClass =''User''             
+             ORDER BY 
+                    displayName'
+    ) 
