@@ -9,6 +9,7 @@
 [Executable EXE file](#executable)  
 [File Collection](#file-collection)  
 [File Exists Test](#file-exists-test)  
+[Includes](#includes)  
 [Read File All](#read-file-all)  
 [Read Text Lines](#read-text-lines)  
 [Shell](#shell)  
@@ -414,3 +415,18 @@ Example Make CSV file from UFF-8 SAP report text file.  [Setting TristateTrue on
     
         stream.Close
 
+
+## Includes
+
+Pre load subs and functions as an include by creating a wsf file as follows e.g. Example.wsf
+
+    <job id="Example"> 
+       <script language="VBScript" src="library01.vbs"/>
+       <script language="VBScript" src="library02.vbs"/>
+       <script language="VBScript" src="mainScript.vbs"/>
+    </job>
+
+Run as 
+
+    cscript Example.wsf
+    
