@@ -11,9 +11,9 @@
 [SQL](SQL)|[VB .Net](VB-.Net)|[VB VBA](VBA)|[VBS](VBS)
 [VS Code Snippets](VS-Code-Snippets)|[VSC Extensions](VSC-Extension-Dev-Notes)
 
-| Other ||||
+| Other |Sysinternals|||
 |-|-|-|-|
-[Maths Notes](maths-notes)
+[Maths Notes](maths-notes)|[Sysinternals](Sysinternals)|
 
 [Keyboard Shortcuts](#keyboard-shortcuts)  
 [My Style Guide](#my-style-guide)  
