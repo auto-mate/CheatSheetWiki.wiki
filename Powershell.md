@@ -11,6 +11,7 @@
 * [Form - Simple](#form---simple )
 * [Functions](#functions)
 * [if](#if)
+* [Kill by Window Title](#kill-by-window-title)
 * [Open A File And Read Lines](#open-a-file-and-read-lines)
 * [Open File and Read (Skip N Lines)](#open-file-and-read-skip-n-lines)
 * [Open File and Read (Skip X Lines :: Read Only First Y Lines)](#open-file-and-read-skip-x-lines--read-only-first-y-lines)
@@ -459,3 +460,8 @@ Exit with {Break}
 ## Ping Port
 
     Test-NetConnection <IP> -port <PORT>  
+
+## Kill by Window Title  
+
+    Get-Process | Where-Object {$_.MainWindowTitle.Contains("<PART_OF_WINDOW_TITLE>")} | stop-Process 
+
