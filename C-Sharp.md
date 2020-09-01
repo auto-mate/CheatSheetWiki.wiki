@@ -690,6 +690,7 @@ Loop Children to find app
             }
 
 Loop Apps Children to Find Target  
+__(NB TreeScope.Subtree include the item itself children and all decendants)  
 
     AutomationElementCollection TargetElCol = RootChldrn[n].FindAll(TreeScope.Subtree, Condition.TrueCondition);
     for (p = 0; p < TargetElCol.Count; p++)
@@ -704,7 +705,7 @@ Loop Apps Children to Find Target
     
 
 Loop Apps Children to Find Target and Invoke a button called Close  
-(NB TreeScope.Subtree include the item itself children and all decendants)  
+__(NB TreeScope.Subtree include the item itself children and all decendants)  
 
     AutomationElementCollection TargetElCol = RootChldrn[n].FindAll(TreeScope.Subtree, Condition.TrueCondition);
     for (p = 0; p < TargetElCol.Count; p++)
