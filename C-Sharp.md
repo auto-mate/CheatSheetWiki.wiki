@@ -678,6 +678,7 @@ Finding Children of the root
     AutomationElementCollection RootChldrn = RootEle.FindAll(System.Windows.Automation.TreeScope.Children, Condition.TrueCondition);
 
 Loop Children to find app  
+
     for (n = 0; n < RootChldrn.Count; n++)
             {
                 ElemName = RootChldrn[n].Current.Name;
