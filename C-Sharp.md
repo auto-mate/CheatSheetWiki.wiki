@@ -669,6 +669,53 @@ Example to loop through and find windows with given text
 
 ## Automation
 
+Setting the Root Element 
+    AutomationElement RootEle = AutomationElement.RootElement;
+
+Finding Children of the root 
+    AutomationElementCollection RootChldrn = RootEle.FindAll(System.Windows.Automation.TreeScope.Children, Condition.TrueCondition);
+
+Loop Children to find app
+    for (n = 0; n < RootChldrn.Count; n++)
+            {
+                ElemName = RootChldrn[n].Current.Name;
+                if (ElemName.Contains("<SomeSearchString>"))
+                {
+                    RootChldFound = true;
+                    break;
+                }
+            }
+
+Loop Apps Children to Find Target
+    AutomationElementCollection TargetElCol = RootChldrn[n].FindAll(TreeScope.Subtree, Condition.TrueCondition);
+    for (p = 0; p < TargetElCol.Count; p++)
+                {
+                    TargetElColItemName = TargetElCol[p].Current.Name;
+                    if (TargetElColItemName.Contains("<SOMETEXT>"))
+                    {
+                        TargetElFound = true;
+                        break;
+                    }
+                }
+    
+
+Loop Apps Children to Find Target and Invoke a button called Close
+(NB TreeScope.Subtree include the item itself children and all decendants)
+    AutomationElementCollection TargetElCol = RootChldrn[n].FindAll(TreeScope.Subtree, Condition.TrueCondition);
+    for (p = 0; p < TargetElCol.Count; p++)
+                {
+                    if (TargetElCol[p].Current.IsEnabled           && 
+                        TargetElCol[p].Current.ClassName=="Button" && 
+                        TargetElCol[p].Current.Name == "Close")
+                        {
+                            InvokePattern IP = TargetElCol[p].GetCurrentPattern(InvokePattern.Pattern) as InvokePattern;
+                            IP.Invoke();
+                            
+                        }
+                }
+
+
+
 Add References to   
   UIAutomationClient
   UIAutomationClientsideProviders  
