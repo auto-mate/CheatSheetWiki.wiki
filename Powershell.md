@@ -7,7 +7,8 @@
 * [Date](#date)
 * [Dir](#dir)
 * [Drive Space](#drive-space)
-* [For](#for)
+* [For](#for)  
+* [ForEach-Object](#foreach-object)  
 * [Form - Simple](#form---simple )
 * [Functions](#functions)
 * [if](#if)
@@ -465,3 +466,10 @@ Exit with {Break}
 
     Get-Process | Where-Object {$_.MainWindowTitle.Contains("<PART_OF_WINDOW_TITLE>")} | stop-Process 
 
+
+
+## ForEach-Object
+
+ForEach-Object -Process {some ps script with $_ as pipped in item }
+
+    Get-ChildItem -Path  C:\inetpub\wwwroot\Jobs\* -Recurse  -Include *.bat,*.sql,*.vbs,*.cs,*.cpp,*.ps1,*.py,*.php,*.js,*.wsf  | ForEach-Object -Process { Get-Content $_.FullName } | Measure-Object -Line  
