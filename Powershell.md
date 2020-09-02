@@ -8,7 +8,7 @@
 * [Dir](#dir)
 * [Drive Space](#drive-space)
 * [For](#for)  
-* [ForEach-Object](#foreach-object)  
+* [ForEach-Object](#foreach-object)  _example line count in files_
 * [Form - Simple](#form---simple )
 * [Functions](#functions)
 * [if](#if)
