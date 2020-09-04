@@ -18,6 +18,7 @@
 * [Open File and Read (Skip X Lines :: Read Only First Y Lines)](#open-file-and-read-skip-x-lines--read-only-first-y-lines)
 * [Open File and Read (Skip X Lines :: Read Only First Y Lines :: Ignore Lines Matching a Simple Pattern)](#open-file-and-read-skip-x-lines--read-only-first-y-lines--ignore-lines-matching-a-simple-pattern)  
 * [Parse Text](#parse-text)  
+* [Parse Program For SAP Reports](#parse-program-for-sap-reports)  
 * [Ping Port](#ping-port)  
 * [Reference](#general-reference)  
 * [User Input - Simple](#user-input---simple)  
@@ -473,3 +474,126 @@ Exit with {Break}
 ForEach-Object -Process {some ps script with $_ as pipped in item }
 
     Get-ChildItem -Path  C:\inetpub\wwwroot\Jobs\* -Recurse  -Include *.bat,*.sql,*.vbs,*.cs,*.cpp,*.ps1,*.py,*.php,*.js,*.wsf  | ForEach-Object -Process { Get-Content $_.FullName } | Measure-Object -Line  
+
+
+
+
+
+
+
+## Parse Program For SAP Reports
+
+Settings text file (its path used for input to parser)
+
+    # add 1 sourceRptPath full path to report File parsed with "|"  
+    # add 1 outputSqlPath full path to output .sql file
+    # add 1 Database name without []
+    # add 1 Schema name without []
+    # add 1 Table name without []
+    # add 1 sampleHeader to skip
+    # add 1 datFieldNosCsv csv list of field numbers for dates
+    # add 1 numFieldNosCsv csv list of numeric field numbers for -ve conv
+    # add fields as required split with ,
+    
+    sourceRptPath;<\\path..\REPORTFILE from SAP>
+    outputSqlPath;<\\path..\REPORTFILE_as_sql.sql>
+    database;<DBNAME>
+    schema;<DBO>
+    table;<TABLE NAME>
+    sampleHeader;<HEADER SAMPLE FIRST COL TITLE>
+    datFieldNosCsv;<csv list of cols with dates>
+    numFieldNosCsv;<csv list of cols with numbers>
+    fields;[field1],[field2],
+    fields;[field3],...,[field4]
+
+Powershell SAP Parser Program (setup file path as parameter)
+
+    function NumConv( $numText ) {
+    
+        $ntSplt = $numText.trim().split("-");
+    
+    
+        if ($ntSplt.Count -eq 2 ) {
+            return  "-"+$ntSplt[0]
+        } 
+        else 
+        {
+            return $numText
+        }
+    }
+
+
+    $formatFile=$args[0];
+    $fields = "";
+    $batchSize=50;
+    $batchSizeCounter=1;
+
+    Get-Content $args[0] |
+        ForEach-Object {
+    
+        $inStr = $_.ToString();
+    
+        if ($inStr.Length -gt 0 -And $inStr.Substring(1,1) -ne "#") {
+        
+            $params = $_.ToString().split(";");
+            if ($params.Length -eq 2) {
+                if ($params[0] -eq "sourceRptPath"  ) { $sourceRptPath  = $params[1]}
+                if ($params[0] -eq "outputSqlPath"  ) { $outputSqlPath  = $params[1]}
+                if ($params[0] -eq "database"       ) { $database       = $params[1]}
+                if ($params[0] -eq "schema"         ) { $schema         = $params[1]}
+                if ($params[0] -eq "table"          ) { $table          = $params[1]}
+                if ($params[0] -eq "sampleHeader"   ) { $sampleHeader   = $params[1]}
+                if ($params[0] -eq "datFieldNosCsv" ) { $datFieldNosCsv = $params[1]}
+                if ($params[0] -eq "numFieldNosCsv" ) { $numFieldNosCsv = $params[1]}
+
+                if ($params[0] -eq "fields" ) { $fields = $fields + $params[1] }
+            
+            }
+        }
+    }
+
+    $datArray = $datFieldNosCsv.ToString().split(",")
+    $numArray = $numFieldNosCsv.ToString().split(",")
+
+    Set-Content -Path $outputSqlPath -Value ""
+
+    Get-Content $sourceRptPath |
+        ForEach-Object {
+    
+        $x = $_.ToString().Split("|");
+
+        if ($x.Count - 2 -eq $fields.Split(",").Count) {        
+
+            for ($i = 0; $i -lt $datArray.Count; $i++ ) {
+                $x[$datArray[$i]] = $x[$datArray[$i]].Replace(".","/")
+            }
+
+            for ( $i=0; $i -lt $numArray.Count; $i++ ) {
+                $x[$numArray[$i]] = NumConv $x[$numArray[$i]]
+            }
+
+            $values = "";
+            $delim=""
+            for ( $i=1; $i -lt $x.Count-1; $i++ ) {
+                if ($i -gt 1 ) {$delim=","}
+                $values = $values + $delim +"'" + $x[$i].Trim() + "'";
+            }
+
+
+
+            $out="INSERT INTO ["+$database+"].["+$schema+"].["+$table+"] ("+$fields+") VALUES ("+$values+")"
+        
+            if ($x[1].trim() -ne $sampleHeader.trim()) {
+                Add-Content -Path $outputSqlPath -Value $out
+
+                $batchSizeCounter += 1;
+                if ($batchSizeCounter -gt $batchSize ) {
+                    $batchSizeCounter = 1;
+                    Add-Content -Path $outputSqlPath -Value "GO";
+                }
+            }
+        
+        }
+    }
+
+
