@@ -1,6 +1,7 @@
 # Powershell
 
-* [API Calls to Close JS Message](#close-js-message)
+* [API Calls to Close JS Message](#close-js-message)  
+* [Arrays](#arrays)
 * [Bypass Policy](#bypass-policy)
 * [Close all ie browsers and open new ie as object](#close-all-ie-browsers)
 * [Com Items List](#com-items-list)
@@ -597,3 +598,67 @@ Powershell SAP Parser Program (setup file path as parameter)
     }
 
 
+## Arrays  
+
+Arrays are fixed size use $x = @(0) * $fldCount to create an array called $x of size $fldcount filled with 0's
+use $x[$n] to retrieve a value from index $n
+use $x[$n] = $v to set a value of $v in index $n
+
+
+    <#
+
+    function creates an array  of size $fldCount
+             containing arrays of size $observations
+
+    In this example 3 fields 5 observations
+
+    The array containing 0's is passedback to $y
+
+    an array $list of size $fldCount is created to hold the mode value (most common observation)  
+
+    15 observations are fed in 
+
+    each field then uses group-object and select -first 1 to get the mode and add it to the $list array
+
+    #>
+
+    function delPos( $fldCount,$observations ) {
+
+
+        $x = @(0) * $fldCount
+    
+
+        for ( $i = 0; $i -lt $fldCount; $i++ ) {
+            $x[$i] = @(0) * $observations
+        }
+
+        return $x
+
+    }
+
+    $flds = 3
+
+    $y = delPos $flds 5
+    $list=@(0) * $flds
+
+    $y[0][0] = 3
+    $y[0][1] = 3
+    $y[0][2] = 3
+    $y[0][3] = 4
+    $y[0][4] = 2
+    $y[1][0] = 8
+    $y[1][1] = 8
+    $y[1][2] = 3
+    $y[1][3] = 4
+    $y[1][4] = 8
+    $y[2][0] = 4
+    $y[2][1] = 4
+    $y[2][2] = 3
+    $y[2][3] = 4
+    $y[2][4] = 2
+
+    for ($i = 0; $i -lt $flds; $i++) {
+        $list[$i] = $y[$i]| Group-Object| SELECT -First 1 -Property Name 
+    }
+
+    $list
