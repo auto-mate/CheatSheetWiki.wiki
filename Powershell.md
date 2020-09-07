@@ -343,7 +343,7 @@ Run From a batch file.
     -? after command shows help
 
     > writes to file
-    | pipes
+    | pipes NB ()| completes the command in () before piping.  Can be useful where files are still open etc! 
 
     Operators
     =========
@@ -391,6 +391,12 @@ Run From a batch file.
     Bypass the execution policy for a particular file 
     =================================================
     ExecutionPolicy bypass -file myFile.ps
+
+    #E.G.loading a Module bypassing security using module function and resetting security
+    Set-ExecutionPolicy -Force -Scope CurrentUser unrestricted 
+    Import-Module C:\Temp\functions.psm1 
+    $x = function_from_module
+    Set-ExecutionPolicy -Force -Scope CurrentUser AllSigned
 
     In batch file example
     =====================
