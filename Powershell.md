@@ -2,6 +2,7 @@
 
 * [API Calls to Close JS Message](#close-js-message)  
 * [Arrays](#arrays)
+* [Args](args)  
 * [Bypass Policy](#bypass-policy)
 * [Close all ie browsers and open new ie as object](#close-all-ie-browsers)
 * [Com Items List](#com-items-list)
@@ -682,3 +683,11 @@ use $x[$n] = $v to set a value of $v in index $n
     Import-Module C:\Temp\functions.psm1 
     square 4
     Set-ExecutionPolicy -Force -Scope CurrentUser AllSigned
+
+
+## Args
+
+Input params to powershell file 
+
+        $someVar=$args[0];
+
