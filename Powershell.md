@@ -335,6 +335,9 @@ Run From a batch file.
 
     variables start with $
 
+    escape char `
+    return and new line in string `r`n
+
     write to console with "Write-Output" or "Write-Host" "Out-Host" NB -paging (flag)
     write to other "Out-Null","Out-Printer -Name 'printername' ","Out-File -Filepath C:\etc..."
 
