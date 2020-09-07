@@ -13,6 +13,7 @@
 * [Form - Simple](#form---simple )
 * [Functions](#functions)
 * [if](#if)
+* [import](#import)  
 * [Kill by Window Title](#kill-by-window-title)
 * [Open A File And Read Lines](#open-a-file-and-read-lines)
 * [Open File and Read (Skip N Lines)](#open-file-and-read-skip-n-lines)
@@ -662,3 +663,13 @@ use $x[$n] = $v to set a value of $v in index $n
     }
 
     $list
+
+
+
+## Import
+
+    <# Example Import a module C:\Temp\functions.psm1  containing a function square #>
+    Set-ExecutionPolicy -Force -Scope CurrentUser unrestricted 
+    Import-Module C:\Temp\functions.psm1 
+    square 4
+    Set-ExecutionPolicy -Force -Scope CurrentUser AllSigned
