@@ -701,7 +701,9 @@ require unrestricted policy
 kept in $home\Documents\WindowsPowerShell\Snippets
 edit and delete as required
 
-### Add NB escape backtics on $
+### Add 
+
+NB escape backtics on $
 
     $sn = 
     "
