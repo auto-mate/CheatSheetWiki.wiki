@@ -24,6 +24,7 @@
 * [Parse Program For SAP Reports](#parse-program-for-sap-reports)  
 * [Ping Port](#ping-port)  
 * [Reference](#general-reference)  
+* [Snippets ISE Only](#snippets-ise-only)  
 * [User Input - Simple](#user-input---simple)  
 
 
@@ -691,3 +692,23 @@ Input params to powershell file
 
         $someVar=$args[0];
 
+## Snippets ISE Only
+
+ctrl+J
+
+require unrestricted policy
+
+kept in $home\Documents\WindowsPowerShell\Snippets
+edit and delete as required
+
+### Add NB escape backtics on $
+
+    $sn = 
+    "
+    For (`$i = 0; `$i -lt 10; `$i++ ) {
+        echo `$i;
+    }
+    "
+
+
+    New-ISESnippet -Text $sn -Title ForLoop -Description "Adds a ForLoop." -Author "Automate" -Force
