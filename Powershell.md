@@ -12,7 +12,8 @@
 * [For](#for)  
 * [ForEach-Object](#foreach-object)  _example line count in files_
 * [Form - Simple](#form---simple )
-* [Functions](#functions)
+* [Functions](#functions)  
+* [Here Strings C Sharp Example](#here-strings-c-sharp-example)  
 * [if](#if)
 * [import](#import)  
 * [Kill by Window Title](#kill-by-window-title)
@@ -714,3 +715,25 @@ NB escape backtics on $
 
 
     New-ISESnippet -Text $sn -Title ForLoop -Description "Adds a ForLoop." -Author "Automate" -Force
+
+## Here Strings C Sharp Example  
+
+For holding program text 
+
+
+$n = 6
+$adj = 1
+
+    Add-Type -Language CSharp -TypeDefinition @"
+    
+        public class CS_EasyMath {
+        
+            public static int Square(int x) {
+                return (x+$adj)*(x+$adj);
+            }
+        }
+
+    "@
+    [CS_EasyMath]::Square($n)
+
+ 
