@@ -721,8 +721,8 @@ NB escape backtics on $
 For holding program text 
 
 
-$n = 6
-$adj = 1
+    $n   = 6
+    $adj = 1
 
     Add-Type -Language CSharp -TypeDefinition @"
     
