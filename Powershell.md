@@ -21,6 +21,7 @@
 * [Open File and Read (Skip N Lines)](#open-file-and-read-skip-n-lines)
 * [Open File and Read (Skip X Lines :: Read Only First Y Lines)](#open-file-and-read-skip-x-lines--read-only-first-y-lines)
 * [Open File and Read (Skip X Lines :: Read Only First Y Lines :: Ignore Lines Matching a Simple Pattern)](#open-file-and-read-skip-x-lines--read-only-first-y-lines--ignore-lines-matching-a-simple-pattern)  
+* [Orphaned Processes](#orphaned-processes)  
 * [Parse Text](#parse-text)  
 * [Parse Program For SAP Reports](#parse-program-for-sap-reports)  
 * [Ping Port](#ping-port)  
@@ -737,3 +738,12 @@ For holding program text
     [CS_EasyMath]::Square($n)
 
  
+## Orphaned Processes  
+
+    # Find Orphaned Processes  
+    # From Admin CMD  
+    # Run as System PSExec -sid "powerhshell"  
+    $procsWithParent = Get-WmiObject -Class "win32_process" | Select-Object ProcessId,ParentProcessId,commandline,ProcessName  
+    $orphaned = $procsWithParent | Where-Object -Property ParentProcessId -NotIn $procsWithParent.ProcessId   
+    $orphaned  
+
