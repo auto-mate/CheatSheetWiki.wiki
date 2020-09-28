@@ -1,5 +1,6 @@
 [Include Method](#include-method)  
 [InternetExplorer Object Notes](#internetexplorer-object-notes)  
+[outlook not spam confirmation] [See Powershell](https://github.com/auto-mate/CheatSheetWiki/wiki/Powershell#outlook-not-spam-confirmation)
 [References](#references)  
 [Snippets](#snippets)  
 
