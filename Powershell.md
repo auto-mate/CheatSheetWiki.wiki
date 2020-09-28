@@ -22,6 +22,7 @@
 * [Open File and Read (Skip X Lines :: Read Only First Y Lines)](#open-file-and-read-skip-x-lines--read-only-first-y-lines)
 * [Open File and Read (Skip X Lines :: Read Only First Y Lines :: Ignore Lines Matching a Simple Pattern)](#open-file-and-read-skip-x-lines--read-only-first-y-lines--ignore-lines-matching-a-simple-pattern)  
 * [Orphaned Processes](#orphaned-processes)  
+* [Outlook Not Spam Confirmation ](#outlook-not-spam-confirmation)  
 * [Parse Text](#parse-text)  
 * [Parse Program For SAP Reports](#parse-program-for-sap-reports)  
 * [Ping Port](#ping-port)  
@@ -747,3 +748,38 @@ For holding program text
     $orphaned = $procsWithParent | Where-Object -Property ParentProcessId -NotIn $procsWithParent.ProcessId   
     $orphaned  
 
+$WM_LBUTTONDOWN =  0x0201
+$WM_LBUTTONUP   =  0x202
+$MK_LBUTTON     = 0x0
+
+$wFw=@'
+[DllImport("user32.dll")]
+public static extern IntPtr FindWindow(String sClassName, String sAppName);
+'@
+
+
+## Outlook Not Spam Confirmation  
+
+    start-sleep 20
+
+    $wFwEx=@'
+    [DllImport("user32.dll")]
+    public static extern IntPtr FindWindowEx(long hWnd,long lngNull,String classString,String textString);
+    '@
+
+    $wSndMsg=@'
+    [DllImport("user32.dll")]
+    public static extern IntPtr SendMessage(long hWnd,long wMsg, long wParam, long Iparam);
+    '@
+
+
+    $fFw     = Add-Type -Namespace Win32 -Name fFw     -MemberDefinition $wFw     -PassThru
+    $fFwEx   = Add-Type -Namespace Win32 -Name fFwEx   -MemberDefinition $wFwEx   -PassThru
+    $fSndMsg = Add-Type -Namespace Win32 -Name fSndMsg -MemberDefinition $wSndMsg -PassThru
+
+    $hwnd1 = $fFw::FindWindow('#32770', "Microsoft Outlook") 
+
+    $hButton = $fFwEx::FindWindowEx($hwnd1,0,"button","Allow") 
+
+    $fSndMsg::SendMessage($hButton, $WM_LBUTTONDOWN, $MK_LBUTTON, 0x0);
+    $fSndMsg::SendMessage($hButton, $WM_LBUTTONUP, $MK_LBUTTON, 0x0);
