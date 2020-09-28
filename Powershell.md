@@ -748,19 +748,19 @@ For holding program text
     $orphaned = $procsWithParent | Where-Object -Property ParentProcessId -NotIn $procsWithParent.ProcessId   
     $orphaned  
 
-$WM_LBUTTONDOWN =  0x0201
-$WM_LBUTTONUP   =  0x202
-$MK_LBUTTON     = 0x0
-
-$wFw=@'
-[DllImport("user32.dll")]
-public static extern IntPtr FindWindow(String sClassName, String sAppName);
-'@
-
 
 ## Outlook Not Spam Confirmation  
 
     start-sleep 20
+
+    $WM_LBUTTONDOWN =  0x0201
+    $WM_LBUTTONUP   =  0x202
+    $MK_LBUTTON     = 0x0
+
+    $wFw=@'
+    [DllImport("user32.dll")]
+    public static extern IntPtr FindWindow(String sClassName, String sAppName);
+    '@
 
     $wFwEx=@'
     [DllImport("user32.dll")]
