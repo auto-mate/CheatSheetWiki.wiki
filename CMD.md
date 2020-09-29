@@ -113,6 +113,13 @@ Update SET Variable From Counter Loop and In List Loop (Sends Value TO Subroutin
     ^ (Allows multiple lines  e.g. "DIR & ^"   )
       (2nd line..................  "more? DIR" )  [Runs 2 Dir Listings]
 
+Use to break line
+
+    Dir^
+     Dir
+
+NB no space after ^ and space on new line!   
+
 ### Prompt  
 
     Prompt $P$G creates std prompt _"drive:\path...>"_  **WHERE** $P=Path $G =>
