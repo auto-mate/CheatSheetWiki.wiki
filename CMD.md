@@ -232,8 +232,16 @@ To show membership of groups
 
 ## Escape Charachters
 
-Per Rob Vanderwoude @ https://www.robvanderwoude.com/escapechars.php
+Use to break line
 
+    Dir^
+     Dir
+
+NB no space after ^ and space on new line!    
+
+Per Rob Vanderwoude @ https://www.robvanderwoude.com/escapechars.php
+    Col1 To Escape 
+    Col2 Sequence to use
     %	%%	 
     ^	^^	May not always be required in doublequoted strings, but it won't hurt
     &	^&
