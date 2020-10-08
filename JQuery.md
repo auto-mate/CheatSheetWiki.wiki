@@ -49,3 +49,65 @@ The data is posted to "dataSourceFile.php" with $.post().
                   }  
            async: false  
     });  
+
+
+## Ajax Send Arrays
+
+    // ## create arrays
+    p = new Array();  // year period
+    f = new Array();  // field name
+    v = new Array();  // value
+  
+    // ## Add data to arrays
+    // Loop Rows and Columns For Diffs in cell innerText and Title to find values to update
+    for ( r = 1; r < rowCount; r++ ) {
+      for ( c = 1; c < colCount; c++ ) {
+        if  ( tbl.rows[r].cells[c].innerText != tbl.rows[r].cells[c].title )  {
+          
+        p.push(tbl.rows[r].cells[0].innerText); // period in cell/col 0
+        f.push(tbl.rows[0].cells[c].innerText); // field name in row 0
+        v.push(tbl.rows[r].cells[c].innerText); // new value in innerText of current cell 
+        
+        }
+      }
+    }
+
+    // ## create object to name and contain the arrays
+    dataIn = {'per':p,'fld':f,'val':v};
+  
+    // ## add this object as the "data" parameter and send
+    $.ajax({
+      type: 'POST',
+      url: 'https://......php',
+      data: dataIn ,
+      dataType: 'text',
+      success: function(data, status){  
+            $("#someID")[0].innerText = " " + data; // output the text returned from the success  
+            updateTitleFrminTxt();                  // run some code to align title and innerText now they are updated
+          },
+      error:function(data, status){  
+            $("#someID")[0].innerText =' Failed To update!';  
+          }          
+      });
+
+    }
+
+    /*
+
+    ## To Recieve in PHP
+
+      if ( isset($_POST['per']) && isset($_POST['fld']) && isset($_POST['val']) ) {
+        
+        $p = $_POST["per"];
+        $f = $_POST["fld"];
+        $v = $_POST["val"];
+
+        $sql = "";
+
+        for ( $n = 0; $n < sizeof( $p ); $n++ ) {    
+          $sql .= "UPDATE [SomeTable] SET [" . $f[$n] .  "] = " . $v[$n] . " WHERE [Period] = '" . $p[$n] . "'\n";      
+        }
+    
+        // add code to process $sql string
+
+        */
