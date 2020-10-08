@@ -751,11 +751,21 @@ For holding program text
 
 ## Outlook Not Spam Confirmation  
 
-    start-sleep 20
+Run constantly it works!  
+
+
+    Write-Output "START..."
 
     $WM_LBUTTONDOWN =  0x0201
-    $WM_LBUTTONUP   =  0x202
-    $MK_LBUTTON     = 0x0
+    $WM_LBUTTONUP   =  0x0202
+    $BM_CLICK       =  0x00f5
+
+    Write-Output "Adding DLL Here Strings"
+
+    $wThread = @'
+    [DllImport("user32.dll")]
+    public static extern bool AttachThreadInput(IntPtr idAttach, IntPtr idAttachTo, bool fAttach);
+    '@
 
     $wFw=@'
     [DllImport("user32.dll")]
@@ -767,19 +777,72 @@ For holding program text
     public static extern IntPtr FindWindowEx(long hWnd,long lngNull,String classString,String textString);
     '@
 
+    $wStFc=@'
+    [DllImport("user32.dll")]
+    public static extern IntPtr SetFocus(long hWnd);
+    '@
+
+    $wStAw=@'
+    [DllImport("user32.dll")]
+    public static extern IntPtr SetActiveWindow(long hWnd);
+    '@
+
     $wSndMsg=@'
     [DllImport("user32.dll")]
     public static extern IntPtr SendMessage(long hWnd,long wMsg, long wParam, long Iparam);
     '@
 
+    Write-Output "Adding Types"
 
     $fFw     = Add-Type -Namespace Win32 -Name fFw     -MemberDefinition $wFw     -PassThru
     $fFwEx   = Add-Type -Namespace Win32 -Name fFwEx   -MemberDefinition $wFwEx   -PassThru
+    $fStAw   = Add-Type -Namespace Win32 -Name fSetAw  -MemberDefinition $wStAw   -PassThru
+    $fStFc   = Add-Type -Namespace Win32 -Name fSetFc  -MemberDefinition $wStFc   -PassThru
     $fSndMsg = Add-Type -Namespace Win32 -Name fSndMsg -MemberDefinition $wSndMsg -PassThru
 
-    $hwnd1 = $fFw::FindWindow('#32770', "Microsoft Outlook") 
+    Write-Output "Start Loop"
 
-    $hButton = $fFwEx::FindWindowEx($hwnd1,0,"button","Allow") 
+    while ( 1 -eq 1 ) {
 
-    $fSndMsg::SendMessage($hButton, $WM_LBUTTONDOWN, $MK_LBUTTON, 0x0);
-    $fSndMsg::SendMessage($hButton, $WM_LBUTTONUP, $MK_LBUTTON, 0x0);
+      Write-Output "Sleep 5"
+      start-sleep 5
+
+      $hwndMsgBox = $fFw::FindWindow('#32770', "Microsoft Outlook") 
+      if ($hwndMsgBox -ne  0) {
+            Write-Output "Sleep 7"
+            start-sleep 7
+
+            $hButton = $fFwEx::FindWindowEx($hwndMsgBox,0,"button","Allow")     
+            $setAWinRet = $fStAw::SetActiveWindow($hwndMsgBox)
+            #$setFocusRet = $fStFc::SetFocus($hButton)
+
+            $msgMDRet = $fSndMsg::SendMessage($hButton, $BM_CLICK, 0x0, 0x0);        
+        
+        
+            start-sleep 1
+
+      } 
+  
+    }
+
+
+
+    <#
+
+         DWORD currentThreadId = GetCurrentThreadId();
+         DWORD otherThreadId = GetWindowThreadProcessId(targetHwnd, NULL);
+         if( otherThreadId == 0 ) return 1;
+         if( otherThreadId != currentThreadId )
+         {
+           AttachThreadInput(currentThreadId, otherThreadId, TRUE);
+         }
+
+         SetActiveWindow(targetHwnd);
+
+         if( otherThreadId != currentThreadId )
+         {
+           AttachThreadInput(currentThreadId, otherThreadId, FALSE);
+         }
+
+
+    #>
