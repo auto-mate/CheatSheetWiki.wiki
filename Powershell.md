@@ -853,9 +853,11 @@ Run constantly it works!
 
 ## Cmd Dos use in PS sheduled tasks backup  
 
-$someVar = Dos Command will return the output from that command into $someVar.
+**$someVar = Dos Command** will return the output from that command into $someVar.
 
     $tskStrs = schtasks /query /FO LIST| Findstr TaskName:
+    # CHANGE FOLDER TO REQUIRED OUTPUT FOLDER
+    #########################################
     $folder = "C:\temp\Jobs\"
 
     foreach($tStr in $tskStrs) {
@@ -872,7 +874,8 @@ $someVar = Dos Command will return the output from that command into $someVar.
         $tName = $pathArray[ $pathArray.Length-1 ];
     
 
-
+        # CHANGE \Cl \MI ETC TO SELECT ONLY REQUIRED JOBS
+        #################################################
         if ( $tPath.StartsWith("\Cl") -or 
              $tPath.StartsWith("\Mi") ) {
         
