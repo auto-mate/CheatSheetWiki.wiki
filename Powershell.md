@@ -855,7 +855,10 @@ Run constantly it works!
 
 **$someVar = Dos Command** will return the output from that command into $someVar.
 
+    # READ DOS OUTPUT TO PS VAR
+    ###########################
     $tskStrs = schtasks /query /FO LIST| Findstr TaskName:
+
     # CHANGE FOLDER TO REQUIRED OUTPUT FOLDER
     #########################################
     $folder = "C:\temp\Jobs\"
