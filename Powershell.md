@@ -6,6 +6,7 @@
 * [Bypass Policy](#bypass-policy)
 * [Close all ie browsers and open new ie as object](#close-all-ie-browsers)
 * [Com Items List](#com-items-list)
+* [Cmd Dos use in PS sheduled tasks backup](#cmd-dos-use-in-ps-sheduled-tasks-backup)  
 * [Date](#date)
 * [Dir](#dir)
 * [Drive Space](#drive-space)
@@ -846,3 +847,39 @@ Run constantly it works!
 
 
     #>
+
+
+
+
+## Cmd Dos use in PS sheduled tasks backup  
+
+$someVar = Dos Command will return the output from that command into $someVar.
+
+    $tskStrs = schtasks /query /FO LIST| Findstr TaskName:
+    $folder = "C:\temp\Jobs\"
+
+    foreach($tStr in $tskStrs) {
+
+        #Get TaskPath
+    
+        $tsLen = $tStr.Length;
+        $tPath = $tStr.Substring(9,$tsLen - 9).trim();
+    
+
+        #Get TaskName
+
+        $pathArray = $tPath.Split("\");
+        $tName = $pathArray[ $pathArray.Length-1 ];
+    
+
+
+        if ( $tPath.StartsWith("\Cl") -or 
+             $tPath.StartsWith("\Mi") ) {
+        
+            schtasks /query /XML /TN $tPath > $folder$tName".xml"
+        
+
+        }
+
+
+    }
