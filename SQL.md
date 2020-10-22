@@ -1365,7 +1365,7 @@ Read Users
 
 ## Show Running Queries
 
-Run then see who is running with **sp_who2  **
+Run then see who is running with **sp_who2**
 
     SELECT 
         txt.[text],*
@@ -1373,6 +1373,8 @@ Run then see who is running with **sp_who2  **
         sys.dm_exec_requests AS rq
     CROSS APPLY 
         sys.dm_exec_sql_text(rq.sql_handle) AS txt  
+
+    exec sp_who2
 
 OR
 
