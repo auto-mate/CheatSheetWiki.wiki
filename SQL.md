@@ -1365,6 +1365,8 @@ Read Users
 
 ## Show Running Queries
 
+Run then see who is running with **sp_who2  **
+
     SELECT 
         txt.[text],*
     FROM 
