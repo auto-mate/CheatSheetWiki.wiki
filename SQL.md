@@ -41,6 +41,7 @@
 * [Offset / Pagination](#pagination)
 * [Orphaned Accounts](#orphaned-accounts)
 * [**PERFORMANCE**](#performance)  
+  * [Kill](#kill)
 * [Pivot](#pivot)  
 * [Procedures](#procedures)
 * [Recursive Queries](#recursive-queries)  
