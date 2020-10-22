@@ -41,7 +41,7 @@
 * [Orphaned Accounts](#orphaned-accounts)
 * [**PERFORMANCE**](#performance)  
   * [Current Session](#current-session)  
-  * [Current Users](#current users)  
+  * [Current Users](#current-users)  
   * [Log File Shrink](#log-file-shrink)
   * [Logins](#orphaned-accounts)  
   * [Kill](#kill)
@@ -1337,7 +1337,7 @@ Read Users
 
 ## Performance
   * [Current Session](#current-session)  
-  * [Current Users](#current users)  
+  * [Current Users](#current-users)  
   * [Log File Shrink](#log-file-shrink)
   * [Logins](#orphaned-accounts)  
   * [Kill](#kill)
