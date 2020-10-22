@@ -23,7 +23,6 @@
 * [FirstLast](#firstlast)
 * [Grouping Sets](#grouping-sets)
 * [Hash](#hash)
-* [Kill](#kill)
 * [Lag](#lag) 
 * [Last Login Change Date](last-login-change-date)  
 * [LDAP and AD](#ad-and-ldap)  
@@ -41,10 +40,15 @@
 * [Offset / Pagination](#pagination)
 * [Orphaned Accounts](#orphaned-accounts)
 * [**PERFORMANCE**](#performance)  
+  * [Current Session](#current-session)  
+  * [Current Users](#current users)  
   * [Log File Shrink](#log-file-shrink)
   * [Logins](#orphaned-accounts)  
   * [Kill](#kill)
   * [Resource Governor](#resource-governor)  
+  * [Show Running Queries](#show-running-queries)  
+  * [Waiting Requests](#waiting-requests)  
+  * [Waiting Tasks](#waiting-tasks)  
 * [Pivot](#pivot)  
 * [Procedures](#procedures)
 * [Recursive Queries](#recursive-queries)  
@@ -1332,8 +1336,39 @@ Read Users
 
 
 ## Performance
-
+  * [Current Session](#current-session)  
+  * [Current Users](#current users)  
   * [Log File Shrink](#log-file-shrink)
   * [Logins](#orphaned-accounts)  
   * [Kill](#kill)
   * [Resource Governor](#resource-governor)  
+  * [Show Running Queries](#show-running-queries)  
+  * [Waiting Requests](#waiting-requests)  
+  * [Waiting Tasks](#waiting-tasks)  
+
+## Current Users
+
+    sp_who2  
+
+## Current Session  
+
+    select * from sys.dm_exec_sessions order by status  
+
+## Waiting Requests 
+
+    select * from sys.dm_exec_requests WHERE sql_handle is not null  
+
+
+## Waiting Tasks   
+
+    select * from sys.dm_os_waiting_tasks  
+
+##
+
+    SELECT 
+        txt.[text],*
+    FROM 
+        sys.dm_exec_requests AS rq
+    CROSS APPLY 
+        sys.dm_exec_sql_text(rq.sql_handle) AS txt  
+
