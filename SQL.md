@@ -40,6 +40,7 @@
   * [TABLE Exits And Drop](#table-exits-and-drop)  
 * [Offset / Pagination](#pagination)
 * [Orphaned Accounts](#orphaned-accounts)
+* [**PERFORMANCE**](#performance)  
 * [Pivot](#pivot)  
 * [Procedures](#procedures)
 * [Recursive Queries](#recursive-queries)  
@@ -1324,3 +1325,6 @@ Read Users
              ORDER BY 
                     displayName'
     ) 
+
+
+## Performance
