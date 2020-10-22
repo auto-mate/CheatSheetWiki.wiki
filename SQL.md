@@ -41,7 +41,10 @@
 * [Offset / Pagination](#pagination)
 * [Orphaned Accounts](#orphaned-accounts)
 * [**PERFORMANCE**](#performance)  
+  * [Log File Shrink](#log-file-shrink)
+  * [Logins](#orphaned-accounts)  
   * [Kill](#kill)
+  * [Resource Governor](#resource-governor)  
 * [Pivot](#pivot)  
 * [Procedures](#procedures)
 * [Recursive Queries](#recursive-queries)  
@@ -1329,3 +1332,8 @@ Read Users
 
 
 ## Performance
+
+  * [Log File Shrink](#log-file-shrink)
+  * [Logins](#orphaned-accounts)  
+  * [Kill](#kill)
+  * [Resource Governor](#resource-governor)  
