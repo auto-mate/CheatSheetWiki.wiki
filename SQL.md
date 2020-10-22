@@ -1363,7 +1363,7 @@ Read Users
 
     select * from sys.dm_os_waiting_tasks  
 
-##
+## Show Running Queries
 
     SELECT 
         txt.[text],*
@@ -1372,3 +1372,26 @@ Read Users
     CROSS APPLY 
         sys.dm_exec_sql_text(rq.sql_handle) AS txt  
 
+OR
+
+    /* SHOW CURRENT RUNNING QUERIES */
+  
+    DECLARE @handle varbinary(1000)
+    DECLARE @str_handle varchar(max)
+    DECLARE @SQL varchar(max)
+
+    DECLARE qCursor CURSOR FOR select sql_handle from sys.dm_exec_requests WHERE sql_handle is not null
+    OPEN qCursor 
+
+    FETCH NEXT FROM qCursor INTO @handle
+    WHILE @@FETCH_STATUS=0  
+    BEGIN      
+        set @str_handle = sys.fn_sqlvarbasetostr(@handle)
+        SET @SQL = 'select  * from sys.dm_exec_sql_text(' +  @str_handle + ')'
+        print @SQL    
+        exec(@SQL)
+        FETCH NEXT FROM qCursor INTO @handle  
+    END  
+
+    CLOSE qCursor
+    DEALLOCATE qCursor
