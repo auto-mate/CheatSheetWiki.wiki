@@ -310,7 +310,7 @@ NB Can use arsort($someArray,0 to 5 as below);
     print_R($someArray);  
 
 
-**Changing Associative Arrays
+**Changing Associative Arrays**
 
     /* SAMPLE ARRAY */
     $thing = [
