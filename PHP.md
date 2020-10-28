@@ -358,6 +358,14 @@ NB Can use arsort($someArray,0 to 5 as below);
     echo "<BR>";
 
 
+    /* Append Items */
+    $someNewArray = ['someNewArrayItem'=>'someNewArrayItemVALUE'];
+    $thing = array_merge($someNewArray,$thing);
+
+    /* VIEW */
+    print_r($thing);
+    echo "<BR>";
+
 ## Include Once
 
     include_once("..\.......\FileName.php");   
