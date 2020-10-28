@@ -310,7 +310,52 @@ NB Can use arsort($someArray,0 to 5 as below);
     print_R($someArray);  
 
 
+** Changing Associative Arrays
 
+    /* SAMPLE ARRAY */
+    $thing = [
+      'one' => 'MyText',
+      'two' => 3,
+      'three' => ['subd1'=>1,'subd2'=>2]
+  
+    ];
+    
+    /* VIEW */
+    print_r($thing);
+    echo "<BR>";
+
+
+    /* CHANGE SIMPLE VALUE */
+    $thing['two'] = 'COOL'; 
+
+    /* VIEW */
+    print_r($thing);
+    echo "<BR>";
+
+
+    /* CHANGE SUB ARRAY VALUE NB Also works where Item is not currently array e.g. try $thing['one'] = ... */
+    $thing['three'] = ['newstuff1'=>'owt','newstuff2'=>'moreCrap','embeddedExtra'=>['a'=>1,'b'=>2,'c'=>3]]; 
+
+    /* VIEW */
+    print_r($thing);
+    echo "<BR>";
+
+
+    /* Change Item for Unknown Array Structure */
+    for ($n=0;$n<5;$n++) {    
+        $ThreeReplace['Var'.$n]  = $n;
+        if ( $n==2 ) {
+          $ThreeReplace['Var'.$n] = Array();   //NEED TO CREATE ARRAY WHERE IT DOESNT EXIST HERE (USE is_array(<ARRAY[ITEM]>) if required)
+          $ThreeReplace['Var'.$n]['NEW1']='OK';
+          $ThreeReplace['Var'.$n]['NEW2']='OK2';
+        }    
+      }
+
+    $thing['three']=$ThreeReplace;
+
+    /* VIEW */
+    print_r($thing);
+    echo "<BR>";
 
 
 ## Include Once
