@@ -2,6 +2,7 @@
 * [@ At Variable](#at-variable)  
 * [Accounts](#orphaned-accounts)  
 * [AD and LDAP](#ad-and-ldap)  
+* [Add Auto Increment](#add-auto-increment)  
 * [ALTER TABLE](#alter-table)  
 * [APPEND](#append)  
   * [TABLE INTO TABLE](#table-into-table)  
@@ -1422,3 +1423,12 @@ From sqlmatters.com
     ORDER BY    DBName ASC
  
     DROP TABLE #sp_who2
+
+
+## Add Auto Increment 
+
+Add Auto increment CONSTRAINT PK_<Table> PRIMARY KEY CLUSTERED Adds the Index Can be added later if required
+
+    ALTER TABLE dbo.<Table>
+       ADD ID INT IDENTITY
+           CONSTRAINT PK_<Table> PRIMARY KEY CLUSTERED
