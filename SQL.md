@@ -54,6 +54,7 @@
 * [Pivot](#pivot)  
 * [Procedures](#procedures)
 * [Recursive Queries](#recursive-queries)  
+* [Rename Table](#rename-table)  
 * [Resource Governor](#resource-governor)  
 * [Rollup](#rollup)
 * [Rollback](#rollback)
@@ -1432,3 +1433,9 @@ Add Auto increment CONSTRAINT PK_<Table> PRIMARY KEY CLUSTERED Adds the Index Ca
     ALTER TABLE dbo.<Table>
        ADD ID INT IDENTITY
            CONSTRAINT PK_<Table> PRIMARY KEY CLUSTERED
+
+## Rename Table  
+
+    USE [<YOUR_DB>]  
+    GO  
+    EXEC sp_rename [<OLD_TABLE_NAME>],[<NEW_TABLE_NAME>]  
