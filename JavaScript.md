@@ -3,7 +3,9 @@
 [ADO in JS](#ado-in-js)  
 [ADO - USE MSAccess in IE Javascript](#ado-use-msaccess-in-ie-javascript)  
 [Bookmarklet POST TESTER](#bookmarklet-post-tester)  
+[Cast][#parseInt]
 [Concatanate](#Concatanate)  
+[Convert][#parseInt]
 [Common Commands](#common-commands)  
 * [Alert](#alert)  
 * [getElementById](#getelementbyid)
@@ -450,3 +452,7 @@ The blow will replace an existing script and force a reload.  This does not work
     echo "<script>  
     document.getElementById('lbl').src = \"data:image/png;base64," .  base64_encode($ImageStringPng) . "\";  
     </script>";
+
+## ParseInt
+
+parseInt("<string>") and parseFloat("<string>") convert string to value.
