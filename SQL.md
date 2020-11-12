@@ -43,6 +43,8 @@
 * [**PERFORMANCE**](#performance)  
   * [Current Session](#current-session)  
   * [Current Users](#current-users)  
+  * [DBCC DBINFO(<DB_NAME>) WITH TABLERESULTS](#dbcc_dbinfo(<db_name>)_with_tableresults)  
+  * [DBCC CHECKDB (<DB_NAME>)](#dbcc_checkdb_(<db_name>)  
   * [Log File Shrink](#log-file-shrink)
   * [Logins see Orphaned Accounts](#orphaned-accounts)  
   * [Kill](#kill)
@@ -1448,3 +1450,10 @@ Add Auto increment CONSTRAINT PK_<Table> PRIMARY KEY CLUSTERED Adds the Index Ca
     USE [<YOUR_DB>]  
     GO  
     EXEC sp_rename [<OLD_TABLE_NAME>],[<NEW_TABLE_NAME>]  
+
+## DBCC DBINFO(<DB_NAME>) WITH TABLERESULTS
+
+look for dbi_dbccLastKnownGood for corruption info showing last good DBCC CHECKDB (<DB_NAME>)  
+
+## DBCC CHECKDB (<DB_NAME>)
+
