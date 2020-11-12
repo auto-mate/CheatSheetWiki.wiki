@@ -872,6 +872,15 @@ OR with data conversions...
     ROLLBACK  
 ## Kill
 
+Don't kill these statuses  
+
+    AWAITING COMMAND  
+    CHECKPOINT SLEEP  
+    LAZY WRITER  
+    LOCK MONITOR  
+    SIGNAL HANDLER  
+
+
     SP_Who2 'Active'  -- To View ID's  
 
 Then  
