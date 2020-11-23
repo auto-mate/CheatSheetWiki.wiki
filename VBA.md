@@ -523,3 +523,9 @@ From MS Website - tested ok.
         MsgBox "AttachDSNLessTable encountered an unexpected error: " & Err.Description
 
     End Function
+
+Excel csv
+
+At the top of the file write  
+
+    sep=,  
