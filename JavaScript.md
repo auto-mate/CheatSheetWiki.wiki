@@ -3,7 +3,8 @@
 [ADO in JS](#ado-in-js)  
 [ADO - USE MSAccess in IE Javascript](#ado-use-msaccess-in-ie-javascript)  
 [Bookmarklet POST TESTER](#bookmarklet-post-tester)  
-[Cast][#parseInt]
+[Cast](#parseInt)  
+[Clipboard](#clipboard)  
 [Concatanate](#Concatanate)  
 [Convert][#parseInt]
 [Common Commands](#common-commands)  
@@ -456,3 +457,29 @@ The blow will replace an existing script and force a reload.  This does not work
 ## ParseInt
 
 parseInt("<string>") and parseFloat("<string>") convert string to value.
+
+## Clipboard  
+
+    /* On paste to this cell runs input(). input() Expects data as a table cols tab delimited \t and rows new line delimited \n */
+    <td onpaste ="input(event,this)" contenteditable = "true">1</td>  
+
+    <script>  
+
+    function input(e,el) {
+
+      // stop normal paste
+      e.preventDefault();
+
+      // get data into array of rows, each row an array of columns
+      var cData = e.clipboardData.getData('text').split("\n").map(x=>x.split("\t"));
+
+      // irrelevant loop
+      for ( i = 0; i < cData.length ; i++ ) {
+        for ( j = 0; j < cData[i].length ; j++ ) {
+          a=1;
+        }
+      }
+
+    }
+
+    </script>
