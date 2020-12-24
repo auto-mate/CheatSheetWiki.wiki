@@ -4,6 +4,7 @@
 [ADO - USE MSAccess in IE Javascript](#ado-use-msaccess-in-ie-javascript)  
 [Bookmarklet POST TESTER](#bookmarklet-post-tester)  
 [Cast](#parseInt)  
+[Centring Example](#centring-example)  
 [Clipboard](#clipboard)  
 [Concatanate](#Concatanate)  
 [Convert][#parseInt]
@@ -483,3 +484,21 @@ parseInt("<string>") and parseFloat("<string>") convert string to value.
     }
 
     </script>
+
+
+## Centring Example
+
+    function centreSTD() {
+
+      leftExtra = ( window.innerWidth  - ( /*< ACTUAL WIDTH >*/ ))/2;
+      topExtra  = ( window.innerHeight - ( /*< ACTUAL HEIGHT >*/))/2;
+
+      if ( leftExtra <= 0 ) { leftExtra = 0; } 
+      if ( topExtra <= 0  ) { topExtra  = 0; }
+
+      document.getElementById("/*<Id of pos:absolute Div Holding Whole Page>*/").style.left = leftExtra + "px";
+      document.getElementById("/*<Id of pos:absolute Div Holding Whole Page>*/").style.top  = topExtra  + "px";
+    }
+
+    window.onresize = centreSTD;
+    window.onload   = centreSTD; // same as <body onload="centreSTD();" >
