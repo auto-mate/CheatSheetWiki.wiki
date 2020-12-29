@@ -7,7 +7,7 @@
 [Centring Example](#centring-example)  
 [Clipboard](#clipboard)  
 [Concatanate](#Concatanate)  
-[Convert][#parseInt]
+[Convert](#parseInt)  
 [Common Commands](#common-commands)  
 * [Alert](#alert)  
 * [getElementById](#getelementbyid)
