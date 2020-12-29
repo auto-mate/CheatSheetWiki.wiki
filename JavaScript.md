@@ -22,6 +22,7 @@
 [Simple Ploty with MultiLayout Change and DataChange](#simple-ploty-with-multilayout-change-and-datachange)  
 [Run Script That Belongs to a Frame](#run-existing-script)  
 [Scroll and Set Interval](#scroll-and-set-interval)  
+[Speech](#speech)  
 
 ### Run Existing Script
 ### Run Javascript that exists in a named frame  
@@ -502,3 +503,31 @@ parseInt("<string>") and parseFloat("<string>") convert string to value.
 
     window.onresize = centreSTD;
     window.onload   = centreSTD; // same as <body onload="centreSTD();" >
+
+
+## Speech
+
+    <!doctype html>
+    <html>
+    <body>
+    <button onclick = "SayStuff()" >Speak</button>
+    <script>
+
+    function SayStuff() {
+
+      // Cant Speek unless User Runs a command !!
+
+      syn       = window.speechSynthesis;
+      say       = new SpeechSynthesisUtterance()
+      voice     = syn.getVoices()[5]; // get all voices but pick no 5
+      
+      say.voice = voice;
+      say.text  = "Well what do you want me to say?";
+      
+      syn.speak(say);
+
+    }
+
+    </script>
+    </body>
+    </html>
