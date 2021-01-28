@@ -14,6 +14,7 @@
 [If and $_GET](#if-and-_get)  
 [Include Once](#include-once)  
 [JSON Encode and stdClass Object](#json-encode)  
+[JSON For Plotly](#json-for-plotly)  
 [Login Code SQL Server](#login-code-sql-server)  
 [Number Format](#number-format)  
 [Parse](#parse)  
@@ -1492,3 +1493,34 @@ show full length vars when using xdebug by adding this to the top of a script
   
 sqlsrv_query can return incorrect results when multiple steps are taken in a query or cursor.  Use "SET Nocount ON" before each statement/section  
 
+## JSON For Plotly
+
+
+
+    <?php
+
+    $z = array();
+    $x = new stdClass();
+
+    for ($i=0; $i < 10 ; $i ++) {
+
+      $x->name="name" . $i ;
+      $x->stackgroup="stack";
+      $x->type ="scatter";
+      $x->x =array(1,2,3,4);
+      $x->y =array(1,2,$i,4);
+      $x->fill= "tonexty";
+      $x->showlegend=false;
+
+      array_push($z,$x);
+    }
+
+    echo json_encode($z);
+
+    ]";
+
+    ?>
+
+outputs [{"name":"name9","stackgroup":"stack","type":"scatter","x":[1,2,3,4],"y":[1,2,9,4],"fill":"tonexty","showlegend":false},{"name":"name9","stackgroup":"stack","type":"scatter","x":[1,2,3,4],"y":[1,2,9,4],"fill":"tonexty","showlegend":false},{"name":"name9","stackgroup":"stack","type":"scatter","x":[1,2,3,4],"y":[1,2,9,4],"fill":"tonexty","showlegend":false},{"name":"name9","stackgroup":"stack","type":"scatter","x":[1,2,3,4],"y":[1,2,9,4],"fill":"tonexty","showlegend":false},{"name":"name9","stackgroup":"stack","type":"scatter","x":[1,2,3,4],"y":[1,2,9,4],"fill":"tonexty","showlegend":false},{"name":"name9","stackgroup":"stack","type":"scatter","x":[1,2,3,4],"y":[1,2,9,4],"fill":"tonexty","showlegend":false},{"name":"name9","stackgroup":"stack","type":"scatter","x":[1,2,3,4],"y":[1,2,9,4],"fill":"tonexty","showlegend":false},{"name":"name9","stackgroup":"stack","type":"scatter","x":[1,2,3,4],"y":[1,2,9,4],"fill":"tonexty","showlegend":false},{"name":"name9","stackgroup":"stack","type":"scatter","x":[1,2,3,4],"y":[1,2,9,4],"fill":"tonexty","showlegend":false},{"name":"name9","stackgroup":"stack","type":"scatter","x":[1,2,3,4],"y":[1,2,9,4],"fill":"tonexty","showlegend":false}]
+
+Suitable for use ad data in Plotly.newPlot(element,data,layout,{displaylogo: false}) or Plotly.reDraw(element,data,layout,{displaylogo: false})
