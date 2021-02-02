@@ -17,7 +17,7 @@
 [JSON For Plotly](#json-for-plotly)  
 [Login Code SQL Server](#login-code-sql-server)  
 [Number Format](#number-format)  
-[Namespaces](#namespaces) 
+[Namespaces](#namespaces)  
 [Parse](#parse)  
 [PHPSpreadsheet](#phpspreadsheet)  
 [PHP Tags](#php-tags)  
@@ -1527,7 +1527,7 @@ outputs [{"name":"name9","stackgroup":"stack","type":"scatter","x":[1,2,3,4],"y"
 Suitable for use ad data in Plotly.newPlot(element,data,layout,{displaylogo: false}) or Plotly.reDraw(element,data,layout,{displaylogo: false})
 
 
-Namespaces
+## Namespaces  
 
     <?php 
 
