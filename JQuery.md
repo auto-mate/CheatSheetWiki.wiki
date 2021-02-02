@@ -1,6 +1,6 @@
 # JQuery  
 
-[Ajax Send Arrays](#ajax-send-arrays) 
+[Ajax Send Arrays](#ajax-send-arrays)  
 [Elements Get](#elements-get)   
 [\$.post](#post)  
 [\$.post No Async](#post-no-async)  
