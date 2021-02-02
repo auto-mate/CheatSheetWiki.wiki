@@ -17,6 +17,7 @@
 [JSON For Plotly](#json-for-plotly)  
 [Login Code SQL Server](#login-code-sql-server)  
 [Number Format](#number-format)  
+[Namespaces](#namespaces) 
 [Parse](#parse)  
 [PHPSpreadsheet](#phpspreadsheet)  
 [PHP Tags](#php-tags)  
@@ -1524,3 +1525,49 @@ sqlsrv_query can return incorrect results when multiple steps are taken in a que
 outputs [{"name":"name9","stackgroup":"stack","type":"scatter","x":[1,2,3,4],"y":[1,2,9,4],"fill":"tonexty","showlegend":false},{"name":"name9","stackgroup":"stack","type":"scatter","x":[1,2,3,4],"y":[1,2,9,4],"fill":"tonexty","showlegend":false},{"name":"name9","stackgroup":"stack","type":"scatter","x":[1,2,3,4],"y":[1,2,9,4],"fill":"tonexty","showlegend":false},{"name":"name9","stackgroup":"stack","type":"scatter","x":[1,2,3,4],"y":[1,2,9,4],"fill":"tonexty","showlegend":false},{"name":"name9","stackgroup":"stack","type":"scatter","x":[1,2,3,4],"y":[1,2,9,4],"fill":"tonexty","showlegend":false},{"name":"name9","stackgroup":"stack","type":"scatter","x":[1,2,3,4],"y":[1,2,9,4],"fill":"tonexty","showlegend":false},{"name":"name9","stackgroup":"stack","type":"scatter","x":[1,2,3,4],"y":[1,2,9,4],"fill":"tonexty","showlegend":false},{"name":"name9","stackgroup":"stack","type":"scatter","x":[1,2,3,4],"y":[1,2,9,4],"fill":"tonexty","showlegend":false},{"name":"name9","stackgroup":"stack","type":"scatter","x":[1,2,3,4],"y":[1,2,9,4],"fill":"tonexty","showlegend":false},{"name":"name9","stackgroup":"stack","type":"scatter","x":[1,2,3,4],"y":[1,2,9,4],"fill":"tonexty","showlegend":false}]
 
 Suitable for use ad data in Plotly.newPlot(element,data,layout,{displaylogo: false}) or Plotly.reDraw(element,data,layout,{displaylogo: false})
+
+
+Namespaces
+
+    <?php 
+
+    namespace FRED\WILMA\BAMBAM { // Create Namespace and add const & function
+      const FW = 2;
+      function fw() {
+        echo "<br>fw<br>";
+      }
+    }
+
+    namespace BARNEY\BETTY { // Create Namespace and add function
+      function bb() {
+        echo "<br>bb<br>";
+      }
+    }
+
+    namespace  { // use global namespace
+      FRED\WILMA\BAMBAM\fw(); // call namespace function
+      echo FRED\WILMA\BAMBAM\FW; 
+      BARNEY\BETTY\bb(); 
+    }
+
+    namespace  { // use global namespace with use ... as 
+      use FRED\WILMA\BAMBAM AS FWB;
+      use BARNEY\BETTY AS BB; //add alias
+      BB\bb(); // use alias
+      FWB\fw();
+    } 
+      
+    namespace  { // use global namespace with  (last path element only)
+      use FRED\WILMA\BAMBAM;
+      use BARNEY\BETTY;
+      BETTY\bb();
+      BAMBAM\fw();
+    } 
+
+    namespace FRED\WILMA\BAMBAM { // use given namespace and code from external namespace
+      use BARNEY\BETTY;
+      BETTY\bb();
+      fw();
+    } 
+    // echo "THIS IS FATAL ALL CODE MUST BE IN A NAMESPACE";
+    ?>
