@@ -1,7 +1,7 @@
 # JQuery  
 
 [Ajax Send Arrays](#ajax-send-arrays)  
-[Elements Get](#elements-get)   
+[Elements (Get)](#elements-get)   
 [\$.post](#post)  
 [\$.post No Async](#post-no-async)  
 
@@ -118,8 +118,8 @@ The data is posted to "dataSourceFile.php" with $.post().
 
 ## Elements Get
 
-   By tag                 $("div")[0] 
-   By id                  $("#some-id")[0]
-   By class               $(".class-name")[0]
-   By atrribute           $("[data-toggle=wy-nav-shift]")[0]
-   By tag and atrribute   $("div [data-toggle=wy-nav-shift]")[0]
+    By tag                 $("div")[0] 
+    By id                  $("#some-id")[0]
+    By class               $(".class-name")[0]
+    By atrribute           $("[data-toggle=wy-nav-shift]")[0]
+    By tag and atrribute   $("div [data-toggle=wy-nav-shift]")[0]
