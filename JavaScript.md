@@ -12,7 +12,7 @@
 * [Alert](#alert)  
 * [getElementById](#getelementbyid)
 * [getElementsByTagName](#getelementsbytagname)
-
+[Direct Download](direct-download)  
 [Inject / Reload External Script](#inject-or-reload-external-script)  
 [Image From String](#image-from-string)  
 [onclick](#onclick)  
@@ -531,3 +531,13 @@ parseInt("<string>") and parseFloat("<string>") convert string to value.
     </script>
     </body>
     </html>
+
+
+## Direct Download
+
+    var fileContent = "Some Data";
+    var blob = new Blob([fileContent ], { type: 'text/plain' });
+    var link = document.createElement('a');
+    link.download = 'download.txt';
+    link.href = window.URL.createObjectURL(blob);
+    link.click();
