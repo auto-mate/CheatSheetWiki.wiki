@@ -19,7 +19,8 @@
 * [DROP](#drop)  
 * [DTEXEC.EXE](#dtexec)  
 * [Encryption Simple](#encryption-simple)  
-* [Exists](#exists)
+* [Exists](#exists)  
+* [Excel Connection](#excel-connection)  
 * [FORMAT](#format)
 * [FirstLast](#firstlast)
 * [Grouping Sets](#grouping-sets)
@@ -1457,3 +1458,29 @@ look for dbi_dbccLastKnownGood for corruption info showing last good DBCC CHECKD
 
 ## DBCC CHECKDB (<DB_NAME>)
 
+## Excel Connection  
+
+    /*SQL SERVER 2012 SET UP FOR EXCEL DRIVER */
+    /******************************************/
+    EXEC sys.sp_enum_oledb_providers
+    SP_CONFIGURE 'show advanced options', 1; 
+    GO 
+    RECONFIGURE; 
+
+    SP_CONFIGURE 'Ad Hoc Distributed Queries', 1; 
+    GO 
+    RECONFIGURE; 
+
+    EXEC sp_MSset_oledb_prop N'Microsoft.ACE.OLEDB.12.0', N'AllowInProcess', 1   
+    EXEC sp_MSset_oledb_prop N'Microsoft.ACE.OLEDB.12.0', N'DynamicParam', 1 -- DynamicParameters for 2014
+
+
+
+    /* TEST WITH -- ENSURE ACCESS OF SQL ACC TO C:\.... */
+    /****************************************************/
+    SELECT XLqry.* FROM 
+        OPENROWSET
+        (  'Microsoft.ACE.OLEDB.12.0',
+           'EXCEL 12.0 XML;Database=C:\inetpub\wwwroot\Quality.xlsx;',
+           'SELECT * FROM [OERs$]'
+        ) AS XLqry.*
