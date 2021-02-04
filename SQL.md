@@ -1481,6 +1481,6 @@ look for dbi_dbccLastKnownGood for corruption info showing last good DBCC CHECKD
     SELECT XLqry.* FROM 
         OPENROWSET
         (  'Microsoft.ACE.OLEDB.12.0',
-           'EXCEL 12.0 XML;Database=C:\inetpub\wwwroot\Quality.xlsx;',
-           'SELECT * FROM [OERs$]'
-        ) AS XLqry.*
+           'EXCEL 12.0 XML;Database=C:\....\SomeSpreadsheet.xlsx;',
+           'SELECT * FROM [SomeSheetName$]'
+        ) AS XLqry
