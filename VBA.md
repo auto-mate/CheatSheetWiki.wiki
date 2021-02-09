@@ -1,4 +1,5 @@
 [DSN Less Access SQL Connection](#dsn-less-access-sql-connection)  
+[Excel Git](#excel-git)   
 [Include Method](#include-method)  
 [InternetExplorer Object Notes](#internetexplorer-object-notes)  
 [outlook not spam confirmation - See Powershell](https://github.com/auto-mate/CheatSheetWiki/wiki/Powershell#outlook-not-spam-confirmation)  
@@ -529,3 +530,52 @@ Excel csv
 At the top of the file write  
 
     sep=,  
+
+## Excel Git
+
+    Sub git(msg)  
+    
+        ' * Save new spreadsheet in a DevFolder with Subfolder GIT  
+        ' * Save this in your spreadsheet in a Module called git  
+        ' * Make sure your DevFolder has had git -init run on it at the command line  
+        ' * Work On your Module  
+        ' * When you want to commit  
+        '    * Be in the module you want to commit  
+        '    * type git.git "<some message>" in the immediate pane  
+    
+        CurrentPage = ThisWorkbook.VBProject.VBComponents.VBE.ActiveCodePane.CodeModule.Lines(1,ThisWorkbook.VBProject.VBComponents.VBE.ActiveCodePane.CodeModule.CountOfLines)
+        CurrentModule = ThisWorkbook.VBProject.VBComponents.VBE.ActiveCodePane.CodeModule.Parent.Name
+        currentFile = ThisWorkbook.Name
+        gitName = currentFile & "_" & CurrentModule & ".txt"
+    
+        If Dir(gitName) <> "" Then
+            FileSystem.Kill gitName
+        End If
+
+
+        Set fso = CreateObject("Scripting.FileSystemObject")
+        Set OutFolder = fso.getfolder(ThisWorkbook.Path & "\GIT")
+            OutFolder.CreateTextFile (gitName)
+
+    
+        Set fsoOut = fso.openTextFile("GIT\" & gitName, 8)
+        fsoOut.write CurrentPage
+        fsoOut.Close
+
+        Set fsoOut = Nothing
+        Set OutFile = Nothing
+        Set OutFolder = Nothing
+        Set fso = Nothing
+
+        Set sh = CreateObject("WScript.Shell")
+        sh.CurrentDirectory = ThisWorkbook.Path
+        Set shRtn = sh.exec("git commit -a -m  """ & msg & """")
+            Select Case shRtn.Status
+                Case WshFinished
+                    strOutput = shRtn.StdOut.ReadAll
+                Case WshFailed
+                    strOutput = shRtn.StdErr.ReadAll
+            End Select
+        Debug.Print strOutput
+        Set sh = Nothing
+    End Sub
