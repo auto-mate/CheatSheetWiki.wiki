@@ -1,4 +1,4 @@
-# VS Code Snippets (Also see extension snippet-creator)
+# VS Code Snippets (Contains favourit add in list)
 
 Global - Created by you applicable to all languages unless scope declaration added.  
 Saved as <someName>.code-snippets. Create with "User Snippets" Menu then "New  Global Snippets...".
