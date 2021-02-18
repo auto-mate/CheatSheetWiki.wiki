@@ -8,7 +8,7 @@ Ctrl K+B (add or find location)
 [msgboxAction](#msgboxAction)  
 [shellProgram](#shellProgram)  
 [shellProgramExt](#shellProgramExt)  
-
+[toolTip](#toolTip)  
 
 ## Format
 
@@ -218,6 +218,34 @@ Ctrl K+B (add or find location)
                       public const string tmpDir = @"C:\Temp";
 
                   }
+                  ]]>
+                </Code>
+          </Snippet>
+        </CodeSnippet>
+    </CodeSnippets>
+
+
+## toolTip  
+
+    <?xml version="1.0" encoding="utf-8" ?>
+    <CodeSnippets  xmlns="http://schemas.microsoft.com/VisualStudio/2005/CodeSnippet">
+        <CodeSnippet Format="1.0.0">
+            <Header>
+                <Title>toolTip</Title>
+                <Shortcut>toolTip</Shortcut>
+                <Description>Code snippet toolTip</Description>
+                <Author>AH</Author>
+                <SnippetTypes>
+                    <SnippetType>Expansion</SnippetType>
+                </SnippetTypes>
+            </Header>
+              <Snippet>
+                <Code Language="CSharp">
+                  <![CDATA[                  
+                /* RUN AFTER InitializeComponent(); */
+                ToolTip tt001  = new ToolTip();
+                // e.g. for label1
+                tt001.SetToolTip(this.label1, "TOOL TIP TEXT");
                   ]]>
                 </Code>
           </Snippet>
