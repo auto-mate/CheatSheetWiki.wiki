@@ -6,6 +6,7 @@ Ctrl K+B                  Add or find location
 ## [CSharp](#csharp)  
 [arrayLst](#arrayLst)  
 [constClass](#constClass)  
+[dirList](#dirList)  
 [getSQL](#getSQL)  
 [msgboxAction](#msgboxAction)  
 [quit](#quit)  
@@ -420,6 +421,32 @@ Ctrl K+B                  Add or find location
                   // ### CLOSE SELENIUM
                   MyDriver.Quit();
 
+                  ]]>
+                </Code>
+          </Snippet>
+        </CodeSnippet>
+    </CodeSnippets>
+
+
+## dirList
+
+    <?xml version="1.0" encoding="utf-8" ?>
+    <CodeSnippets  xmlns="http://schemas.microsoft.com/VisualStudio/2005/CodeSnippet">
+        <CodeSnippet Format="1.0.0">
+            <Header>
+                <Title>dirList</Title>
+                <Shortcut>dirList</Shortcut>
+                <Description>Code snippet dirList</Description>
+                <Author>AH</Author>
+                <SnippetTypes>
+                    <SnippetType>Expansion</SnippetType>
+                </SnippetTypes>
+            </Header>
+              <Snippet>
+                <Code Language="CSharp">
+                  <![CDATA[                  
+                  string[] fileList = System.IO.Directory.GetFiles(@"C:\temp");
+                  int noOfFiles = fileList.Length;
                   ]]>
                 </Code>
           </Snippet>
