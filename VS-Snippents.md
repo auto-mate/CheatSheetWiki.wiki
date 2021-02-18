@@ -1,5 +1,6 @@
-Ctrl K+X Insert  
-Ctrl K+B (add or find location)
+Ctrl K+X                  Insert  
+shortcut name and tab x2  Insert  
+Ctrl K+B                  Add or find location   
 
 ## [Format](#format)  
 ## [CSharp](#csharp)  
@@ -9,6 +10,7 @@ Ctrl K+B (add or find location)
 [shellProgram](#shellProgram)  
 [shellProgramExt](#shellProgramExt)  
 [toolTip](#toolTip)  
+[webQuery](#webQuery)  
 
 ## Format
 
@@ -246,6 +248,49 @@ Ctrl K+B (add or find location)
                 ToolTip tt001  = new ToolTip();
                 // e.g. for label1
                 tt001.SetToolTip(this.label1, "TOOL TIP TEXT");
+                  ]]>
+                </Code>
+          </Snippet>
+        </CodeSnippet>
+    </CodeSnippets>
+
+
+## webQuery  
+
+    <?xml version="1.0" encoding="utf-8" ?>
+    <CodeSnippets  xmlns="http://schemas.microsoft.com/VisualStudio/2005/CodeSnippet">
+        <CodeSnippet Format="1.0.0">
+            <Header>
+                <Title>webQuery</Title>
+                <Shortcut>webQuery</Shortcut>
+                <Description>Code snippet webQuery</Description>
+                <Author>AH</Author>
+                <SnippetTypes>
+                    <SnippetType>Expansion</SnippetType>
+                </SnippetTypes>
+            </Header>
+              <Snippet>
+                <Code Language="CSharp">
+                  <![CDATA[                  
+                    // create web client to mange request
+                    System.Net.WebClient wc = new System.Net.WebClient();
+                    
+                    // Set webAddr
+                    string webAddr = "http://........php";
+
+                    // Set Method
+                    string method = "POST";
+                    
+                    // add Query string Examples
+                    wc.QueryString.Add("PostName01", YOUR_TEXT ); 
+                    wc.QueryString.Add("PostName02", YOUR_TEXT ); 
+                    
+                    // Send and Read Reply
+                    var reply = wc.UploadValues(webAddr, method, wc.QueryString);
+
+                    // Parse the returned data to a string.
+                    string dl = UnicodeEncoding.UTF8.GetString(reply);
+
                   ]]>
                 </Code>
           </Snippet>
