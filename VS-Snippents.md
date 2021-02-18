@@ -8,6 +8,7 @@ Ctrl K+B                  Add or find location
 [constClass](#constClass)  
 [getSQL](#getSQL)  
 [msgboxAction](#msgboxAction)  
+[quit](#quit)  
 [shellProgram](#shellProgram)  
 [shellProgramExt](#shellProgramExt)  
 [toolTip](#toolTip)  
@@ -318,6 +319,31 @@ Ctrl K+B                  Add or find location
                   <![CDATA[                  
                 ArrayList arrLst = new ArrayList();
                 arrLst.Add(YOUR_DATA);            
+                  ]]>
+                </Code>
+          </Snippet>
+        </CodeSnippet>
+    </CodeSnippets>
+
+
+## quit 
+
+    <?xml version="1.0" encoding="utf-8" ?>
+    <CodeSnippets  xmlns="http://schemas.microsoft.com/VisualStudio/2005/CodeSnippet">
+        <CodeSnippet Format="1.0.0">
+            <Header>
+                <Title>quit</Title>
+                <Shortcut>quit</Shortcut>
+                <Description>Code snippet quit</Description>
+                <Author>AH</Author>
+                <SnippetTypes>
+                    <SnippetType>Expansion</SnippetType>
+                </SnippetTypes>
+            </Header>
+              <Snippet>
+                <Code Language="CSharp">
+                  <![CDATA[                  
+                  System.Environment.Exit(0);
                   ]]>
                 </Code>
           </Snippet>
