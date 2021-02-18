@@ -145,6 +145,23 @@ Language Specific - Edit files as listed in "User Snippets" Menu
 	// 	"description": "Log output to console"
 	// }
 
+        "sn_try_catch":{
+          "prefix": "sn_try_catch",
+          "body":[
+          "set_error_handler(function() { throw new Exception('Enter_Name_For_Your_Error');});",
+          "try {        ",
+          "    $$a=1/0;",
+          "    echo \"OK\";",
+          "}",
+          "catch (Exception $$owt) {",    
+          "   echo $$owt;",
+          "}",
+              "restore_error_handler();"
+              ],
+              "description": "Try Catch"
+        },
+
+
 
 	 "Date General Uses": {
 		 "prefix": "date_AH_Uses",
