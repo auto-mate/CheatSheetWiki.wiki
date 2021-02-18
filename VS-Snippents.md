@@ -37,4 +37,55 @@ Ctrl K+B (add or find location)
 
 ## CSharp
 
+### shellProgram  
 
+
+    <?xml version="1.0" encoding="utf-8" ?>
+    <CodeSnippets  xmlns="http://schemas.microsoft.com/VisualStudio/2005/CodeSnippet">
+        <CodeSnippet Format="1.0.0">
+            <Header>
+                <Title>Run Shell Program</Title>
+                <Shortcut>shellProgram</Shortcut>
+                <Description>Code snippet Run Shell Program</Description>
+                <Author>AH</Author>
+                <SnippetTypes>
+                    <SnippetType>Expansion</SnippetType>
+                </SnippetTypes>
+            </Header>
+              <Snippet>
+                <Code Language="CSharp">
+                  <![CDATA[                  
+                  System.Diagnostics.Process.Start("calc.exe");
+                  ]]>
+                </Code>
+          </Snippet>
+        </CodeSnippet>
+    </CodeSnippets>
+
+
+### Message Box Action
+
+    <?xml version="1.0" encoding="utf-8" ?>
+    <CodeSnippets  xmlns="http://schemas.microsoft.com/VisualStudio/2005/CodeSnippet">
+        <CodeSnippet Format="1.0.0">
+            <Header>
+                <Title>Message Box Action</Title>
+                <Shortcut>msgboxAction</Shortcut>
+                <Description>Code snippet Message Box Action</Description>
+                <Author>MS</Author>
+                <SnippetTypes>
+                    <SnippetType>Expansion</SnippetType>
+                </SnippetTypes>
+            </Header>
+              <Snippet>
+                <Code Language="CSharp">
+                  <![CDATA[                  
+                  // confirm something
+                  DialogResult msg = MessageBox.Show("Prompt", "Header", MessageBoxButtons.OKCancel);
+                  if (msg.ToString() == "OK") {
+                  }                  
+                  ]]>
+                </Code>
+          </Snippet>
+        </CodeSnippet>
+    </CodeSnippets>
