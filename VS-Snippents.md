@@ -3,6 +3,7 @@ Ctrl K+B (add or find location)
 
 ## [Format](#format)  
 ## [CSharp](#csharp)  
+[constClass](#constClass)  
 [getSQL](#getSQL)  
 [msgboxAction](#msgboxAction)  
 [shellProgram](#shellProgram)  
@@ -185,6 +186,38 @@ Ctrl K+B (add or find location)
                 {
                     strShipData.Add(vs.StandardOutput.ReadLine());
                 }
+                  ]]>
+                </Code>
+          </Snippet>
+        </CodeSnippet>
+    </CodeSnippets>
+
+
+## constClass
+
+    <?xml version="1.0" encoding="utf-8" ?>
+    <CodeSnippets  xmlns="http://schemas.microsoft.com/VisualStudio/2005/CodeSnippet">
+        <CodeSnippet Format="1.0.0">
+            <Header>
+                <Title>constClass</Title>
+                <Shortcut>constClass</Shortcut>
+                <Description>Code snippet static class constants</Description>
+                <Author>AH</Author>
+                <SnippetTypes>
+                    <SnippetType>Expansion</SnippetType>
+                </SnippetTypes>
+            </Header>
+              <Snippet>
+                <Code Language="CSharp">
+                  <![CDATA[                  
+                  static class constants
+                  {
+                      /* e.g. */
+                      public const string con1   = "123456";
+                      public const string con2   = "ABCDEFG";                      
+                      public const string tmpDir = @"C:\Temp";
+
+                  }
                   ]]>
                 </Code>
           </Snippet>
