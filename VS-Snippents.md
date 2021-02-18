@@ -6,6 +6,7 @@ Ctrl K+B (add or find location)
 [getSQL](#getSQL)  
 [msgboxAction](#msgboxAction)  
 [shellProgram](#shellProgram)  
+[shellProgramExt](#shellProgramExt)  
 
 
 ## Format
@@ -131,6 +132,58 @@ Ctrl K+B (add or find location)
                     con.Close();
                     
                     return pw;
+                }
+                  ]]>
+                </Code>
+          </Snippet>
+        </CodeSnippet>
+    </CodeSnippets>
+
+
+
+## shellProgramExt   
+
+    <?xml version="1.0" encoding="utf-8" ?>
+    <CodeSnippets  xmlns="http://schemas.microsoft.com/VisualStudio/2005/CodeSnippet">
+        <CodeSnippet Format="1.0.0">
+            <Header>
+                <Title>shellProgramExt</Title>
+                <Shortcut>shellProgramExt</Shortcut>
+                <Description>Code snippet shellProgramExt</Description>
+                <Author>AH</Author>
+                <SnippetTypes>
+                    <SnippetType>Expansion</SnippetType>
+                </SnippetTypes>
+            </Header>
+              <Snippet>
+                <Code Language="CSharp">
+                  <![CDATA[                  
+                // Create process to run vbs script 
+                System.Diagnostics.Process vs = new System.Diagnostics.Process();
+                vs.StartInfo.RedirectStandardError = true;
+                vs.StartInfo.RedirectStandardOutput = true;
+                vs.StartInfo.FileName = "cscript";
+                vs.StartInfo.WorkingDirectory = System.Environment.
+                                                GetFolderPath(System.Environment.SpecialFolder.UserProfile) + 
+                                                @"\AppData\Roaming\.....\";  
+                vs.StartInfo.Arguments = script + " " + arg;
+                vs.StartInfo.UseShellExecute = false;
+                vs.StartInfo.WindowStyle = System.Diagnostics.ProcessWindowStyle.Hidden;
+                vs.StartInfo.CreateNoWindow = true;
+                // credentials
+                vs.StartInfo.UserName = System.Environment.UserName; 
+                vs.StartInfo.PasswordInClearText = getPassword();
+                vs.StartInfo.Domain = "YOUR_DOMAIN";
+                vs.Start();
+                // Dont continue until vbs scriot is complete                
+                vs.WaitForExit();
+
+                
+                // Read Output of Script
+                ArrayList strShipData = new ArrayList();
+                while (!vs.StandardOutput.EndOfStream)
+                {
+                    strShipData.Add(vs.StandardOutput.ReadLine());
                 }
                   ]]>
                 </Code>
