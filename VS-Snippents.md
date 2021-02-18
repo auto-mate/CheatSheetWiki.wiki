@@ -394,6 +394,14 @@ Ctrl K+B                  Add or find location
               <Snippet>
                 <Code Language="CSharp">
                   <![CDATA[                  
+                  /*
+                  using System;
+                  using OpenQA.Selenium;
+                  using OpenQA.Selenium.Chrome;
+                  using System.Threading;
+                  using System.Collections.Generic;
+                  */
+
                   /* ### SELENIUM SETUP ### */
                   string downloadDir = args[0]; // Directory For any chrome downloads
                   string chrmDrvDir  = args[1]; // Directory For the chrome driver
