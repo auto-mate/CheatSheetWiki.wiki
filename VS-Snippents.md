@@ -9,6 +9,7 @@ Ctrl K+B                  Add or find location
 [getSQL](#getSQL)  
 [msgboxAction](#msgboxAction)  
 [quit](#quit)  
+[selenium](#selenium)  
 [shellProgram](#shellProgram)  
 [shellProgramExt](#shellProgramExt)  
 [sleep](#sleep)  
@@ -369,6 +370,56 @@ Ctrl K+B                  Add or find location
                 <Code Language="CSharp">
                   <![CDATA[                  
                   Thread.Sleep(1000);
+                  ]]>
+                </Code>
+          </Snippet>
+        </CodeSnippet>
+    </CodeSnippets>
+
+## selenium
+
+    <?xml version="1.0" encoding="utf-8" ?>
+    <CodeSnippets  xmlns="http://schemas.microsoft.com/VisualStudio/2005/CodeSnippet">
+        <CodeSnippet Format="1.0.0">
+            <Header>
+                <Title>selenium</Title>
+                <Shortcut>selenium</Shortcut>
+                <Description>Code snippet selenium</Description>
+                <Author>AH</Author>
+                <SnippetTypes>
+                    <SnippetType>Expansion</SnippetType>
+                </SnippetTypes>
+            </Header>
+              <Snippet>
+                <Code Language="CSharp">
+                  <![CDATA[                  
+                  /* ### SELENIUM SETUP ### */
+                  string downloadDir = args[0]; // Directory For any chrome downloads
+                  string chrmDrvDir  = args[1]; // Directory For the chrome driver
+                  string url         = args[2]; // URI to go to                 
+
+                  Console.WriteLine("Running..."); 
+
+                  ChromeOptions options = new ChromeOptions();
+                  options.AddArguments("--no-sandbox --start-fullscreen");
+                  options.AddUserProfilePreference("download.default_directory", downloadDir); 
+                  IWebDriver MyDriver = new ChromeDriver(chrmDrvDir, options, TimeSpan.FromMinutes(5) ); 
+
+                  // ### LOAD WEBPAGE ###                  
+                  MyDriver.Navigate().GoToUrl(url);
+                  
+
+                  // ### SOME ACTIONS
+                  MyDriver.SwitchTo().DefaultContent();
+                  MyDriver.SwitchTo().Frame(0);
+                  MyDriver.FindElements(By.ClassName("YOUR_CLASS_NAME"))[0].Click();
+                  MyDriver.FindElements(By.ClassName("YOUR_CLASS_NAME"))[0].FindElements(By.TagName("YOUR_TAG_NAME"))[1].Enabled;
+                  MyDriver.SwitchTo().Window(MyDriver.WindowHandles[1]); // POP UP
+                  MyDriver.FindElements(By.XPath("YOUR_X_PATH"))[0].Selected;
+
+                  // ### CLOSE SELENIUM
+                  MyDriver.Quit();
+
                   ]]>
                 </Code>
           </Snippet>
