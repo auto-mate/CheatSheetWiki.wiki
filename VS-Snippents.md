@@ -1,9 +1,10 @@
 Ctrl K+X Insert  
 Ctrl K+B (add or find location)
 
-[Format](#format)  
-[CSharp](#csharp)  
-  [shellProgram](#shellProgram)  
+## [Format](#format)  
+## [CSharp](#csharp)  
+[shellProgram](#shellProgram)  
+[msgboxAction](#msgboxAction)  
 
 ## Format
 
@@ -63,7 +64,7 @@ Ctrl K+B (add or find location)
     </CodeSnippets>
 
 
-### Message Box Action
+### msgboxAction
 
     <?xml version="1.0" encoding="utf-8" ?>
     <CodeSnippets  xmlns="http://schemas.microsoft.com/VisualStudio/2005/CodeSnippet">
