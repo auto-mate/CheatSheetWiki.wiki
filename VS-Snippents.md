@@ -8,6 +8,7 @@ Ctrl K+B                  Add or find location
 [constClass](#constClass)  
 [dirList](#dirList)  
 [getSQL](#getSQL)  
+[interOp](#interOp)  
 [msgboxAction](#msgboxAction)  
 [quit](#quit)  
 [selenium](#selenium)  
@@ -456,6 +457,58 @@ Ctrl K+B                  Add or find location
                   string[] fileList = System.IO.Directory.GetFiles(@"C:\temp");
                   int noOfFiles = fileList.Length;
                   ]]>
+                </Code>
+          </Snippet>
+        </CodeSnippet>
+    </CodeSnippets>
+
+## interOp  
+
+    <?xml version="1.0" encoding="utf-8" ?>
+    <CodeSnippets  xmlns="http://schemas.microsoft.com/VisualStudio/2005/CodeSnippet">
+        <CodeSnippet Format="1.0.0">
+            <Header>
+                <Title>interOp</Title>
+                <Shortcut>interOp</Shortcut>
+                <Description>Code snippet interOp</Description>
+                <Author>AH</Author>
+                <SnippetTypes>
+                    <SnippetType>Expansion</SnippetType>
+                </SnippetTypes>
+            </Header>
+              <Snippet>
+                <Code Language="CSharp">
+                  <![CDATA[                  
+        public class Win32
+        {
+            [DllImport("User32.dll")]
+            public static extern IntPtr FindWindow(String lpClassName, String lpWindowName);
+            [DllImport("User32.dll")]
+            public static extern Int32 SetForegroundWindow(int hWnd);
+            [DllImport("User32.dll")]
+            public static extern Boolean EnumChildWindows(int hWndParent, Delegate lpEnumFunc, int lParam);
+            [DllImport("User32.dll")]
+            public static extern Int32 GetWindowText(int hWnd, StringBuilder s, int nMaxCount);
+            [DllImport("User32.dll")]
+            public static extern Int32 GetWindowTextLength(int hwnd);
+            [DllImport("user32.dll", EntryPoint = "GetDesktopWindow")]
+            public static extern int GetDesktopWindow();
+            [DllImport("user32.dll", CharSet = CharSet.Unicode)]
+            public static extern IntPtr FindWindowEx(IntPtr parentHandle, IntPtr childAfter, string lclassName, string windowTitle);
+            [DllImport("user32.dll", CharSet = CharSet.Unicode)]
+            public static extern long SendMessage(IntPtr handle, int msg, int wparam, int x);
+        }
+        
+        /* USE IN class Program e.g. */
+        static void Main(string[] args) {
+          IntPtr main = Win32Application.Win32.FindWindow("#32770", "About Notepad");
+          IntPtr btn  = Win32Application.Win32.FindWindowEx(main ,IntPtr.Zero, "Button",null);
+          long l = Win32Application.Win32.SendMessage(btn, 0x0201, 0x0, 0x0);
+                l = Win32Application.Win32.SendMessage(btn, 0x0202, 0x0, 0x0);
+          MessageBox.Show( Convert.ToString( btn )); }
+        }   
+        
+                      ]]>
                 </Code>
           </Snippet>
         </CodeSnippet>
