@@ -16,6 +16,18 @@ Example
       <div id="spreadsheet"></div>
 
       <script>
+
+      var changed=function(instance,e) {
+        console.log("changed");
+        console.log("changed Col: "+e.cellIndex);
+        console.log("changed Row: "+e.parentElement.rowIndex);
+      }
+
+      var selection=function(instance) {        
+        console.log("Selected Col: " + instance.getElementsByClassName("highlight-selected")[0].cellIndex);
+        console.log("Selected Row: " + instance.getElementsByClassName("highlight-selected")[0].parentElement.rowIndex);
+      }
+
       /* DATA FOR SHEET 1 */
       var data1 = [
           [ 'Crayons Crayola only (No Rose Art)', 2, '5.01', '=B1*C1' ],
@@ -64,6 +76,8 @@ Example
               freezeColumns:2,        
               tableOverflow: true,
               tableWidth:'700px',    
+              onchange: changed,
+              onselection:selection,
               // RUN ON UPDATED
               updateTable:function(instance, cell, col, row, val, label, cellName) {
               
