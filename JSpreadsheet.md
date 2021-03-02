@@ -10,6 +10,7 @@ Example
       <script src="../frameworks/jsuites/jsuites-3.9.9/dist/jsuites.js"></script>
       <link rel="stylesheet" href="../frameworks/ce-master/ce-master/dist/jexcel.css" type="text/css" />
       <link rel="stylesheet" href="../frameworks/jsuites/jsuites-3.9.9/dist/jsuites.css" type="text/css" />
+      <link rel="stylesheet" type="text/css" href="https://fonts.googleapis.com/css?family=Material+Icons" />
     </head>
     <body>
       <!-- LOCATION FOR SPREADSHEET  -->
@@ -67,7 +68,7 @@ Example
           {
               sheetName: 'D1',
               //MIN COLS AND ROWS  FOR THIS SHEET
-              minDimensions:[10,10],
+              minDimensions:[60,80],
               //LOAD DATA
               data:data1,
               // COL STYLE FOR THIS SHEET
@@ -75,7 +76,8 @@ Example
               // FREEZE COUNT
               freezeColumns:2,        
               tableOverflow: true,
-              tableWidth:'700px',    
+              tableWidth:'1700px',    
+              tableHeight:'1000px',    
               onchange: changed,
               onselection:selection,
               // RUN ON UPDATED
@@ -107,8 +109,75 @@ Example
           },
           {
               sheetName: 'D2',
-              minDimensions:[8,10],
-              data:data2
+              minDimensions:[40,60],
+              data:data2,
+              toolbar:[
+                {
+                    type: 'i',
+                    content: 'undo',
+                    onclick: function() {
+                      jspreadsheet.current.undo();
+                    }
+                },
+                {
+                    type: 'i',
+                    content: 'redo',
+                    onclick: function() {
+                      jspreadsheet.current.redo();
+                    }
+                },
+                {
+                    type: 'i',
+                    content: 'save',
+                    onclick: function () {
+                      jspreadsheet.current.download();
+                    }
+                },
+                {
+                    type: 'select',
+                    k: 'font-family',
+                    v: ['Arial','Verdana']
+                },
+                {
+                    type: 'select',
+                    k: 'font-size',
+                    v: ['9px','10px','11px','12px','13px','14px','15px','16px','17px','18px','19px','20px']
+                },
+                {
+                    type: 'i',
+                    content: 'format_align_left',
+                    k: 'text-align',
+                    v: 'left'
+                },
+                {
+                    type:'i',
+                    content:'format_align_center',
+                    k:'text-align',
+                    v:'center'
+                },
+                {
+                    type: 'i',
+                    content: 'format_align_right', 
+                    k: 'text-align',
+                    v: 'right'
+                },
+                {
+                    type: 'i',
+                    content: 'format_bold',
+                    k: 'font-weight',
+                    v: 'bold'
+                },
+                {
+                    type: 'color',
+                    content: 'format_color_text',
+                    k: 'color'
+                },
+                {
+                    type: 'color',
+                    content: 'format_color_fill',
+                    k: 'background-color'
+                },
+            ],
           }
       ];
 
@@ -118,6 +187,11 @@ Example
       /* DISPLAY SHEET DATA AS JSON DATA IN CONSOLE */
       for ( i = 0; i < sheets.length; i++ ) {
         console.log(JSON.stringify( sheets[i].data ))
+      }
+
+
+      function loadNewData() {
+        jspreadsheet.current.setData([{"0":"10.8"},{"0":"10.7"},{"0":"=SUM(A1:A2)"}]);
       }
 
 
