@@ -6,10 +6,11 @@
 |-|-|-|-|
 [ASP.Net](asp.net)|[Bash](Bash)|[CMD](CMD)|[CSharp](C-Sharp)
 [C Plus Plus](C--plus-plus)|[CSS](CSS)|[GIT](GIT)|[HTML](HTML)
-[JavaScript](JavaScript)|[JQuery](JQuery)|[M Query](M-Query)|[PHP](PHP)
-[Powershell](Powershell)|[Python](Python)|[R](R)|[SAP](SAP)
-[SQL](SQL)|[VB .Net](VB-.Net)|[VB VBA](VBA)|[VBS](VBS)
-[VS Code Snippets](VS-Code-Snippets)|[VSC Extensions](VSC-Extension-Dev-Notes)|[VS Snippets](VS-Snippets)|[VS Addin List](VS-Addin-List)
+[JavaScript](JavaScript)|[JQuery](JQuery)|[JSpreadsheet](JSpreadsheet)|[M Query](M-Query)
+[PHP](PHP)|[Powershell](Powershell)|[Python](Python)|[R](R)
+[SAP](SAP)|[SQL](SQL)|[VB .Net](VB-.Net)|[VB VBA](VBA)
+[VBS](VBS)|[VS Code Snippets](VS-Code-Snippets)|[VSC Extensions](VSC-Extension-Dev-Notes)|[VS Snippets](VS-Snippets)
+[VS Addin List](VS-Addin-List)
 
 | Other |Sysinternals|||
 |-|-|-|-|
