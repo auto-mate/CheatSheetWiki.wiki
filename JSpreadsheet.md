@@ -11,6 +11,12 @@ Example
       <link rel="stylesheet" href="../frameworks/ce-master/ce-master/dist/jexcel.css" type="text/css" />
       <link rel="stylesheet" href="../frameworks/jsuites/jsuites-3.9.9/dist/jsuites.css" type="text/css" />
       <link rel="stylesheet" type="text/css" href="https://fonts.googleapis.com/css?family=Material+Icons" />
+      <style>
+      .ahFunc {
+        margin-left: 10%;
+        width:80%;
+      }
+      </style>
     </head>
     <body>
       <!-- LOCATION FOR SPREADSHEET  -->
@@ -67,6 +73,7 @@ Example
       var sheets = [
           {
               sheetName: 'D1',
+              csvFileName:'D1',
               //MIN COLS AND ROWS  FOR THIS SHEET
               minDimensions:[60,80],
               //LOAD DATA
@@ -109,6 +116,8 @@ Example
           },
           {
               sheetName: 'D2',
+              csvFileName:'D2',
+              allowComments:true,
               minDimensions:[40,60],
               data:data2,
               toolbar:[
@@ -177,6 +186,62 @@ Example
                     content: 'format_color_fill',
                     k: 'background-color'
                 },
+
+                // ADDED TO SAMPLE 
+                {
+                  type: 'i',
+                  content: 'gesture',
+                    onclick: function() {                        
+                        for (i = 0; i < jspreadsheet.current.highlighted.length; i++ ) {
+                          rowToRand = jspreadsheet.current.highlighted[i].attributes[1].value; 
+                          colToRand =  jspreadsheet.current.highlighted[i].attributes[0].value;
+                          jspreadsheet.current.setValueFromCoords(colToRand,rowToRand,"=RAND()");
+                        }
+                    }
+                },
+
+                {
+                  type: 'i',
+                  content: 'refresh',
+                    onclick: function() {                        
+                      jspreadsheet.current.refresh();
+                    }
+                },
+
+                {
+
+                  type: 'i',
+                  content: 'functions',
+                  onclick: function() {                        
+
+                  var sheetName = "\""+jspreadsheet.current.getConfig().csvFileName+"\"";
+
+                  nE = document.createElement('DIV');
+                  nE.id="SF";
+                  nE.style.position = 'absolute';
+                  nE.style.zIndex   = 100;
+                  nE.style.top      = jspreadsheet.current.highlighted[0].offsetTop+"px";
+                  nE.style.left     = jspreadsheet.current.highlighted[0].offsetLeft+jspreadsheet.current.highlighted[0].offsetWidth+"px";
+                  nE.style.width    = '10%';
+                  nE.style.height   = '150px';
+                  nE.style.backgroundColor = 'lightgrey';
+                  nE.style.borderRadius = '1%';
+                  nE.style.boxShadow    = '4px 3px 15px 2px';
+
+                  var row=jspreadsheet.current.highlighted[0].attributes[1].value; 
+                  var col=jspreadsheet.current.highlighted[0].attributes[0].value; 
+
+                  nE.innerHTML="<h3 class='ahFunc' >Select Function</h3>"+
+                              "<SELECT class='ahFunc'><option>SUM</option><option>SUMIF</option></SELECT>"+
+                              "<br><button class='ahFunc' onclick='AddFunction("+sheetName+","+row+","+col+")'>Add</button>" + 
+                              "<br><button class='ahFunc' onclick='CancelAddFunction()'>Cancel</button>";
+                  document.getElementById('spreadsheet').appendChild(nE)  ; //must be in container
+
+                  }
+                     
+                },
+
+
             ],
           }
       ];
@@ -194,6 +259,21 @@ Example
         jspreadsheet.current.setData([{"0":"10.8"},{"0":"10.7"},{"0":"=SUM(A1:A2)"}]);
       }
 
+      function AddFunction(sheetName,row,col) {   
+        for (n = 1; n < jexcel.length; n++ ) {
+          if (document.getElementById('spreadsheet').jexcel[n].getConfig().csvFileName == sheetName) {
+            sheetRef=n;
+          }
+        }
+        document.getElementById('spreadsheet').jexcel[sheetRef].setValueFromCoords(col,row,"="+document.getElementById("SF").getElementsByTagName("select")[0].value+"()");        
+        document.getElementById("SF").remove();
+      }
+
+      function CancelAddFunction() {
+        //jspreadsheet.current.highlighted[i].attributes[1].value; 
+        //jspreadsheet.current.highlighted[i].attributes[0].value; 
+        document.getElementById("SF").remove();
+      }
 
       </script>
     </body>
