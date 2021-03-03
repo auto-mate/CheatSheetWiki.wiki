@@ -1,7 +1,20 @@
 # JSpreadsheet or JExcel
 
-Example
+Example  
 
+Require Material Icons link for Toolbar or Self Host.  
+Includes examples of  
+* Multiple sheets  
+* Referencing the Sheet By different csvFileNames  
+* List of Functions added as extra toolbar  
+* Readonly areas  
+* Dropdowns  
+* Frozen Columns  
+* Conditional Formating  
+* Additional Styles  
+
+Code      
+    
     <html>
       <head>
       <!-- jsuites version 3.9.9  -->
@@ -279,373 +292,373 @@ Example
 
       functionsList = 
       "<option>DATE (year, month, day) </option>"+
-"<option>DATEVALUE (date_) </option>"+
-"<option>DAY (serial_number) </option>"+
-"<option>DAYS (end_date, start_date) </option>"+
-"<option>DAYS360 (start_date, end_date, method) </option>"+
-"<option>EDATE (start_date, months) </option>"+
-"<option>EOMONTH (start_date, months) </option>"+
-"<option>HOUR (serial_number) </option>"+
-"<option>INTERVAL (second) </option>"+
-"<option>ISOWEEKNUM (date) </option>"+
-"<option>MINUTE (serial_number) </option>"+
-"<option>MONTH (serial_number) </option>"+
-"<option>NETWORKDAYS (start_date, end_date, holidays) </option>"+
-"<option>NETWORKDAYS.INTL (start_date, end_date, weekend, holidays) </option>"+
-"<option>NOW () </option>"+
-"<option>SECOND (serial_number) </option>"+
-"<option>TIME (hour, minute, second) </option>"+
-"<option>TIMEVALUE (time_text) </option>"+
-"<option>TODAY () </option>"+
-"<option>WEEKDAY (serial_number, return_type) </option>"+
-"<option>WEEKNUM (serial_number, return_type) </option>"+
-"<option>WORKDAY (start_date, days, holidays) </option>"+
-"<option>WORKDAY.INTL (start_date, days, weekend, holidays) </option>"+
-"<option>YEAR (serial_number) </option>"+
-"<option>YEARFRAC (start_date, end_date, basis) </option>"+
-"<option>FINDFIELD (database, title) </option>"+
-"<option>DAVERAGE (database, field, criteria) </option>"+
-"<option>DCOUNT (database, field, criteria) </option>"+
-"<option>DCOUNTA (database, field, criteria) </option>"+
-"<option>DGET (database, field, criteria) </option>"+
-"<option>DMAX (database, field, criteria) </option>"+
-"<option>DMIN (database, field, criteria) </option>"+
-"<option>DPRODUCT (database, field, criteria) </option>"+
-"<option>DSTDEV (database, field, criteria) </option>"+
-"<option>DSTDEVP (database, field, criteria) </option>"+
-"<option>DSUM (database, field, criteria) </option>"+
-"<option>DVAR (database, field, criteria) </option>"+
-"<option>DVARP (database, field, criteria) </option>"+
-"<option>MATCH (lookupValue, lookupArray, matchType) </option>"+
-"<option>BESSELI (x, n) </option>"+
-"<option>BESSELJ (x, n) </option>"+
-"<option>BESSELK (x, n) </option>"+
-"<option>BESSELY (x, n) </option>"+
-"<option>BIN2DEC (number) </option>"+
-"<option>BIN2HEX (number, places) </option>"+
-"<option>BIN2OCT (number, places) </option>"+
-"<option>BITAND (number1, number2) </option>"+
-"<option>BITLSHIFT (number, shift) </option>"+
-"<option>BITOR (number1, number2) </option>"+
-"<option>BITRSHIFT (number, shift) </option>"+
-"<option>BITXOR (number1, number2) </option>"+
-"<option>COMPLEX (real, imaginary, suffix) </option>"+
-"<option>CONVERT (number, from_unit, to_unit) </option>"+
-"<option>DEC2BIN (number, places) </option>"+
-"<option>DEC2HEX (number, places) </option>"+
-"<option>DEC2OCT (number, places) </option>"+
-"<option>DELTA (number1, number2) </option>"+
-"<option>ERF (lower_bound, upper_bound) </option>"+
-"<option>ERF.PRECISE () </option>"+
-"<option>ERFC (x) </option>"+
-"<option>ERFC.PRECISE () </option>"+
-"<option>GESTEP (number, step) </option>"+
-"<option>HEX2BIN (number, places) </option>"+
-"<option>HEX2DEC (number) </option>"+
-"<option>HEX2OCT (number, places) </option>"+
-"<option>IMABS (inumber) </option>"+
-"<option>IMAGINARY (inumber) </option>"+
-"<option>IMARGUMENT (inumber) </option>"+
-"<option>IMCONJUGATE (inumber) </option>"+
-"<option>IMCOS (inumber) </option>"+
-"<option>IMCOSH (inumber) </option>"+
-"<option>IMCOT (inumber) </option>"+
-"<option>IMDIV (inumber1, inumber2) </option>"+
-"<option>IMEXP (inumber) </option>"+
-"<option>IMLN (inumber) </option>"+
-"<option>IMLOG10 (inumber) </option>"+
-"<option>IMLOG2 (inumber) </option>"+
-"<option>IMPOWER (inumber, number) </option>"+
-"<option>IMPRODUCT () </option>"+
-"<option>IMREAL (inumber) </option>"+
-"<option>IMSEC (inumber) </option>"+
-"<option>IMSECH (inumber) </option>"+
-"<option>IMSIN (inumber) </option>"+
-"<option>IMSINH (inumber) </option>"+
-"<option>IMSQRT (inumber) </option>"+
-"<option>IMCSC (inumber) </option>"+
-"<option>IMCSCH (inumber) </option>"+
-"<option>IMSUB (inumber1, inumber2) </option>"+
-"<option>IMSUM () </option>"+
-"<option>IMTAN (inumber) </option>"+
-"<option>OCT2BIN (number, places) </option>"+
-"<option>OCT2DEC (number) </option>"+
-"<option>OCT2HEX (number, places) </option>"+
-"<option>ACCRINT (issue, first, settlement, rate, par, frequency, basis) </option>"+
-"<option>ACCRINTM null;</option>"+
-"<option>AMORDEGRC null;</option>"+
-"<option>AMORLINC null;</option>"+
-"<option>COUPDAYBS null;</option>"+
-"<option>COUPDAYS null;</option>"+
-"<option>COUPDAYSNC null;</option>"+
-"<option>COUPNCD null;</option>"+
-"<option>COUPNUM null;</option>"+
-"<option>COUPPCD null;</option>"+
-"<option>CUMIPMT (rate, periods, value, start, end, type) </option>"+
-"<option>CUMPRINC (rate, periods, value, start, end, type) </option>"+
-"<option>DB (cost, salvage, life, period, month) </option>"+
-"<option>DDB (cost, salvage, life, period, factor) </option>"+
-"<option>DISC null;</option>"+
-"<option>DOLLARDE (dollar, fraction) </option>"+
-"<option>DOLLARFR (dollar, fraction) </option>"+
-"<option>DURATION null;</option>"+
-"<option>EFFECT (rate, periods) </option>"+
-"<option>FV (rate, periods, payment, value, type) </option>"+
-"<option>FVSCHEDULE (principal, schedule) </option>"+
-"<option>INTRATE null;</option>"+
-"<option>IPMT (rate, period, periods, present, future, type) </option>"+
-"<option>IRR (values, guess) </option>"+
-"<option>ISPMT (rate, period, periods, value) </option>"+
-"<option>MDURATION null;</option>"+
-"<option>MIRR (values, finance_rate, reinvest_rate) </option>"+
-"<option>NOMINAL (rate, periods) </option>"+
-"<option>NPER (rate, payment, present, future, type) </option>"+
-"<option>NPV () </option>"+
-"<option>ODDFPRICE null;</option>"+
-"<option>ODDFYIELD null;</option>"+
-"<option>ODDLPRICE null;</option>"+
-"<option>ODDLYIELD null;</option>"+
-"<option>PDURATION (rate, present, future) </option>"+
-"<option>PMT (rate, periods, present, future, type) </option>"+
-"<option>PPMT (rate, period, periods, present, future, type) </option>"+
-"<option>PRICE null;</option>"+
-"<option>PRICEDISC null;</option>"+
-"<option>PRICEMAT null;</option>"+
-"<option>PV (rate, periods, payment, future, type) </option>"+
-"<option>RATE (periods, payment, present, future, type, guess) </option>"+
-"<option>RECEIVED null;</option>"+
-"<option>RRI (periods, present, future) </option>"+
-"<option>SLN (cost, salvage, life) </option>"+
-"<option>SYD (cost, salvage, life, period) </option>"+
-"<option>TBILLEQ (settlement, maturity, discount) </option>"+
-"<option>TBILLPRICE (settlement, maturity, discount) </option>"+
-"<option>TBILLYIELD (settlement, maturity, price) </option>"+
-"<option>VDB null;</option>"+
-"<option>XIRR (values, dates, guess) </option>"+
-"<option>XNPV (rate, values, dates) </option>"+
-"<option>YIELD null;</option>"+
-"<option>YIELDDISC null;</option>"+
-"<option>YIELDMAT null;</option>"+
-"<option>CELL null;</option>"+
-"<option>ERROR ;</option>"+
-"<option>ERROR.TYPE (error_val) </option>"+
-"<option>INFO null;</option>"+
-"<option>ISBLANK (value) </option>"+
-"<option>ISBINARY (number) </option>"+
-"<option>ISERR (value) </option>"+
-"<option>ISERROR (value) </option>"+
-"<option>ISEVEN (number) </option>"+
-"<option>ISFORMULA null;</option>"+
-"<option>ISLOGICAL (value) </option>"+
-"<option>ISNA (value) </option>"+
-"<option>ISNONTEXT (value) </option>"+
-"<option>ISNUMBER (value) </option>"+
-"<option>ISODD (number) </option>"+
-"<option>ISREF null;</option>"+
-"<option>ISTEXT (value) </option>"+
-"<option>N (value) </option>"+
-"<option>NA () </option>"+
-"<option>SHEET null;</option>"+
-"<option>SHEETS null;</option>"+
-"<option>TYPE (value) </option>"+
-"<option>AND () </option>"+
-"<option>CHOOSE () </option>"+
-"<option>FALSE () </option>"+
-"<option>IF (test, then_value, otherwise_value) </option>"+
-"<option>IFERROR (value, valueIfError) </option>"+
-"<option>IFNA (value, value_if_na) </option>"+
-"<option>NOT (logical) </option>"+
-"<option>OR () </option>"+
-"<option>TRUE () </option>"+
-"<option>XOR () </option>"+
-"<option>SWITCH () </option>"+
-"<option>ABS (number) </option>"+
-"<option>ACOS (number) </option>"+
-"<option>ACOSH (number) </option>"+
-"<option>ACOT (number) </option>"+
-"<option>ACOTH (number) </option>"+
-"<option>AGGREGATE null</option>"+
-"<option>ARABIC (text) </option>"+
-"<option>ASIN (number) </option>"+
-"<option>ASINH (number) </option>"+
-"<option>ATAN (number) </option>"+
-"<option>ATAN2 (number_x, number_y) </option>"+
-"<option>ATANH (number) </option>"+
-"<option>BASE (number, radix, min_length) </option>"+
-"<option>CEILING (number, significance, mode) </option>"+
-"<option>CEILING.MATH CEILING;</option>"+
-"<option>CEILING.PRECISE CEILING;</option>"+
-"<option>COMBIN (number, number_chosen) </option>"+
-"<option>COMBINA (number, number_chosen) </option>"+
-"<option>COS (number) </option>"+
-"<option>COSH (number) </option>"+
-"<option>COT (number) </option>"+
-"<option>COTH (number) </option>"+
-"<option>CSC (number) </option>"+
-"<option>CSCH (number) </option>"+
-"<option>DECIMAL (number, radix) </option>"+
-"<option>DEGREES (number) </option>"+
-"<option>EVEN (number) </option>"+
-"<option>EXP Math.exp;</option>"+
-"<option>FACT (number) </option>"+
-"<option>FACTDOUBLE (number) </option>"+
-"<option>FLOOR (number, significance, mode) </option>"+
-"<option>FLOOR.MATH FLOOR;</option>"+
-"<option>GCD null;</option>"+
-"<option>INT (number) </option>"+
-"<option>LCM () </option>"+
-"<option>LN (number) </option>"+
-"<option>LOG (number, base) </option>"+
-"<option>LOG10 (number) </option>"+
-"<option>MDETERM null;</option>"+
-"<option>MINVERSE null;</option>"+
-"<option>MMULT null;</option>"+
-"<option>MOD (dividend, divisor) </option>"+
-"<option>MROUND (number, multiple) </option>"+
-"<option>MULTINOMIAL () </option>"+
-"<option>MUNIT null;</option>"+
-"<option>ODD (number) </option>"+
-"<option>PI () </option>"+
-"<option>POWER (number, power) </option>"+
-"<option>PRODUCT () </option>"+
-"<option>QUOTIENT (numerator, denominator) </option>"+
-"<option>RADIANS (number) </option>"+
-"<option>RAND () </option>"+
-"<option>RANDBETWEEN (bottom, top) </option>"+
-"<option>ROMAN null;</option>"+
-"<option>ROUND (number, digits) </option>"+
-"<option>ROUNDDOWN (number, digits) </option>"+
-"<option>ROUNDUP (number, digits) </option>"+
-"<option>SEC (number) </option>"+
-"<option>SECH (number) </option>"+
-"<option>SERIESSUM (x, n, m, coefficients) </option>"+
-"<option>SIGN (number) </option>"+
-"<option>SIN (number) </option>"+
-"<option>SINH (number) </option>"+
-"<option>SQRT (number) </option>"+
-"<option>SQRTPI (number) </option>"+
-"<option>SUBTOTAL null;</option>"+
-"<option>ADD (num1, num2) </option>"+
-"<option>MINUS (num1, num2) </option>"+
-"<option>DIVIDE (dividend, divisor) </option>"+
-"<option>MULTIPLY (factor1, factor2) </option>"+
-"<option>GTE (num1, num2) </option>"+
-"<option>LT (num1, num2) </option>"+
-"<option>LTE (num1, num2) </option>"+
-"<option>EQ (value1, value2) </option>"+
-"<option>NE (value1, value2) </option>"+
-"<option>POW (base, exponent) </option>"+
-"<option>SUM () </option>"+
-"<option>SUMIF (range, criteria) </option>"+
-"<option>SUMIFS () </option>"+
-"<option>SUMPRODUCT null;</option>"+
-"<option>SUMSQ () </option>"+
-"<option>SUMX2MY2 (array_x, array_y) </option>"+
-"<option>SUMX2PY2 (array_x, array_y) </option>"+
-"<option>SUMXMY2 (array_x, array_y) </option>"+
-"<option>TAN (number) </option>"+
-"<option>TANH (number) </option>"+
-"<option>TRUNC (number, digits) </option>"+
-"<option>UNIQUE () </option>"+
-"<option>FLATTEN utils.flatten;</option>"+
-"<option>ARGS2ARRAY () </option>"+
-"<option>REFERENCE (context, reference) </option>"+
-"<option>JOIN (array, separator) </option>"+
-"<option>NUMBERS () </option>"+
-"<option>NUMERAL null;</option>"+
-"<option>ASC null;</option>"+
-"<option>BAHTTEXT null;</option>"+
-"<option>CHAR (number) </option>"+
-"<option>CLEAN (text) </option>"+
-"<option>CODE (text) </option>"+
-"<option>CONCATENATE () </option>"+
-"<option>DBCS null;</option>"+
-"<option>DOLLAR null;</option>"+
-"<option>EXACT (text1, text2) </option>"+
-"<option>FIND (find_text, within_text, position) </option>"+
-"<option>FIXED null;</option>"+
-"<option>HTML2TEXT (value) </option>"+
-"<option>LEFT (text, number) </option>"+
-"<option>LEN (text) </option>"+
-"<option>LOWER (text) </option>"+
-"<option>MID (text, start, number) </option>"+
-"<option>NUMBERVALUE null;</option>"+
-"<option>PRONETIC null;</option>"+
-"<option>PROPER (text) </option>"+
-"<option>REGEXEXTRACT (text, regular_expression) </option>"+
-"<option>REGEXMATCH (text, regular_expression, full) </option>"+
-"<option>REGEXREPLACE (text, regular_expression, replacement) </option>"+
-"<option>REPLACE (text, position, length, new_text) </option>"+
-"<option>REPT (text, number) </option>"+
-"<option>RIGHT (text, number) </option>"+
-"<option>SEARCH (find_text, within_text, position) </option>"+
-"<option>SPLIT (text, separator) </option>"+
-"<option>SUBSTITUTE (text, old_text, new_text, occurrence) </option>"+
-"<option>T (value) </option>"+
-"<option>TEXT null;</option>"+
-"<option>TRIM (text) </option>"+
-"<option>UNICHAR CHAR;</option>"+
-"<option>UNICODE CODE;</option>"+
-"<option>UPPER (text) </option>"+
-"<option>VALUE null;</option>"+
-"<option>AVEDEV null;</option>"+
-"<option>AVERAGE () </option>"+
-"<option>AVERAGEA () </option>"+
-"<option>AVERAGEIF (range, criteria, average_range) </option>"+
-"<option>AVERAGEIFS null;</option>"+
-"<option>COUNT () </option>"+
-"<option>COUNTA () </option>"+
-"<option>COUNTIN (range, value) </option>"+
-"<option>COUNTBLANK () </option>"+
-"<option>COUNTIF (range, criteria) </option>"+
-"<option>COUNTIFS () </option>"+
-"<option>COUNTUNIQUE () </option>"+
-"<option>FISHER (x) </option>"+
-"<option>FISHERINV (y) </option>"+
-"<option>FREQUENCY (data, bins) </option>"+
-"<option>LARGE (range, k) </option>"+
-"<option>MAX () </option>"+
-"<option>MAXA () </option>"+
-"<option>MIN () </option>"+
-"<option>MINA () </option>"+
-"<option>MODE ;</option>"+
-"<option>MODE.MULT () </option>"+
-"<option>MODE.SNGL () </option>"+
-"<option>PERCENTILE ;</option>"+
-"<option>PERCENTILE.EXC (array, k) </option>"+
-"<option>PERCENTILE.INC (array, k) </option>"+
-"<option>PERCENTRANK ;</option>"+
-"<option>PERCENTRANK.EXC (array, x, significance) </option>"+
-"<option>PERCENTRANK.INC (array, x, significance) </option>"+
-"<option>PERMUT (number, number_chosen) </option>"+
-"<option>PERMUTATIONA (number, number_chosen) </option>"+
-"<option>PHI (x) </option>"+
-"<option>PROB (range, probability, lower, upper) </option>"+
-"<option>QUARTILE ;</option>"+
-"<option>QUARTILE.EXC (range, quart) </option>"+
-"<option>QUARTILE.INC (range, quart) </option>"+
-"<option>RANK ;</option>"+
-"<option>RANK.AVG (number, range, order) </option>"+
-"<option>RANK.EQ (number, range, order) </option>"+
-"<option>RSQ (data_x, data_y) // no need to flatten here, PEARSON will take care of that</option>"+
-"<option>SMALL (range, k) </option>"+
-"<option>STANDARDIZE (x, mean, sd) </option>"+
-"<option>STDEV ;</option>"+
-"<option>STDEV.P () </option>"+
-"<option>STDEV.S () </option>"+
-"<option>STDEVA () </option>"+
-"<option>STDEVPA () </option>"+
-"<option>VAR ;</option>"+
-"<option>VAR.P () </option>"+
-"<option>VAR.S () </option>"+
-"<option>VARA () </option>"+
-"<option>VARPA () </option>"+
-"<option>WEIBULL ;</option>"+
-"<option>WEIBULL.DIST (x, alpha, beta, cumulative) </option>"+
-"<option>Z ;</option>"+
-"<option>Z.TEST (range, x, sd) </option>"+
-"<option>PROGRESS (p, c) </option>"+
-"<option>RATING (v) </option>";
+      "<option>DATEVALUE (date_) </option>"+
+      "<option>DAY (serial_number) </option>"+
+      "<option>DAYS (end_date, start_date) </option>"+
+      "<option>DAYS360 (start_date, end_date, method) </option>"+
+      "<option>EDATE (start_date, months) </option>"+
+      "<option>EOMONTH (start_date, months) </option>"+
+      "<option>HOUR (serial_number) </option>"+
+      "<option>INTERVAL (second) </option>"+
+      "<option>ISOWEEKNUM (date) </option>"+
+      "<option>MINUTE (serial_number) </option>"+
+      "<option>MONTH (serial_number) </option>"+
+      "<option>NETWORKDAYS (start_date, end_date, holidays) </option>"+
+      "<option>NETWORKDAYS.INTL (start_date, end_date, weekend, holidays) </option>"+
+      "<option>NOW () </option>"+
+      "<option>SECOND (serial_number) </option>"+
+      "<option>TIME (hour, minute, second) </option>"+
+      "<option>TIMEVALUE (time_text) </option>"+
+      "<option>TODAY () </option>"+
+      "<option>WEEKDAY (serial_number, return_type) </option>"+
+      "<option>WEEKNUM (serial_number, return_type) </option>"+
+      "<option>WORKDAY (start_date, days, holidays) </option>"+
+      "<option>WORKDAY.INTL (start_date, days, weekend, holidays) </option>"+
+      "<option>YEAR (serial_number) </option>"+
+      "<option>YEARFRAC (start_date, end_date, basis) </option>"+
+      "<option>FINDFIELD (database, title) </option>"+
+      "<option>DAVERAGE (database, field, criteria) </option>"+
+      "<option>DCOUNT (database, field, criteria) </option>"+
+      "<option>DCOUNTA (database, field, criteria) </option>"+
+      "<option>DGET (database, field, criteria) </option>"+
+      "<option>DMAX (database, field, criteria) </option>"+
+      "<option>DMIN (database, field, criteria) </option>"+
+      "<option>DPRODUCT (database, field, criteria) </option>"+
+      "<option>DSTDEV (database, field, criteria) </option>"+
+      "<option>DSTDEVP (database, field, criteria) </option>"+
+      "<option>DSUM (database, field, criteria) </option>"+
+      "<option>DVAR (database, field, criteria) </option>"+
+      "<option>DVARP (database, field, criteria) </option>"+
+      "<option>MATCH (lookupValue, lookupArray, matchType) </option>"+
+      "<option>BESSELI (x, n) </option>"+
+      "<option>BESSELJ (x, n) </option>"+
+      "<option>BESSELK (x, n) </option>"+
+      "<option>BESSELY (x, n) </option>"+
+      "<option>BIN2DEC (number) </option>"+
+      "<option>BIN2HEX (number, places) </option>"+
+      "<option>BIN2OCT (number, places) </option>"+
+      "<option>BITAND (number1, number2) </option>"+
+      "<option>BITLSHIFT (number, shift) </option>"+
+      "<option>BITOR (number1, number2) </option>"+
+      "<option>BITRSHIFT (number, shift) </option>"+
+      "<option>BITXOR (number1, number2) </option>"+
+      "<option>COMPLEX (real, imaginary, suffix) </option>"+
+      "<option>CONVERT (number, from_unit, to_unit) </option>"+
+      "<option>DEC2BIN (number, places) </option>"+
+      "<option>DEC2HEX (number, places) </option>"+
+      "<option>DEC2OCT (number, places) </option>"+
+      "<option>DELTA (number1, number2) </option>"+
+      "<option>ERF (lower_bound, upper_bound) </option>"+
+      "<option>ERF.PRECISE () </option>"+
+      "<option>ERFC (x) </option>"+
+      "<option>ERFC.PRECISE () </option>"+
+      "<option>GESTEP (number, step) </option>"+
+      "<option>HEX2BIN (number, places) </option>"+
+      "<option>HEX2DEC (number) </option>"+
+      "<option>HEX2OCT (number, places) </option>"+
+      "<option>IMABS (inumber) </option>"+
+      "<option>IMAGINARY (inumber) </option>"+
+      "<option>IMARGUMENT (inumber) </option>"+
+      "<option>IMCONJUGATE (inumber) </option>"+
+      "<option>IMCOS (inumber) </option>"+
+      "<option>IMCOSH (inumber) </option>"+
+      "<option>IMCOT (inumber) </option>"+
+      "<option>IMDIV (inumber1, inumber2) </option>"+
+      "<option>IMEXP (inumber) </option>"+
+      "<option>IMLN (inumber) </option>"+
+      "<option>IMLOG10 (inumber) </option>"+
+      "<option>IMLOG2 (inumber) </option>"+
+      "<option>IMPOWER (inumber, number) </option>"+
+      "<option>IMPRODUCT () </option>"+
+      "<option>IMREAL (inumber) </option>"+
+      "<option>IMSEC (inumber) </option>"+
+      "<option>IMSECH (inumber) </option>"+
+      "<option>IMSIN (inumber) </option>"+
+      "<option>IMSINH (inumber) </option>"+
+      "<option>IMSQRT (inumber) </option>"+
+      "<option>IMCSC (inumber) </option>"+
+      "<option>IMCSCH (inumber) </option>"+
+      "<option>IMSUB (inumber1, inumber2) </option>"+
+      "<option>IMSUM () </option>"+
+      "<option>IMTAN (inumber) </option>"+
+      "<option>OCT2BIN (number, places) </option>"+
+      "<option>OCT2DEC (number) </option>"+
+      "<option>OCT2HEX (number, places) </option>"+
+      "<option>ACCRINT (issue, first, settlement, rate, par, frequency, basis) </option>"+
+      "<option>ACCRINTM null;</option>"+
+      "<option>AMORDEGRC null;</option>"+
+      "<option>AMORLINC null;</option>"+
+      "<option>COUPDAYBS null;</option>"+
+      "<option>COUPDAYS null;</option>"+
+      "<option>COUPDAYSNC null;</option>"+
+      "<option>COUPNCD null;</option>"+
+      "<option>COUPNUM null;</option>"+
+      "<option>COUPPCD null;</option>"+
+      "<option>CUMIPMT (rate, periods, value, start, end, type) </option>"+
+      "<option>CUMPRINC (rate, periods, value, start, end, type) </option>"+
+      "<option>DB (cost, salvage, life, period, month) </option>"+
+      "<option>DDB (cost, salvage, life, period, factor) </option>"+
+      "<option>DISC null;</option>"+
+      "<option>DOLLARDE (dollar, fraction) </option>"+
+      "<option>DOLLARFR (dollar, fraction) </option>"+
+      "<option>DURATION null;</option>"+
+      "<option>EFFECT (rate, periods) </option>"+
+      "<option>FV (rate, periods, payment, value, type) </option>"+
+      "<option>FVSCHEDULE (principal, schedule) </option>"+
+      "<option>INTRATE null;</option>"+
+      "<option>IPMT (rate, period, periods, present, future, type) </option>"+
+      "<option>IRR (values, guess) </option>"+
+      "<option>ISPMT (rate, period, periods, value) </option>"+
+      "<option>MDURATION null;</option>"+
+      "<option>MIRR (values, finance_rate, reinvest_rate) </option>"+
+      "<option>NOMINAL (rate, periods) </option>"+
+      "<option>NPER (rate, payment, present, future, type) </option>"+
+      "<option>NPV () </option>"+
+      "<option>ODDFPRICE null;</option>"+
+      "<option>ODDFYIELD null;</option>"+
+      "<option>ODDLPRICE null;</option>"+
+      "<option>ODDLYIELD null;</option>"+
+      "<option>PDURATION (rate, present, future) </option>"+
+      "<option>PMT (rate, periods, present, future, type) </option>"+
+      "<option>PPMT (rate, period, periods, present, future, type) </option>"+
+      "<option>PRICE null;</option>"+
+      "<option>PRICEDISC null;</option>"+
+      "<option>PRICEMAT null;</option>"+
+      "<option>PV (rate, periods, payment, future, type) </option>"+
+      "<option>RATE (periods, payment, present, future, type, guess) </option>"+
+      "<option>RECEIVED null;</option>"+
+      "<option>RRI (periods, present, future) </option>"+
+      "<option>SLN (cost, salvage, life) </option>"+
+      "<option>SYD (cost, salvage, life, period) </option>"+
+      "<option>TBILLEQ (settlement, maturity, discount) </option>"+
+      "<option>TBILLPRICE (settlement, maturity, discount) </option>"+
+      "<option>TBILLYIELD (settlement, maturity, price) </option>"+
+      "<option>VDB null;</option>"+
+      "<option>XIRR (values, dates, guess) </option>"+
+      "<option>XNPV (rate, values, dates) </option>"+
+      "<option>YIELD null;</option>"+
+      "<option>YIELDDISC null;</option>"+
+      "<option>YIELDMAT null;</option>"+
+      "<option>CELL null;</option>"+
+      "<option>ERROR ;</option>"+
+      "<option>ERROR.TYPE (error_val) </option>"+
+      "<option>INFO null;</option>"+
+      "<option>ISBLANK (value) </option>"+
+      "<option>ISBINARY (number) </option>"+
+      "<option>ISERR (value) </option>"+
+      "<option>ISERROR (value) </option>"+
+      "<option>ISEVEN (number) </option>"+
+      "<option>ISFORMULA null;</option>"+
+      "<option>ISLOGICAL (value) </option>"+
+      "<option>ISNA (value) </option>"+
+      "<option>ISNONTEXT (value) </option>"+
+      "<option>ISNUMBER (value) </option>"+
+      "<option>ISODD (number) </option>"+
+      "<option>ISREF null;</option>"+
+      "<option>ISTEXT (value) </option>"+
+      "<option>N (value) </option>"+
+      "<option>NA () </option>"+
+      "<option>SHEET null;</option>"+
+      "<option>SHEETS null;</option>"+
+      "<option>TYPE (value) </option>"+
+      "<option>AND () </option>"+
+      "<option>CHOOSE () </option>"+
+      "<option>FALSE () </option>"+
+      "<option>IF (test, then_value, otherwise_value) </option>"+
+      "<option>IFERROR (value, valueIfError) </option>"+
+      "<option>IFNA (value, value_if_na) </option>"+
+      "<option>NOT (logical) </option>"+
+      "<option>OR () </option>"+
+      "<option>TRUE () </option>"+
+      "<option>XOR () </option>"+
+      "<option>SWITCH () </option>"+
+      "<option>ABS (number) </option>"+
+      "<option>ACOS (number) </option>"+
+      "<option>ACOSH (number) </option>"+
+      "<option>ACOT (number) </option>"+
+      "<option>ACOTH (number) </option>"+
+      "<option>AGGREGATE null</option>"+
+      "<option>ARABIC (text) </option>"+
+      "<option>ASIN (number) </option>"+
+      "<option>ASINH (number) </option>"+
+      "<option>ATAN (number) </option>"+
+      "<option>ATAN2 (number_x, number_y) </option>"+
+      "<option>ATANH (number) </option>"+
+      "<option>BASE (number, radix, min_length) </option>"+
+      "<option>CEILING (number, significance, mode) </option>"+
+      "<option>CEILING.MATH CEILING;</option>"+
+      "<option>CEILING.PRECISE CEILING;</option>"+
+      "<option>COMBIN (number, number_chosen) </option>"+
+      "<option>COMBINA (number, number_chosen) </option>"+
+      "<option>COS (number) </option>"+
+      "<option>COSH (number) </option>"+
+      "<option>COT (number) </option>"+
+      "<option>COTH (number) </option>"+
+      "<option>CSC (number) </option>"+
+      "<option>CSCH (number) </option>"+
+      "<option>DECIMAL (number, radix) </option>"+
+      "<option>DEGREES (number) </option>"+
+      "<option>EVEN (number) </option>"+
+      "<option>EXP Math.exp;</option>"+
+      "<option>FACT (number) </option>"+
+      "<option>FACTDOUBLE (number) </option>"+
+      "<option>FLOOR (number, significance, mode) </option>"+
+      "<option>FLOOR.MATH FLOOR;</option>"+
+      "<option>GCD null;</option>"+
+      "<option>INT (number) </option>"+
+      "<option>LCM () </option>"+
+      "<option>LN (number) </option>"+
+      "<option>LOG (number, base) </option>"+
+      "<option>LOG10 (number) </option>"+
+      "<option>MDETERM null;</option>"+
+      "<option>MINVERSE null;</option>"+
+      "<option>MMULT null;</option>"+
+      "<option>MOD (dividend, divisor) </option>"+
+      "<option>MROUND (number, multiple) </option>"+
+      "<option>MULTINOMIAL () </option>"+
+      "<option>MUNIT null;</option>"+
+      "<option>ODD (number) </option>"+
+      "<option>PI () </option>"+
+      "<option>POWER (number, power) </option>"+
+      "<option>PRODUCT () </option>"+
+      "<option>QUOTIENT (numerator, denominator) </option>"+
+      "<option>RADIANS (number) </option>"+
+      "<option>RAND () </option>"+
+      "<option>RANDBETWEEN (bottom, top) </option>"+
+      "<option>ROMAN null;</option>"+
+      "<option>ROUND (number, digits) </option>"+
+      "<option>ROUNDDOWN (number, digits) </option>"+
+      "<option>ROUNDUP (number, digits) </option>"+
+      "<option>SEC (number) </option>"+
+      "<option>SECH (number) </option>"+
+      "<option>SERIESSUM (x, n, m, coefficients) </option>"+
+      "<option>SIGN (number) </option>"+
+      "<option>SIN (number) </option>"+
+      "<option>SINH (number) </option>"+
+      "<option>SQRT (number) </option>"+
+      "<option>SQRTPI (number) </option>"+
+      "<option>SUBTOTAL null;</option>"+
+      "<option>ADD (num1, num2) </option>"+
+      "<option>MINUS (num1, num2) </option>"+
+      "<option>DIVIDE (dividend, divisor) </option>"+
+      "<option>MULTIPLY (factor1, factor2) </option>"+
+      "<option>GTE (num1, num2) </option>"+
+      "<option>LT (num1, num2) </option>"+
+      "<option>LTE (num1, num2) </option>"+
+      "<option>EQ (value1, value2) </option>"+
+      "<option>NE (value1, value2) </option>"+
+      "<option>POW (base, exponent) </option>"+
+      "<option>SUM () </option>"+
+      "<option>SUMIF (range, criteria) </option>"+
+      "<option>SUMIFS () </option>"+
+      "<option>SUMPRODUCT null;</option>"+
+      "<option>SUMSQ () </option>"+
+      "<option>SUMX2MY2 (array_x, array_y) </option>"+
+      "<option>SUMX2PY2 (array_x, array_y) </option>"+
+      "<option>SUMXMY2 (array_x, array_y) </option>"+
+      "<option>TAN (number) </option>"+
+      "<option>TANH (number) </option>"+
+      "<option>TRUNC (number, digits) </option>"+
+      "<option>UNIQUE () </option>"+
+      "<option>FLATTEN utils.flatten;</option>"+
+      "<option>ARGS2ARRAY () </option>"+
+      "<option>REFERENCE (context, reference) </option>"+
+      "<option>JOIN (array, separator) </option>"+
+      "<option>NUMBERS () </option>"+
+      "<option>NUMERAL null;</option>"+
+      "<option>ASC null;</option>"+
+      "<option>BAHTTEXT null;</option>"+
+      "<option>CHAR (number) </option>"+
+      "<option>CLEAN (text) </option>"+
+      "<option>CODE (text) </option>"+
+      "<option>CONCATENATE () </option>"+
+      "<option>DBCS null;</option>"+
+      "<option>DOLLAR null;</option>"+
+      "<option>EXACT (text1, text2) </option>"+
+      "<option>FIND (find_text, within_text, position) </option>"+
+      "<option>FIXED null;</option>"+
+      "<option>HTML2TEXT (value) </option>"+
+      "<option>LEFT (text, number) </option>"+
+      "<option>LEN (text) </option>"+
+      "<option>LOWER (text) </option>"+
+      "<option>MID (text, start, number) </option>"+
+      "<option>NUMBERVALUE null;</option>"+
+      "<option>PRONETIC null;</option>"+
+      "<option>PROPER (text) </option>"+
+      "<option>REGEXEXTRACT (text, regular_expression) </option>"+
+      "<option>REGEXMATCH (text, regular_expression, full) </option>"+
+      "<option>REGEXREPLACE (text, regular_expression, replacement) </option>"+
+      "<option>REPLACE (text, position, length, new_text) </option>"+
+      "<option>REPT (text, number) </option>"+
+      "<option>RIGHT (text, number) </option>"+
+      "<option>SEARCH (find_text, within_text, position) </option>"+
+      "<option>SPLIT (text, separator) </option>"+
+      "<option>SUBSTITUTE (text, old_text, new_text, occurrence) </option>"+
+      "<option>T (value) </option>"+
+      "<option>TEXT null;</option>"+
+      "<option>TRIM (text) </option>"+
+      "<option>UNICHAR CHAR;</option>"+
+      "<option>UNICODE CODE;</option>"+
+      "<option>UPPER (text) </option>"+
+      "<option>VALUE null;</option>"+
+      "<option>AVEDEV null;</option>"+
+      "<option>AVERAGE () </option>"+
+      "<option>AVERAGEA () </option>"+
+      "<option>AVERAGEIF (range, criteria, average_range) </option>"+
+      "<option>AVERAGEIFS null;</option>"+
+      "<option>COUNT () </option>"+
+      "<option>COUNTA () </option>"+
+      "<option>COUNTIN (range, value) </option>"+
+      "<option>COUNTBLANK () </option>"+
+      "<option>COUNTIF (range, criteria) </option>"+
+      "<option>COUNTIFS () </option>"+
+      "<option>COUNTUNIQUE () </option>"+
+      "<option>FISHER (x) </option>"+
+      "<option>FISHERINV (y) </option>"+
+      "<option>FREQUENCY (data, bins) </option>"+
+      "<option>LARGE (range, k) </option>"+
+      "<option>MAX () </option>"+
+      "<option>MAXA () </option>"+
+      "<option>MIN () </option>"+
+      "<option>MINA () </option>"+
+      "<option>MODE ;</option>"+
+      "<option>MODE.MULT () </option>"+
+      "<option>MODE.SNGL () </option>"+
+      "<option>PERCENTILE ;</option>"+
+      "<option>PERCENTILE.EXC (array, k) </option>"+
+      "<option>PERCENTILE.INC (array, k) </option>"+
+      "<option>PERCENTRANK ;</option>"+
+      "<option>PERCENTRANK.EXC (array, x, significance) </option>"+
+      "<option>PERCENTRANK.INC (array, x, significance) </option>"+
+      "<option>PERMUT (number, number_chosen) </option>"+
+      "<option>PERMUTATIONA (number, number_chosen) </option>"+
+      "<option>PHI (x) </option>"+
+      "<option>PROB (range, probability, lower, upper) </option>"+
+      "<option>QUARTILE ;</option>"+
+      "<option>QUARTILE.EXC (range, quart) </option>"+
+      "<option>QUARTILE.INC (range, quart) </option>"+
+      "<option>RANK ;</option>"+
+      "<option>RANK.AVG (number, range, order) </option>"+
+      "<option>RANK.EQ (number, range, order) </option>"+
+      "<option>RSQ (data_x, data_y) // no need to flatten here, PEARSON will take care of that</option>"+
+      "<option>SMALL (range, k) </option>"+
+      "<option>STANDARDIZE (x, mean, sd) </option>"+
+      "<option>STDEV ;</option>"+
+      "<option>STDEV.P () </option>"+
+      "<option>STDEV.S () </option>"+
+      "<option>STDEVA () </option>"+
+      "<option>STDEVPA () </option>"+
+      "<option>VAR ;</option>"+
+      "<option>VAR.P () </option>"+
+      "<option>VAR.S () </option>"+
+      "<option>VARA () </option>"+
+      "<option>VARPA () </option>"+
+      "<option>WEIBULL ;</option>"+
+      "<option>WEIBULL.DIST (x, alpha, beta, cumulative) </option>"+
+      "<option>Z ;</option>"+
+      "<option>Z.TEST (range, x, sd) </option>"+
+      "<option>PROGRESS (p, c) </option>"+
+      "<option>RATING (v) </option>";
 
 
       </script>
