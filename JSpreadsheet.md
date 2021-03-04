@@ -1,5 +1,26 @@
 # JSpreadsheet or JExcel
 
+Add
+
+simplest
+
+    x = jexcel(document.getElementById( '<DIV_ID_USED_FOR_SPREADSHEET>'),{ minDimensions:[10,20]})
+
+
+with on change and alert of cell ref  
+
+    x = jexcel(
+             document.getElementById( '<DIV_ID_USED_FOR_SPREADSHEET>'),
+             { minDimensions:[10,20],
+               onchange: function(instance) {
+                 alert(jexcel.current.highlighted[0].cellIndex+":"+jexcel.current.highlighted[0].parentElement.rowIndex);
+               }
+             })
+
+Remove
+
+    jexcel(document.getElementById( '<DIV ID USED FOR SPREADSHEET>')).destroy()  
+
 Example  
 
 Require Material Icons link for Toolbar or Self Host.  
