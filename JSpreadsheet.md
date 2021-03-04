@@ -13,7 +13,7 @@ Includes examples of
 * Conditional Formating  
 * Additional Styles  
 
-Code      
+Code (NB add ",stripHTML: false" to column definition to use special formulas)      
     
     <html>
       <head>
