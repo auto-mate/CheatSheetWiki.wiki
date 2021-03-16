@@ -5,6 +5,7 @@
 [Bookmarklet POST TESTER](#bookmarklet-post-tester)  
 [Cast](#parseInt)  
 [Centring Example](#centring-example)  
+[Class](#class)  
 [Clipboard](#clipboard)  
 [Concatanate](#Concatanate)  
 [Convert](#parseInt)  
@@ -541,3 +542,36 @@ parseInt("<string>") and parseFloat("<string>") convert string to value.
     link.download = 'download.txt';
     link.href = window.URL.createObjectURL(blob);
     link.click();
+
+
+## Class 
+
+    //Make Class Template
+
+    class ah1  {    
+
+        constructor(x,y) {
+            this.x = x;
+            this.y = x;
+        }
+
+        a() {return "this.x = " + this.x;}
+        b() {return "this.y = " + this.y;}
+        c(newData) {return "newData = " + newData;}
+    
+    }
+
+    //Create instance as n
+    n = new ah1("aaa","bbb");
+ 
+    // execute function a of our instance to return "this.x = aaa" to variable out1
+    out1 = n.a();
+    // this.x = aaa
+
+    // execute function b of our instance to return per below to variable out2
+    out2 = n.b();
+    // this.y = bbb
+
+    // execute function c of our instance to return per below to variable out3
+    out3 = n.c("somedata");
+    // newData = somedata
