@@ -6,6 +6,7 @@
 [Cast](#parseInt)  
 [Centring Example](#centring-example)  
 [Class](#class)  
+[Class Extend](#class-extend)  
 [Clipboard](#clipboard)  
 [Concatanate](#Concatanate)  
 [Convert](#parseInt)  
@@ -575,3 +576,35 @@ parseInt("<string>") and parseFloat("<string>") convert string to value.
     // execute function c of our instance to return per below to variable out3
     out3 = n.c("somedata");
     // newData = somedata
+
+
+## Class Extend  
+
+
+    // EXTENDING CLASSES
+    // Keywords **** extends and **** super()
+
+
+    class sandwich {
+      constructor(bread) {
+        this.bread = bread;
+      }
+      breadType() {
+        return 'Use ' + this.bread + ' bread';
+      }
+    }
+
+
+
+    class filling extends sandwich { // ****
+      constructor(bread, filling) {
+        super(bread);// **** Call parent constructor with brand as input into model
+        this.filling = filling;
+      }
+      description() {
+        return this.breadType() + ', with ' + this.filling;
+      }
+    }
+
+    let myButtie = new filling("brown", "tuna");
+    console.log(myButtie.description());
