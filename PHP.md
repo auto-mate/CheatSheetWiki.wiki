@@ -29,6 +29,7 @@
 [Switch](#switch)  
 [var_dump](#var_dump)  
 [Variables](#variables)  
+[Variable Variables](#variable-variables)  
 [Using Data From SQL Server](#using-data-from-sql-server)    
 [XML](#xml)
 
@@ -51,6 +52,13 @@ e.g. Checks for "https://someaddress.php?sFilter=SomeDataPassedToThePage" OR "ht
    
 ## Variables
 All Start with \$  
+
+
+## Variable Variables
+
+e.g to use a variable called $sqlP1 it can be called as follows where for example $i = 1
+
+    echo ${'sqlP'.$i};  
 
 ## Functions and Globals
 
