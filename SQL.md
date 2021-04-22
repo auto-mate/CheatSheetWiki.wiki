@@ -14,6 +14,7 @@
 * [CROSS APPLY](#cross-apply)
 * [CUBE](#cube)  
 * [Cursor Example](#cursor-example)
+* [Compare two tables](compare-two-tables)  
 * [CONVERT](#convert)
 * [DELETE](#delete)  
 * [DROP](#drop)  
@@ -980,6 +981,8 @@ Dynamic Form SQL Server
 
 ## TEMPORARY TABLES
 
+A user only temptable = #temptable a global is ##temptable 
+
 use #TableName
 Drop Manually or will drop on connection ended. NB double dot .. chooses default Schema.
 
@@ -1484,3 +1487,11 @@ look for dbi_dbccLastKnownGood for corruption info showing last good DBCC CHECKD
            'EXCEL 12.0 XML;Database=C:\....\SomeSpreadsheet.xlsx;',
            'SELECT * FROM [SomeSheetName$]'
         ) AS XLqry
+
+## Compare two tables  
+
+Show only records from table1 not also in table2  
+
+     SELECT * FROM table1
+     EXCEPT 
+     SELECT * FROM table2
