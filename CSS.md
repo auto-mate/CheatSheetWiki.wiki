@@ -7,6 +7,7 @@
 [Position](#position)  
 [Print Screen and media](#print-screen-and-media)  
 [Selectors](#selectors)  
+[Text](#text)  
 
 ## Elements
 
@@ -32,6 +33,8 @@ examples
 ## Box  
 
 Use _**box-sizing: border-box;**_ to stop box size changing with padding etc
+
+NB height as a % is the % of the width(!) of the containing element 
 
 Simple Box where the main Div is positioned absolutely and relative items inside move with the main box
 
@@ -162,3 +165,19 @@ Wrap all screen and media separately for completely different views
     <p>Hello</p>  
     </body>    
     </html>  
+
+
+## Text  
+
+positioning  
+
+use  
+text-align: (centre,left,right,justify)  
+vertical-align: (top,middle,bottom)  
+text-transform: (uppercase,lowercase,capitalize)  
+letter-spacing:   
+text-indent:  
+letter-spacing:  
+line-height  
+
+
