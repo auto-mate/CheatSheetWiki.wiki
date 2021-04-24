@@ -4,9 +4,11 @@
 [Center An Element](#center-an-element)  
 [Display](#display)  
 [Elements](#elements)  
+[Float](#float)  
 [Position](#position)  
 [Print Screen and media](#print-screen-and-media)  
 [Selectors](#selectors)  
+[Table](#table)  
 [Text](#text)  
 
 ## Elements
@@ -127,14 +129,19 @@ Pseudo
     absolute: position as required from 0,0 or rel to 0,0 of previous relative/absolute 
     relative: position from where it would have been
     fixed   : stays when scrolled 
+    sticky  : becomes fixed after scrolling to a given point
 
 ## Display
 
-    Inline - doesn't start a new row
-    Block - starts a new row
-    Inline-BLock - doesn't start a new row but can adjust height
+    Inline - doesn't start a new row  
+    Block - starts a new row  
+    Inline-BLock - doesn't start a new row but can adjust height and width, margin and padding  
 
 ## Center An Element  
+
+    use a width with margin:auto  
+
+    OR  
 
     transform: translate(50%, 50%);  
     right: 50%;  
@@ -179,5 +186,15 @@ letter-spacing:
 text-indent:  
 letter-spacing:  
 line-height  
+word-spacing: 
 
 
+## Table 
+
+simple table view, set border for table,th,td and border-collapse on the table 
+
+## Float  
+
+Use to wrap text around image
+Or divs to float next to rather than on top of each other  
+see clearfix hack for overflow issues
