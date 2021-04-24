@@ -31,6 +31,8 @@ examples
 
 ## Box  
 
+Use _**box-sizing: border-box;**_ to stop box size changing with padding etc
+
 Simple Box where the main Div is positioned absolutely and relative items inside move with the main box
 
     <div style="position:absolute;top:10px;left:10px;border:solid;width:150px;height:150px;">  
