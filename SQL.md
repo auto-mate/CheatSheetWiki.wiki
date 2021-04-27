@@ -66,6 +66,7 @@
 * [Running Totals](#running-totals)
 * [SELECT](#select)  
 * [SQLCMD](#sqlcmd)
+* [SYSTEM DATA](#system-data)  
 * [TEMPORARY TABLES](#temporary-tables)
 * [TRIGGERS](#triggers)
 * [Tuning](#tuning)
@@ -1495,3 +1496,24 @@ Show only records from table1 not also in table2
      SELECT * FROM table1
      EXCEPT 
      SELECT * FROM table2
+
+## SYSTEM DATA  
+
+e.g.  LIST ALL SQL SAVED IN DB
+
+    SELECT * FROM sys.all_sql_modules  
+
+e.g.  LIST ALL COLUMNS IN DB
+
+    SELECT * FROM sys.all_columns  
+
+e.g.  LIST ALL OBJECTS IN DB  
+
+    SELECT * FROM sys.all_objects  
+
+See  
+  sys.all_views  
+  sys.tables  
+  sys.procedures
+  
+
