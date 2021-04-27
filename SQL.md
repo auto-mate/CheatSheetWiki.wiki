@@ -1503,6 +1503,18 @@ e.g. JOB list
 
     SELECT * FROM msdb.dbo.sysjobs  
 
+and  Useful JOB info excluding POWER BI Jobs
+
+    SELECT name, description, last_run_date, command FROM msdb.dbo.sysjobs jb  
+    INNER JOIN msdb.dbo.sysjobsteps js  
+    ON  
+    jb.job_id = js.job_id  
+    where   
+    jb.description <> 'This job is owned by a report server process. Modifying this job could result in database incompatibilities. Use Report Manager or Management Studio to update this job.'  
+    AND subsystem='TSQL'  
+
+
+
 e.g.  LIST ALL SQL SAVED IN DB
 
     SELECT * FROM sys.all_sql_modules  
