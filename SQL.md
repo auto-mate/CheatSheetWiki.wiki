@@ -1499,6 +1499,10 @@ Show only records from table1 not also in table2
 
 ## SYSTEM DATA  
 
+e.g. JOB list  
+
+    SELECT * FROM msdb.dbo.sysjobs  
+
 e.g.  LIST ALL SQL SAVED IN DB
 
     SELECT * FROM sys.all_sql_modules  
