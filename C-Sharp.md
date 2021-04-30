@@ -3,6 +3,7 @@
 [Automation](#automation)  
 [Basic DLL](#basic-dll)  
 [Cast Convert](#cast-convert)  
+[Code As A Library](#code-as-a-library)  
 [Constants in a Class](#constants-in-a-class)  
 [CurlIsh](#curlish)  
 [Directory List Recursive](#directory-list-recursive)  
@@ -12,6 +13,7 @@
 [Forms From Form Project Debug Help](#forms-from-form-project-debug-help)  
 [Forms From Scratch](#forms-from-scratch)  
 [Image in picture box](#image-in-picture-box)  
+[Library Code](#code-as-a-library)  
 [Message Box](#message-box)  
 [Multiple Code Files](#multiple-code-files)  
 [Printing](#printing)  
@@ -996,3 +998,36 @@ Reading Command Output:
             this.imgLabel.ImageLocation = "<SOME IMAGE FILE LOCATION OK WITH PNG>";            
             this.imgLabel.Refresh();
 
+## Code As A Library  
+
+In the Menu select Project/Add Existing Item then add .cs file (will be copied to your project )
+
+
+Example of Library File ( Note PUBLIC statement for function )  
+
+    namespace HelloWorld  
+    {  
+        class Hello {          
+            public static void ConsoleOut()  
+            {  
+                System.Console.WriteLine("Hello World");  
+            }  
+        }  
+    }  
+
+
+Main Program:
+
+
+using System; // etc
+
+    namespace <WhateverYouWant>  
+    {  
+        class Program  
+        {  
+            static void Main(string[] args) {  
+                HelloWorld.Hello.ConsoleOut();  
+                Console.ReadKey();  
+            }  
+        }  
+    }  
