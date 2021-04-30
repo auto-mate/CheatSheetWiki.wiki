@@ -25,6 +25,7 @@
 [Text Box And Rich Text Box](#text-box-and-rich-text-box)  
 [WebClient](#webclient)  
 [WinApi](#winapi)
+[WMI WMIC](#wmi-wmic)  
 
 ## Basic DLL
 
@@ -1031,3 +1032,24 @@ using System; // etc
             }  
         }  
     }  
+
+
+## WMI WMIC  
+
+WMI PDF Available [here](https://docs.microsoft.com/en-us/windows/win32/opbuildpdf/wmisdk/toc.pdf?branch=live)
+
+           using System.Management; // May need to browse and add manually
+
+           ManagementObjectSearcher MOS = new ManagementObjectSearcher( "SELECT * FROM Win32_Process" );
+
+                // Loop Processes to find this process
+                foreach ( ManagementObject MO in MOS.Get() )
+                {
+                    //Check for this process and record Parent when found
+                    if ( MO["Name"].ToString() == "<NAME_OF_THIS_EXE>")
+                    {
+                        Parent = MO["ParentProcessId"].ToString();
+                    }
+                }
+
+
