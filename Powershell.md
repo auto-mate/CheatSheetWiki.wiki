@@ -894,11 +894,14 @@ Run constantly it works!
 
 ## Top 
 
+Basics  
+
     $path = <SOME FILE PATH>;  
     Get-Content $path -First 20;  
 
 
-    # example search files in a given location for date $from which contain "????" in the first 20 lines
+An example search files in a given location for date $from which contain "????" in the first 20 lines  
+
     $search = "????";
     $From = '2021-05-01' # 00:00
     $To   = '2021-05-02' # Before this
