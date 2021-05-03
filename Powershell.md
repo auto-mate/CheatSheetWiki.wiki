@@ -29,6 +29,7 @@
 * [Ping Port](#ping-port)  
 * [Reference](#general-reference)  
 * [Snippets ISE Only](#snippets-ise-only)  
+* [Top](#top)  
 * [User Input - Simple](#user-input---simple)  
 
 
@@ -888,4 +889,39 @@ Run constantly it works!
         }
 
 
+    }
+
+
+## Top 
+
+    $path = <SOME FILE PATH>;  
+    Get-Content $path -First 20;  
+
+
+    # example search files in a given location for date $from which contain "????" in the first 20 lines
+    $search = "????";
+    $From = '2021-05-01' # 00:00
+    $To   = '2021-05-02' # Before this
+
+    echo $search;
+
+    $downloads = Get-ChildItem 'C:\....'  -Name ;
+
+    foreach ( $file in $downloads ) {
+    
+        $path     = 'C:\.....\'+$file;
+        $pathInfo =  Get-Item  $path;
+
+        if ($pathInfo.LastWriteTime -GT $From -AND $pathInfo.LastWriteTime -LT $To) {
+
+        $content  =  Get-Content $path -First 20;
+    
+        $found = Select-String -InputObject $content -Pattern $search  ;
+
+        foreach ( $item in $found ) {
+            echo $pathInfo.LastWriteTime $path ;
+        }
+
+        }
+    
     }
