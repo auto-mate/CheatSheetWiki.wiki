@@ -25,6 +25,7 @@
 [Run Script That Belongs to a Frame](#run-existing-script)  
 [Scroll and Set Interval](#scroll-and-set-interval)  
 [Speech](#speech)  
+[XHTML](#xhtml)  
 
 ### Run Existing Script
 ### Run Javascript that exists in a named frame  
@@ -608,3 +609,39 @@ parseInt("<string>") and parseFloat("<string>") convert string to value.
 
     let myButtie = new filling("brown", "tuna");
     console.log(myButtie.description());
+
+## XHTML  
+
+Can use for debug as below...
+
+    function sendDataAH( address, postDataAmpSep ) {
+
+      //ADD var_dump($_POST); to top of php file to send back what it recieved if required
+
+
+      // EG  postDataAmpSep  = sendDataAH("../SOMEFILE.php" , "x[]=1&x[]=2&y[]=a&y[]=b&y[]=c") // SEND arrays
+      // EG  postDataAmpSep  = sendDataAH("../SOMEFILE.php" , "x=1&y=2")                       // SEND individual values
+      // EG  address         = "../SOMEFILE.php"
+
+      // Action on load
+      // ADD A DEBUG ELEMENT WITH id = "debug" to use the bloew
+      /*
+      xhttp.onreadystatechange = function() {
+        if (this.readyState == 4 && this.status == 200) {
+          document.getElementById("debug").innerHTML = this.responseText;
+        }
+      };
+      */
+
+      //Make New OBJ
+      xhttp = new XMLHttpRequest();
+
+      xhttp.open("POST", address, true); // true re async or not
+      // For Form
+      xhttp.setRequestHeader("Content-type", "application/x-www-form-urlencoded; charset=UTF-8");
+      // CAN BE USED FOR JSON ETC
+      //xhttp.setRequestHeader("Content-type", "application/json");
+      // Send with POST Data
+      xhttp.send( postDataAmpSep );
+
+    }
