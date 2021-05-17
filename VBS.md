@@ -442,3 +442,20 @@ Run as
     thisFolderParent1 = FSO.GetParentFolderName( thisFolder  )
     thisFolderParent2 = FSO.GetParentFolderName( thisFolderParent1  )
 
+
+## SQL Server 2012 Connection
+
+
+    Set cn = CreateObject( "ADODB.Connection" )
+
+    cn.Open "Provider=SQLNCLI11;Server=GGBWHD07;Database=WolvesReporting;Trusted_Connection=yes;"
+
+    Set rs= cn.Execute("select * from config")
+
+    Do While Not(rs.EOF)
+      WScript.Echo rs(1).Value
+      rs.MoveNext
+    Loop
+
+    rs.Close
+    cn.Close
