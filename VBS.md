@@ -17,6 +17,7 @@
 [Sleep Stop](#sleep-stop)
 [Sleep](#sleep)  
 [Split](#split)  
+[SQL Server 2012 Connection](#sql-server-2012-connection)  
 [Terminate Process](#terminate-process)  
 [Write To File](#write-to-file)  
 [Web Use In IE](#web-use-in-ie)  
