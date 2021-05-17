@@ -10,6 +10,7 @@
 [File Collection](#file-collection)  
 [File Exists Test](#file-exists-test)  
 [Includes](#includes)  
+[Path of Executing File](#path-of-executing-file)  
 [Read File All](#read-file-all)  
 [Read Text Lines](#read-text-lines)  
 [Shell](#shell)  
@@ -430,3 +431,14 @@ Run as
 
     cscript Example.wsf
     
+## Path of Executing File  
+
+    WScript.ScriptFullName
+
+    'Find Parent Folders with     
+
+    Set fso           = CreateObject( "Scripting.FileSystemObject" )
+    thisFolder        = FSO.GetParentFolderName( WScript.ScriptFullName  )
+    thisFolderParent1 = FSO.GetParentFolderName( thisFolder  )
+    thisFolderParent2 = FSO.GetParentFolderName( thisFolderParent1  )
+
