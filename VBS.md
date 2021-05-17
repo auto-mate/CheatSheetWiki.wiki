@@ -449,9 +449,9 @@ Run as
 
     Set cn = CreateObject( "ADODB.Connection" )
 
-    cn.Open "Provider=SQLNCLI11;Server=GGBWHD07;Database=WolvesReporting;Trusted_Connection=yes;"
+    cn.Open "Provider=SQLNCLI11;Server=<SERVER_NAME>;Database=<DATABASE_NAME>;Trusted_Connection=yes;"
 
-    Set rs= cn.Execute("select * from config")
+    Set rs= cn.Execute("select * from <SOME_TABLE>")
 
     Do While Not(rs.EOF)
       WScript.Echo rs(1).Value
