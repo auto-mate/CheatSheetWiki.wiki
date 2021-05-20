@@ -648,7 +648,7 @@ Can use for debug as below...
     }
 
 
-## Browser Check 
+## Browser Check
 
 Cheap and cheerful....
 
