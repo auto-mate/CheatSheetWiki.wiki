@@ -3,7 +3,7 @@
 [ADO in JS](#ado-in-js)  
 [ADO - USE MSAccess in IE Javascript](#ado-use-msaccess-in-ie-javascript)  
 [Bookmarklet POST TESTER](#bookmarklet-post-tester)  
-[Browser Check](browser-check#)  
+[Browser Check](#browser-check#)  
 [Cast](#parseInt)  
 [Centring Example](#centring-example)  
 [Class](#class)  
