@@ -3,6 +3,7 @@
 [ADO in JS](#ado-in-js)  
 [ADO - USE MSAccess in IE Javascript](#ado-use-msaccess-in-ie-javascript)  
 [Bookmarklet POST TESTER](#bookmarklet-post-tester)  
+[Browser Check](browser-check#)  
 [Cast](#parseInt)  
 [Centring Example](#centring-example)  
 [Class](#class)  
@@ -645,3 +646,16 @@ Can use for debug as below...
       xhttp.send( postDataAmpSep );
 
     }
+
+
+## Browser Check 
+
+Cheap and cheerful....
+
+    if ( typeof( navigator.userAgentData ) == "object" ) {
+      if ( !( navigator.userAgentData.brands[2].brand == "Microsoft Edge" || navigator.userAgentData.brands[2].brand == "Google Chrome" ) ) {
+        alert("Your Browser is not supported use Chrome or Modern Edge Browsers");
+      }
+    } else {
+      alert("Your Browser is not supported  use Chrome or Modern Edge Browsers ");
+    } 
