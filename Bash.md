@@ -457,3 +457,18 @@ Sample AWK program to make SQL inset from delimetered file.
      print "print 'error'"; # print 'error' is an SQL statement   
      print "END CATCH";     # End Catch     is an SQL statement  
     }  
+
+To run on its own use:
+
+awk.exe
+awktestprg.txt
+awktestrpt.txt
+msys-2.0.dll
+msys-gcc_s-seh-1.dll
+msys-gmp-10.dll
+msys-iconv-2.dll
+msys-intl-8.dll
+msys-mpfr-4.dll
+msys-ncursesw6.dll
+msys-readline7.dll
+
