@@ -6,6 +6,7 @@
 * [FOR List](#for_list)
 * [FINDSTR](#findstr)
 * [Groups](#groups)
+* [HEAD](#head)  
 * [IF](#if)
 * [Joining Commands](#multipart-commands)
 * [Keyboard Shortcuts](#keyboard-shortcuts)
@@ -292,3 +293,7 @@ Per Rob Vanderwoude @ https://www.robvanderwoude.com/escapechars.php
 /C = Continue on Fail  
 
 NB No \ after folder name  
+
+
+## HEAD
+powershell -command "& {get-content \"c:\Temp\somefile.txt\" -first 10}"
