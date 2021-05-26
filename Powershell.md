@@ -14,6 +14,7 @@
 * [ForEach-Object](#foreach-object)  _example line count in files_
 * [Form - Simple](#form---simple )
 * [Functions](#functions)  
+* [HEAD](#head)  
 * [Here Strings C Sharp Example](#here-strings-c-sharp-example)  
 * [if](#if)
 * [import](#import)  
@@ -928,3 +929,8 @@ An example search files in a given location for date $from which contain "????" 
         }
     
     }
+
+
+## HEAD
+
+Get-Content <somefile> -first 10
