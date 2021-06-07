@@ -30,6 +30,7 @@
 * [Ping Port](#ping-port)  
 * [Reference](#general-reference)  
 * [Snippets ISE Only](#snippets-ise-only)  
+* [SQL] (#sql)  
 * [Top](#top)  
 * [User Input - Simple](#user-input---simple)  
 
@@ -934,3 +935,27 @@ An example search files in a given location for date $from which contain "????" 
 ## HEAD
 
 Get-Content <somefile> -first 10
+
+## SQL  
+
+$sqlConn = New-Object System.Data.SqlClient.SqlConnection;
+$sqlConn.ConnectionString = "Server=<SERVER>;Integrated Security = true;Initial Catalog=<DB>";
+$sqlConn.Open();
+$sqlcmd = New-Object System.Data.SqlClient.SqlCommand;
+$sqlcmd.Connection = $sqlConn;
+$query = "SELECT * FROM <SOME STATEMENT>";
+$sqlcmd.CommandText=$query;
+$adp = New-Object System.Data.SqlClient.SqlDataAdapter $sqlcmd;
+$data = New-Object System.Data.DataSet
+$adp.Fill($data) | Out-Null
+$sqlConn.Close();
+
+for ( $n = 0; $n -lt $data.Tables[0].Rows.Count; $n++ ) {
+    $outRow = "";
+    for ( $p = 0; $p -lt $data.Tables[0].Columns.Count; $p++ ) {
+        $data.Tables[0].Rows[$n][$p];
+        $outRow += "  >>>  " + $data.Tables[0].Rows[$n][$p];
+    }
+     $outRow.Replace("\n","");
+     $outRow;
+}
