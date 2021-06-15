@@ -30,6 +30,7 @@
 * [Last Login Change Date](last-login-change-date)  
 * [LDAP and AD](#ad-and-ldap)  
 * [Lead](#lead) 
+* [Limit Acceptable Entries](#limit-acceptable-entries)  
 * [Log File Shrink](#log-file-shrink)
 * [Logins see Orphaned Accounts](#orphaned-accounts)  
 * [In](#in) 
@@ -1532,4 +1533,9 @@ See
   sys.tables  
   sys.procedures
   
+
+## Limit Acceptable Entries  
+
+    ALTER TABLE [DB].[dbo].[Table]   
+    ADD CONSTRAINT [FieldName] CHECK ([FieldName] in ('Value_01','Value_02','Value_03'))
 
