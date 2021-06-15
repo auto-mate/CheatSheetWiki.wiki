@@ -7,6 +7,7 @@
 * [Close all ie browsers and open new ie as object](#close-all-ie-browsers)
 * [Com Items List](#com-items-list)
 * [Cmd Dos use in PS sheduled tasks backup](#cmd-dos-use-in-ps-sheduled-tasks-backup)  
+* [Delete Files By Date](#delete-files-by-date)  
 * [Date](#date)
 * [Dir](#dir)
 * [Drive Space](#drive-space)
@@ -959,3 +960,14 @@ for ( $n = 0; $n -lt $data.Tables[0].Rows.Count; $n++ ) {
      $outRow.Replace("\n","");
      $outRow;
 }
+
+
+## Delete Files By Date  
+
+e.g. files in path where date is less than 2021-06-15    
+
+    get-item C:\path\*    | Where-Object {$_.LastWriteTime -lt '2021-06-15' } | Where-Object {del $_.FullName}
+
+to show files first   
+
+    get-item C:\path\*    | Where-Object {$_.LastWriteTime -lt '2021-06-15' } | Where-Object {$_.FullName}
