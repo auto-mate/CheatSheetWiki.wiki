@@ -971,3 +971,6 @@ e.g. files in path where date is less than 2021-06-15
 to show files first   
 
     get-item C:\path\*    | Where-Object {$_.LastWriteTime -lt '2021-06-15' } | Where-Object {$_.FullName}
+
+alt use of Where-Object (list contents of files in path)  
+     get-item C:\path\*    | Where-Object LastWriteTime -lt '2021-06-16' |  get-content 
