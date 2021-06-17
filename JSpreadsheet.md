@@ -1,5 +1,7 @@
 # JSpreadsheet or JExcel
 
+see [Community Edition Quick Ref](https://bossanova.uk/jspreadsheet/v4/docs/quick-reference)  
+
 Add
 
 simplest
