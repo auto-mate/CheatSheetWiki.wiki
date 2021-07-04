@@ -167,6 +167,10 @@ Kill all where FI (filter) equals 'iexplore.exe*'
 
 taskkill /F /FI "Imagename eq iexplore.exe*"  
 
+Kill every instance of notepad NB backquotes allow command to be looped, "delims == " i.e. space chops on whitespace.
+
+    FOR /F "usebackq delims== " %i IN (`tasklist`) DO IF %i == notepad.exe (taskkill /F /IM notepad.exe)
+
 ## WMIC  
 
 Additional Info Data Source and Actions  
