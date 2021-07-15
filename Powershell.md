@@ -10,7 +10,8 @@
 * [Delete Files By Date](#delete-files-by-date)  
 * [Date](#date)
 * [Dir](#dir)
-* [Drive Space](#drive-space)
+* [Drive Space](#drive-space)  
+* [Email](#email)  
 * [For](#for)  
 * [ForEach-Object](#foreach-object)  _example line count in files_
 * [Form - Simple](#form---simple )
@@ -974,3 +975,33 @@ to show files first
 
 alt use of Where-Object (list contents of files in path)  
      get-item C:\path\*    | Where-Object LastWriteTime -lt '2021-06-16' |  get-content 
+
+
+## Email  
+
+
+
+    $body = 
+     "<html>
+      <body>
+        <img src=""cid:<fileNameOnlyNoPath>.png""></img>
+        <br><br>
+        <b><u>MY_TITLE</u></b>
+        <br><br>
+        Dear [Name],
+        <br><br>
+        Welcome to ""WHATEVER IT IS"" Here is some link.
+        <br><br>
+        <a href=""http://......html"">TextForLink</a>
+        <br><br>
+        MoreText
+        <br><br>
+        MoreText.
+        <br><br>
+        Best Regards,
+        <br><br>
+        TheSender
+      </body>
+    </html>" 
+
+    Send-MailMessage -Subject "SOME_SUBJECT" -BodyAsHtml $body -From "SENDER@EMAIL" -to "RECIEVER@EMAIL" -SmtpServer "SOME_SMTP_SERVER" -Attachments "C:\...fullPathTo....<fileNameOnlyNoPath>.png"  
