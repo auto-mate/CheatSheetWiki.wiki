@@ -32,7 +32,7 @@
 * [Ping Port](#ping-port)  
 * [Reference](#general-reference)  
 * [Snippets ISE Only](#snippets-ise-only)  
-* [SQL] (#sql)  
+* [SQL](#sql)  
 * [Top](#top)  
 * [User Input - Simple](#user-input---simple)  
 
