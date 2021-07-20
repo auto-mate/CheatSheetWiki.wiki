@@ -12,6 +12,7 @@
 * [Dir](#dir)
 * [Drive Space](#drive-space)  
 * [Email](#email)  
+* [Excel](#excel)  
 * [For](#for)  
 * [ForEach-Object](#foreach-object)  _example line count in files_
 * [Form - Simple](#form---simple )
@@ -1007,3 +1008,18 @@ alt use of Where-Object (list contents of files in path)
     </html>" 
 
     Send-MailMessage -Subject "SOME_SUBJECT" -BodyAsHtml $body -From "SENDER@EMAIL" -to "RECIEVER@EMAIL" -SmtpServer "SOME_SMTP_SERVER" -Attachments "C:\...fullPathTo....<fileNameOnlyNoPath>.png"  
+
+
+## Excel  
+
+
+    $ExcelFile = "C:\.....xlsx";  
+    $objExcel = New-Object -ComObject Excel.Application;  
+    $WorkBook = $objExcel.Workbooks.Open($ExcelFile);  
+    $WorkSheet = $WorkBook.Sheets.Item(1);  
+    $x = $WorkSheet.Range("A1").value2;  
+    echo $x;  
+    $WorkBook.close();   
+    [System.Runtime.Interopservices.Marshal]::ReleaseComObject($objExcel);  
+    Kill -Name Excel;  
+
