@@ -1542,7 +1542,14 @@ See
 
 ## Trace  
 
+Get the trace details from master.sys.traces  
 
+    -- To Stop a trace
+    EXEC sp_trace_setstatus @traceid = id as int , @status = 0;
+    -- Closes and delete
+    EXEC sp_trace_setstatus @traceid = id as int , @status = 2;
+
+Create A trace (can only be to table via profiler)   
 
     --Set Trace Vars
     declare @rc int
