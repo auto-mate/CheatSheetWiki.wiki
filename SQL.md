@@ -1549,7 +1549,7 @@ Get the trace details from master.sys.traces
     -- Closes and delete
     EXEC sp_trace_setstatus @traceid = id as int , @status = 2;
 
-Create A trace (can only be to table via profiler)   
+Create A trace (can only be to table via profiler) - the file can be opened in profiler and sent to a table later if required  
 
     --Set Trace Vars
     declare @rc int
