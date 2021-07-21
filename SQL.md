@@ -69,6 +69,7 @@
 * [SQLCMD](#sqlcmd)
 * [SYSTEM DATA](#system-data)  
 * [TEMPORARY TABLES](#temporary-tables)
+* [Trace](#trace)  
 * [TRIGGERS](#triggers)
 * [Tuning](#tuning)
 * [UPDATE](#update)   
@@ -1538,4 +1539,47 @@ See
 
     ALTER TABLE [DB].[dbo].[Table]   
     ADD CONSTRAINT [FieldName] CHECK ([FieldName] in ('Value_01','Value_02','Value_03'))
+
+## Trace  
+
+
+
+    --Set Trace Vars
+    declare @rc int
+    declare @TraceID int
+    declare @maxfilesize bigint
+    declare @DateTime datetime
+
+    --Set Input Vars
+    set @DateTime = '2021-07-21 11:55:00.000' -- END TIME EXAMPLE
+    set @maxfilesize = 5 -- MB
+
+    --Create trace and capture ID @TraceID and result @rc
+    --NB File must be writeable by service account and not already exist e.g. ( "C:\temp\trace.trc" here )
+    --May need to override permissions on saved file to access
+    exec @rc = sp_trace_create @TraceID output, 0, N'C:\temp\trace.trc', @maxfilesize, @Datetime 
+    if (@rc != 0) goto error
+
+
+    -- Set the events to capture ( see https://docs.microsoft.com/en-us/sql/relational-databases/system-stored-procedures/sp-trace-setevent-transact-sql?view=sql-server-ver15)
+    declare @on bit
+    set @on = 1 -- use to turn on event
+    exec sp_trace_setevent @TraceID, 17, 1, @on -- Where 17 = event = ExistingConnection before the trace started. --  1 = Value to return here Text  
+    exec sp_trace_setevent @TraceID, 17, 9, @on -- 17 as above,  9 = ClientProcessID
+
+
+    -- Add Filter example exclude Login matching *NT AUTH*
+    exec sp_trace_setfilter @TraceID, 11, 0, 7, N'%NT AUTH%' -- Where 11 = LoginName ,0 = "=", 7 = "NOT LIKE" i.e LoginName = NOT LIKE N'%NT AUTH%' 
+    -- Set the trace status to 1 to start the trace
+    exec sp_trace_setstatus @TraceID, 1
+
+    -- display trace id for future references
+    select TraceID=@TraceID
+    goto finish
+
+    error: 
+    select ErrorCode=@rc
+
+    finish: 
+    go
 
