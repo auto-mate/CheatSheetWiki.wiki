@@ -1591,7 +1591,7 @@ Create A trace (can only be to table via profiler) - the file can be opened in p
     finish: 
     go
 
-## Last Use Of Table Index
+## Last Use Of Table Index  
 
 source https://dataedo.com/kb/query/sql-server/find-the-time-when-table-was-last-accessed
 
