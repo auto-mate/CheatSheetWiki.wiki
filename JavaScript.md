@@ -553,15 +553,29 @@ parseInt("<string>") and parseFloat("<string>") convert string to value.
 
     class ah1  {    
 
+        // need min of 
+        // constructor() { }
+
         constructor(x,y) {
             this.x = x;
             this.y = x;
         }
-
+        
+        // NB dont need function prefix
+        ///////////////////////////////
         a() {return "this.x = " + this.x;}
+        
+        // can define method as static if required to stop duplication (not shown)
+        //////////////////////////////////////////////////////////////////////////
         b() {return "this.y = " + this.y;}
+        
         c(newData) {return "newData = " + newData;}
-    
+
+        d() {
+            // field can be private e.g. txt change to #txt 
+            ///////////////////////////////////////////////
+            let txt = "OK;
+            }
     }
 
     //Create instance as n
@@ -583,9 +597,12 @@ parseInt("<string>") and parseFloat("<string>") convert string to value.
 ## Class Extend  
 
 
+
     // EXTENDING CLASSES
     // Keywords **** extends and **** super()
-
+    // Class can include non class types e.g. add NonClassObectBeast to a class called dog
+    // via command Object.setPrototypeOf(Dog.prototype, NonClassObectBeast); This is not in the class but before usage. 
+ 
 
     class sandwich {
       constructor(bread) {
