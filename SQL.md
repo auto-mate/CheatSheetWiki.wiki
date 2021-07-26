@@ -875,6 +875,8 @@ OR with data conversions...
 
 ## Rollback
 
+Remember you can name a transaction e.g. BEGIN TRANSACTION T1, also COMMIT when complete, use name if required e.g. COMMIT T1
+
     BEGIN TRANSACTION  
     DELETE <TABLE> FROM WHERE <CRITERIA> /* Or Append Update Query Type */  
     ROLLBACK  
