@@ -23,6 +23,7 @@
 * [Exists](#exists)  
 * [Excel Connection](#excel-connection)  
 * [FORMAT](#format)
+* [Grant Revoke Permissions](#grant-revoke-permissions)  
 * [FirstLast](#firstlast)
 * [Grouping Sets](#grouping-sets)
 * [Hash](#hash)
@@ -1623,3 +1624,16 @@ source https://dataedo.com/kb/query/sql-server/find-the-time-when-table-was-last
              table_name
     order by last_access desc;
 
+## Grant Revoke Permissions  
+
+e.g. grant permission to view definitions of views on a schema with.  
+
+     USE <SOME_DB>
+     GO
+     GRANT VIEW DEFINITION ON SCHEMA::DBO TO  [<USER_NAME>]
+
+    -- REMOVE WITH
+
+    REVOKE VIEW DEFINITION ON SCHEMA::DBO TO  [<USER_NAME>]
+
+see [MS Docs](https://docs.microsoft.com/en-us/sql/t-sql/statements/grant-transact-sql?view=sql-server-ver15) for details
