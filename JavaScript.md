@@ -682,8 +682,11 @@ Cheap and cheerful....
 ## Event Listener  
 
 Add to either document as here or to an element.  
-Parameters  addEventListener(1,2,3)
-_1. the action to listen for:  _
+Parameters for addEventListener( 1 = event, 2 = function, 3 = optional bool |capturing true or bubbling phase false | )  
+***
+Prrameter 1. the action to listen for:
+e.g. "keypress"  
+***
 abort, afterprint, animationend, animationiteration, animationstart,  
 beforeprint, beforeunload, blur  
 canplay, canplaythrough, change, click, contextmenu, copy, cut  
@@ -700,7 +703,17 @@ timeupdate, toggle, touchcancel, touchend, touchmove, touchstart, transitionend
 unload,  
 volumechange  
 waiting, wheel  
-
+***
+2. Name of the function
+***
+e.g. externalFunc  
+***
+3. true/false
+***
+true = on event  
+false = on bubbling  
+***
+Sample Code
 
     // Use an External Function else you can't remove
 
@@ -712,3 +725,4 @@ waiting, wheel
 
     // remove if required listener
     document.removeEventListener( "keydown", externalFunc, true );
+***
