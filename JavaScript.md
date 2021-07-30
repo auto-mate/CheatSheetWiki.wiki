@@ -15,7 +15,8 @@
 * [Alert](#alert)  
 * [getElementById](#getelementbyid)
 * [getElementsByTagName](#getelementsbytagname)
-[Direct Download](direct-download)  
+[Direct Download](#direct-download)  
+[Event Listener](#event-listener)  
 [Inject / Reload External Script](#inject-or-reload-external-script)  
 [Image From String](#image-from-string)  
 [onclick](#onclick)  
@@ -676,3 +677,38 @@ Cheap and cheerful....
     } else {
       alert("Your Browser is not supported  use Chrome or Modern Edge Browsers ");
     } 
+
+
+## Event Listener  
+
+Add to either document as here or to an element.  
+Parameters  addEventListener(1,2,3)
+_1. the action to listen for:  _
+abort, afterprint, animationend, animationiteration, animationstart,  
+beforeprint, beforeunload, blur  
+canplay, canplaythrough, change, click, contextmenu, copy, cut  
+dblclick, drag, dragend, dragenter, dragleave, dragover, dragstart, drop, durationchange  
+ended, error,  
+focus, focusin, focusout, fullscreenchange, fullscreenerror,  
+hashchange, input, invalid, keydown, keypress, keyup  
+load, loadeddata, loadedmetadata, loadstart  
+message, mousedown, mouseenter, mouseleave, mousemove, mouseover, mouseout, mouseup, mousewheel  
+offline, online, open,
+pagehide, pageshow, paste, pause, play, playing, popstate, progress  
+ratechange, resize, reset, scroll, search, seeked, seeking, select, show, stalled, storage, submit, suspend  
+timeupdate, toggle, touchcancel, touchend, touchmove, touchstart, transitionend  
+unload,  
+volumechange  
+waiting, wheel  
+
+
+    // Use an External Function else you can't remove
+
+    // Create function for example
+    function  externalFunc() { console.log( "From Listener" ); }
+
+    // add listener
+    document.addEventListener( "keydown", externalFunc, true );
+
+    // remove if required listener
+    document.removeEventListener( "keydown", externalFunc, true );
