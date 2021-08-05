@@ -2,6 +2,7 @@
 
 [Tableau graphs Example](#tableau-graphs-Example)  
 
+![](https://github.com/auto-mate/CheatSheetWiki/blob/master/TableaGraphExample.png)
 
 ## Tableau graphs Example
 
