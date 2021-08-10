@@ -58,6 +58,7 @@
   * [sp_who2 filter](#sp_who2-filter)  
   * [Waiting Requests](#waiting-requests)  
   * [Waiting Tasks](#waiting-tasks)  
+* [Permissions](permissions)  
 * [Pivot](#pivot)  
 * [Procedures](#procedures)
 * [Recursive Queries](#recursive-queries)  
@@ -1637,3 +1638,29 @@ e.g. grant permission to view definitions of views on a schema with.
     REVOKE VIEW DEFINITION ON SCHEMA::DBO TO  [<USER_NAME>]
 
 see [MS Docs](https://docs.microsoft.com/en-us/sql/t-sql/statements/grant-transact-sql?view=sql-server-ver15) for details
+
+## Permissions  
+
+view permissions of a user
+
+    USE <DB_NAME>
+    GO
+
+    --For Windows User May be able to use...
+    SELECT  principal_id FROM sys.login_token where name = '<DOMAIN>\<USERNAME>'
+
+
+    --For SQL User
+    SELECT  principal_id FROM sys.database_principals where name = '<SQL_USERNAME>'    
+
+    SELECT  
+	name,object_id,type_desc,O.[type] 
+    FROM 
+	sys.objects O,
+	sys.database_permissions P
+    WHERE 
+	P.grantee_principal_id = <VALUE OF principal_id FROM ABOVE> AND
+	O.object_id = P.major_id
+
+
+
