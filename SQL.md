@@ -24,7 +24,7 @@
 * [Excel Connection](#excel-connection)  
 * [FORMAT](#format)
 * [Grant Revoke Permissions](#grant-revoke-permissions)  
-* [FirstLast](#firstlast)
+* [FirstLast](#firstlast)  
 * [Grouping Sets](#grouping-sets)
 * [Hash](#hash)
 * [Lag](#lag) 
