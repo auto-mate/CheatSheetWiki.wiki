@@ -69,6 +69,7 @@
 * [ROW NUMBER SELECTION](#row-number-selection)
 * [Running Totals](#running-totals)
 * [SELECT](#select)  
+* [Single User](#single-user)  
 * [SQLCMD](#sqlcmd)
 * [SYSTEM DATA](#system-data)  
 * [TEMPORARY TABLES](#temporary-tables)
@@ -1664,3 +1665,10 @@ view permissions of a user
 
 
 
+## Single User
+
+    /* FOR SINGLE USER - CAN TAKE A WHILE */
+    ALTER DATABASE GEN SET SINGLE_USER WITH ROLLBACK IMMEDIATE
+
+    /* TO RESTORE */
+    ALTER DATABASE GEN SET MULTI_USER
