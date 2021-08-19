@@ -4,6 +4,7 @@
 * [start new repository in directory](#start-new-repository-in-directory)
 * [add files pre commit](#add-files-pre-commit)
 * [commit](#commit) 
+* [gitignore](#gitignore) 
 * [show changed files](#show-changed-files)
 * [show diff](#show-diff)
 * [make actual files or the working copy reflect a branch](#make-actual-files-or-the-working-copy-reflect-a-branch)
@@ -250,3 +251,7 @@ reset to working files to master
 -v for verbose
 
     git remote -v
+
+## gitignore
+
+add a .gitignore file before any other and commit withe content you dont want.  Once a file is in the repo it will be tracked whatever you put in .gitignore !
