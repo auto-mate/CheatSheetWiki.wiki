@@ -96,8 +96,8 @@ for detail
     
     { IN INITIAL DEV USERS AREA 
     { git init
+    { NB add a .gitignore as the first file and commit it before other files and commits
     { ADD Files and edit then
-    { NB add note about git ignore
     { git add .
     { git commit -m "your commit message"
     { git remote add "TestRepoOrWhatever" "C:\path\to\master\dist"
