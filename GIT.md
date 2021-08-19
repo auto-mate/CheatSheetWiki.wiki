@@ -134,7 +134,7 @@ for detail
 
 #### LOAD CURRENT DATA FROM ARCHIVE TO OUR HELPER LOCATION
 
-    9. in cmd/bash folder Helper "git pull pathTo/Archive"   
+    9. in cmd/bash folder Helper "git pull pathTo/Archive"   (run git init first)
 
 #### HELPER EDITS FILE
 
