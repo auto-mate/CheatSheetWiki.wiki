@@ -22,6 +22,7 @@
 * [Encryption Simple](#encryption-simple)  
 * [Exists](#exists)  
 * [Excel Connection](#excel-connection)  
+* [Extended Properties](#extended-properties)  
 * [FORMAT](#format)
 * [Grant Revoke Permissions](#grant-revoke-permissions)  
 * [FirstLast](#firstlast)  
@@ -1672,3 +1673,26 @@ view permissions of a user
 
     /* TO RESTORE */
     ALTER DATABASE GEN SET MULTI_USER
+
+
+## Extended Properties
+
+For Tables  
+
+    USE [<SOME_DB>]
+    GO
+
+    /* ADD PROPERTY */
+    EXEC sys.sp_addextendedproperty @name=N'<YOUR_PROPERTY_NAME>', @value=N'<YOUR_DESCRIPTION>' , @level0type=N'SCHEMA',@level0name=N'dbo', @level1type=N'TABLE',@level1name=N'<YOUR_TABLE_NAME>'
+    SELECT *  FROM [<SOME_DB>].[sys].extended_properties
+
+    /* UPDATE PROPERTY */
+    EXEC  sp_updateextendedproperty @name=N'<YOUR_PROPERTY_NAME>', @value=N'<YOUR_DESCRIPTION>' , @level0type=N'SCHEMA',@level0name=N'dbo', @level1type=N'TABLE',@level1name=N'<YOUR_TABLE_NAME>'
+    SELECT *  FROM [<SOME_DB>].[sys].extended_properties
+
+    /* REMOVE PROPERTY */
+    EXEC sp_dropextendedproperty @name=N'<YOUR_PROPERTY_NAME>',  @level0type=N'SCHEMA',@level0name=N'dbo', @level1type=N'TABLE',@level1name=N'<YOUR_TABLE_NAME>'
+    SELECT *  FROM [<SOME_DB>].[sys].extended_properties
+
+
+
