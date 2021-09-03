@@ -1658,12 +1658,18 @@ Add php function to close SQL con
 
 Execute in php  
 
+
+     $GLOBALS['serverName'] = "<SOME_SERVER>";
+     $GLOBALS['UID']        = "<SOME_USER>";
+     $GLOBALS['PWD']        = "<SOME_PASSWORD>";
+     $GLOBALS['Database']   = "<SOME_DATABASE_NAME>";
+
     getParamsSQLOpen( "EXEC [TEST] ?, ?", ['<VALUE_FOR_@PARAM1>', '<VALUE_FOR_@PARAM2>'] );
     // For Non Proceedure with parameters use...
-    //    getParamsSQLOpen( "SELECT *  FROM  [<SOME_TABLE>] WHERE [<SOME_FIELD>] = ? AND [<SOME_FIELD>] like '%' + ? + '%'",['<VALUE_FOR_@PARAM1>','<VALUE_FOR_@PARAM2>'] );
+    //    getParamsSQLOpen( "SELECT *  FROM  [<SOME_TABLE>] WHERE [<SOME_FIELD>] = ? AND [<SOME_FIELD>] like '%' + ? + '%'",['<VALUE_FOR_@PARAM1>', '<VALUE_FOR_@PARAM2>'] );
 
     while ( $row = sqlsrv_fetch_array( $GLOBALS['stmt'], SQLSRV_FETCH_NUMERIC )) {  
-        echo $row[0].",".$row[1].",".$row[2]."<br>"; // OR WHATEVER
+        echo $row[0] . "," . $row[1] . "," . $row[2] . "<br>"; // OR WHATEVER
     }
 
     getSQLClose();  
