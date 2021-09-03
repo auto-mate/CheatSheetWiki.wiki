@@ -31,6 +31,7 @@
 [Variables](#variables)  
 [Variable Variables](#variable-variables)  
 [Using Data From SQL Server](#using-data-from-sql-server)    
+[Using Data From SQL Server Procedure](#using-data-from-sql-server-procedure)    
 [XML](#xml)
 
 ## PHP Tags
@@ -1579,3 +1580,40 @@ Suitable for use ad data in Plotly.newPlot(element,data,layout,{displaylogo: fal
     } 
     // echo "THIS IS FATAL ALL CODE MUST BE IN A NAMESPACE";
     ?>
+
+
+## Using Data From SQL Server Procedure  
+
+Create a procedure  
+
+    USE [<DBNAME>]
+    GO
+
+    SET ANSI_NULLS ON
+    GO
+
+    SET QUOTED_IDENTIFIER ON
+    GO
+
+    -- =============================================
+    -- Author:	AUTOMATE
+    -- Create date: NA
+    -- Description: DEMO
+    -- =============================================
+    CREATE PROCEDURE [dbo].[TEST] 
+
+	@PARAM1  varchar(max),
+	@PARAM2  varchar(max)
+	
+    AS
+    BEGIN
+
+    SET NOCOUNT ON;
+    ----------------------------------------------------------------------------------------------------------------
+    -- NB add Execute permission to Web Account for any Procedure Required
+    -- Execute in SQL with >> EXEC TEST '<VALUE_FOR_PARAM1>', '<VALUE_FOR_PARAM2>'
+    SELECT *  FROM  [<SOME_TABLE>] WHERE [<SOME_FIELD>] = @PARAM1 AND [<SOME_FIELD>] like '%' + @PARAM2 + '%'
+    ----------------------------------------------------------------------------------------------------------------
+
+    END
+    GO
