@@ -1617,3 +1617,53 @@ Create a procedure
 
     END
     GO
+
+Add php function to open the procedure  
+
+    function getParamsSQLOpen( $sql, $params ) {  
+  
+      $GLOBALS[ 'connection' ] = array( "UID"      => $GLOBALS[ 'UID' ], 
+                                        "PWD"      => $GLOBALS[ 'PWD' ], 
+                                        "Database" => $GLOBALS[ 'Database' ] );        
+        
+      $GLOBALS[ 'conn' ] = sqlsrv_connect( $GLOBALS[ 'serverName' ] ,  
+                                           $GLOBALS[ 'connection' ]);
+    
+      /// CHECK CONNECTION IS OK
+      if ( $GLOBALS[ 'conn' ] === false ) {
+          echo "error!";
+          die( print_r( sqlsrv_errors(), true ) );
+          return false;  
+      }
+      else
+      { 
+          $GLOBALS[ 'stmt'    ] = sqlsrv_query(          $GLOBALS['conn'], $sql, $params ); 
+          $GLOBALS[ 'fld_cnt' ] = sqlsrv_num_fields(     $GLOBALS['stmt']       );      
+          $GLOBALS[ 'fld_dta' ] = sqlsrv_field_metadata( $GLOBALS['stmt']       );
+      return true; 		  
+      } 
+    }
+
+Add php function to close SQL con  
+
+     function getSQLClose() {   
+        if ($GLOBALS[ 'stmt' ]) {
+         sqlsrv_free_stmt( $GLOBALS[ 'stmt' ] );
+       }
+        if ($GLOBALS[ 'conn' ]) {
+         sqlsrv_close(     $GLOBALS[ 'conn' ] );
+       }   
+     }
+  
+
+Execute in php  
+
+    getParamsSQLOpen( "EXEC [TEST] ?, ?", ['<VALUE_FOR_@PARAM1>', '<VALUE_FOR_@PARAM2>'] );
+    // For Non Proceedure with parameters use...
+    //    getParamsSQLOpen( "SELECT *  FROM  [<SOME_TABLE>] WHERE [<SOME_FIELD>] = ? AND [<SOME_FIELD>] like '%' + ? + '%'",['<VALUE_FOR_@PARAM1>','<VALUE_FOR_@PARAM2>'] );
+
+    while ( $row = sqlsrv_fetch_array( $GLOBALS['stmt'], SQLSRV_FETCH_NUMERIC )) {  
+        echo $row[0].",".$row[1].",".$row[2]."<br>"; // OR WHATEVER
+    }
+
+    getSQLClose();  
