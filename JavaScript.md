@@ -18,6 +18,7 @@
 [Direct Download](#direct-download)  
 [Event Listener](#event-listener)  
 [Inject / Reload External Script](#inject-or-reload-external-script)  
+[Insert Element](#insert-element)  
 [Image From String](#image-from-string)  
 [onclick](#onclick)  
 [operators](#operators)  
@@ -726,3 +727,10 @@ Sample Code
     // remove if required listener
     document.removeEventListener( "keydown", externalFunc, true );
 ***
+
+## Insert Element  
+
+Options 'beforeBegin', 'afterBegin', 'beforeEnd', or 'afterEnd'.  
+
+    <Some_New_Element> = document.createElement("div");  
+    document.getElementById("<Some_Existing_Element>").insertAdjacentElement("afterEnd",<Some_New_Element>)  
