@@ -1,5 +1,8 @@
 # JSpreadsheet or JExcel
 
+Use x.setValueFromCoords( COL_FROM_0, ROW_FROM_0, <YOUR_VALUE>,TRUE ), then send table with JSON.stringify(x.getData())
+
+
 see [Community Edition Quick Ref](https://bossanova.uk/jspreadsheet/v4/docs/quick-reference)  
 
 Add
