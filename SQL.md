@@ -63,6 +63,7 @@
 * [Pivot](#pivot)  
 * [Procedures](#procedures)
 * [Recursive Queries](#recursive-queries)  
+* [Regex Type Searches](#regex-type-searches)  
 * [Rename Table](#rename-table)  
 * [Resource Governor](#resource-governor)  
 * [Rollup](#rollup)
@@ -1696,3 +1697,13 @@ For Tables
 
 
 
+## Regex Type Searches  
+
+You can use LIKE as follows
+
+    WHERE [X] LIKE '[0-9][0-9]'    -- 2 Numbers (cant use  {2})
+    WHERE [X] LIKE '[0-9][0-9]%'   -- Starts with 2 Numbers 
+    WHERE [X] LIKE '[A][B]%'       -- Starts with AB
+    WHERE [X] LIKE '[AB]%'         -- Starts with A OR B
+    WHERE [X] LIKE '[C-F]%'        -- Starts with C,D,E OR F
+    WHERE [X] LIKE '[AB]%[E]'      -- Starts with A OR B   Ends   with E
