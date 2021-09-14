@@ -1,18 +1,22 @@
 # JSpreadsheet or JExcel
 
-Use x.setValueFromCoords( COL_FROM_0, ROW_FROM_0, <YOUR_VALUE>,TRUE ), then send table with JSON.stringify(x.getData())
+* [Add On Change Function](#add-on-change-function)  
+* [Basic Use](#basic-use)  
+* [Clear Completely](#clear-completely)  
+* [Detailed Example](#detailed-example)  _(includes excel type functions list)_
+* [Sending Table as JSON String](#sending-table-as-json-string)  
 
 
 see [Community Edition Quick Ref](https://bossanova.uk/jspreadsheet/v4/docs/quick-reference)  
 
-Add
+## Basic Use  
 
-simplest
+simplest use ( after scripts loaded! )
 
     x = jexcel(document.getElementById( '<DIV_ID_USED_FOR_SPREADSHEET>'),{ minDimensions:[10,20]})
 
 
-with on change and alert of cell ref  
+## Add On Change Function  
 
     x = jexcel(
              document.getElementById( '<DIV_ID_USED_FOR_SPREADSHEET>'),
@@ -22,11 +26,11 @@ with on change and alert of cell ref
                }
              })
 
-Remove
+## Clear Completely  
 
     jexcel(document.getElementById( '<DIV ID USED FOR SPREADSHEET>')).destroy()  
 
-Example  
+## Detailed Example  
 
 Require Material Icons link for Toolbar or Self Host.  
 Includes examples of  
@@ -690,3 +694,9 @@ Code (NB add ",stripHTML: false" to column definition to use special formulas)
       </script>
     </body>
     </html>
+
+
+## Sending Table as JSON String  
+
+Use 
+    x.setValueFromCoords( COL_FROM_0, ROW_FROM_0, <YOUR_VALUE>,TRUE ), then send table with JSON.stringify(x.getData())  
