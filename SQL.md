@@ -83,6 +83,7 @@
 * [Variables](#at-variable)  
 * [View Views](#view-views)
 * [WHILE LOOP](#while-loop)  
+* [Wonderfull With](#wonderfull-with)  
 * [XPCmdShellEnabled](#xpcmdshellenabled)  
 
 ## At Variable
@@ -1707,3 +1708,37 @@ You can use LIKE as follows
     WHERE [X] LIKE '[AB]%'         -- Starts with A OR B
     WHERE [X] LIKE '[C-F]%'        -- Starts with C,D,E OR F
     WHERE [X] LIKE '[AB]%[E]'      -- Starts with A OR B   Ends   with E
+
+
+## Wonderfull With  
+
+Create Subqueries outside main query using WITH SubQ_01_Name AS (SOME SQL),SubQ_02_Name AS (SOME SQL) see example below.  Can be nested.
+
+
+    USE <Your_Database_Name>  
+    GO
+
+    WITH 
+    	QA AS  -- E.G.
+    	( SELECT <FIELDS_AND_EXPRESIONS> FROM <SOME_TABLE> WHERE <SOME_CLAUSE> GROUP BY <FIELDS> ) ,
+    	
+    	QB AS  
+    	( SELECT <DIFFERENT_FIELDS_AND_EXPRESIONS> FROM <SOME_OTHER_TABLE> WHERE <SOME_OTHER_CLAUSE> GROUP BY <OTHER_FIELDS> ),
+
+	QBB AS  
+	( SELECT <FIELDS_AND_EXPRESIONS_RE_QB> FROM [QB] <ADITTIONAL_CLAUSES_GROUPING_ETC> )
+
+
+
+    SELECT 
+    	*
+    FROM 
+    	QA
+    JOIN
+    	QBB
+    ON
+    	QA.[<FIELD>]=QBB.[<FIELD>]
+    GROUP BY
+           <FIELD_LIST>
+    ORDER BY
+           <FIELD_LIST>
