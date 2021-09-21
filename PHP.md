@@ -15,6 +15,7 @@
 [Include Once](#include-once)  
 [JSON Encode and stdClass Object](#json-encode)  
 [JSON For Plotly](#json-for-plotly)  
+[LDAP Validation](#ldap-validation)  
 [Login Code SQL Server](#login-code-sql-server)  
 [Number Format](#number-format)  
 [Namespaces](#namespaces)  
@@ -1673,3 +1674,40 @@ Execute in php
     }
 
     getSQLClose();  
+
+
+## LDAP Validation  
+
+Ensure LDAP is added in php.ini and server restarted.  
+
+
+    function ldap_auth( $username, $password ) {
+
+        // $username = NT username without domain
+        // $password = NT password for given NT username
+
+        $adAddress = "ldap://<LDAP_SERVER_ADDRESS>.com";      
+        $ldapConn  = ldap_connect( $adAddress );
+        $ldapRDN   = '<SERVER_NAME>' . "\\" . $username;
+
+        ldap_set_option( $ldapConn, LDAP_OPT_PROTOCOL_VERSION, 3 );
+        ldap_set_option( $ldapConn, LDAP_OPT_REFERRALS,        0 );
+
+        $ldapBind = @ldap_bind( $ldapConn, $ldapRDN, $password );
+
+        if ( $ldapBind ) {
+        
+            $ldapFilter = "(sAMAccountName=$username)";
+            $ldapSearchResult = ldap_search( $ldapConn, "dc=<SERVER_NAME>,dc=COM", $ldapFilter );        
+            $ldapEntries   = ldap_get_entries( $ldapConn, $ldapSearchResult );
+        
+            if ( $ldapEntries["count"] == 1 ) {            
+            @ldap_close( $ldapConn );
+            return true;
+        } else {
+            @ldap_close( $ldapConn );
+            return false;
+        }
+
+    }
+    
