@@ -1702,12 +1702,12 @@ Ensure LDAP is added in php.ini and server restarted.
             $ldapEntries   = ldap_get_entries( $ldapConn, $ldapSearchResult );
         
             if ( $ldapEntries["count"] == 1 ) {            
-            @ldap_close( $ldapConn );
-            return true;
-        } else {
-            @ldap_close( $ldapConn );
-            return false;
-        }
+                @ldap_close( $ldapConn );
+                return true;
+            } else {
+                @ldap_close( $ldapConn );
+                return false;
+            }
 
-    }
-    
+        }
+    }    
