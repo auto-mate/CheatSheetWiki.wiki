@@ -1,4 +1,5 @@
 # SQL
+* [Add and Delete User](#add-and-delete-user)  
 * [@ At Variable](#at-variable)  
 * [Accounts](#orphaned-accounts)  
 * [AD and LDAP](#ad-and-ldap)  
@@ -46,6 +47,7 @@
   * [TABLE Exits And Drop](#table-exits-and-drop)  
 * [Offset / Pagination](#pagination)
 * [Orphaned Accounts](#orphaned-accounts)
+* [Password Change](#password-change)  
 * [**PERFORMANCE**](#performance)  
   * [Current Session](#current-session)  
   * [Current Users](#current-users)  
@@ -1742,3 +1744,50 @@ Create Subqueries outside main query using WITH SubQ_01_Name AS (SOME SQL),SubQ_
            <FIELD_LIST>
     ORDER BY
            <FIELD_LIST>
+
+
+## Add and Delete User   
+## Password Change   
+
+
+    -- CREATE USER LOGIN
+    --------------------
+    USE [master]
+    CREATE LOGIN [<USER_ID>] WITH PASSWORD=N'<INITIAL_PASSWORD>', DEFAULT_DATABASE=[<DATABASE_1>], CHECK_EXPIRATION=ON, CHECK_POLICY=ON
+
+    -- CREATE DATABASE_1 USER FOR <USER_ID>
+    ---------------------------------------
+    USE [<DATABASE_1>]
+    CREATE USER [<USER_ID>] FOR LOGIN [<USER_ID>]
+    -- ADD <DATABASE_2> ROLES
+    -------------------------
+    ALTER ROLE [db_datareader] ADD MEMBER [<USER_ID>]
+    ALTER ROLE [db_datawriter] ADD MEMBER [<USER_ID>]
+
+    -- CREATE DATABASE_2 USER FOR <USER_ID>
+    ----------------------------------------
+    USE [<DATABASE_2>]
+    CREATE USER [<USER_ID>] FOR LOGIN [<USER_ID>]
+    -- ADD <DATABASE_2> ROLES
+    -------------------------
+    ALTER ROLE [db_datareader] ADD MEMBER [<USER_ID>]
+    ALTER ROLE [db_datawriter] ADD MEMBER [<USER_ID>]
+
+    -- CHANGE PASSWORD
+    ------------------
+    USE [master]
+    GO
+    ALTER LOGIN [<USER_ID>] WITH PASSWORD=N'<NEW_PASSWORD>'
+    GO
+
+
+    -- DROP USER 
+    ------------
+    USE [<DATABASE_2>]
+    DROP USER [<USER_ID>]
+
+    USE [<DATABASE_1>]
+    DROP USER [<USER_ID>]
+
+    USE [master]
+    DROP LOGIN [<USER_ID>]
