@@ -1,5 +1,7 @@
 # TABLEAU
-
+[Case Examples](#case-examples)  
+[MAKEDATE Examples](makedate-examples#)  
+[New Field](#new-field)  
 [Tableau graphs Example](#tableau-graphs-Example)  
 
 ![](https://github.com/auto-mate/CheatSheetWiki/blob/master/TableaGraphExample.png)
@@ -73,3 +75,32 @@ Data / New Data Source/ Connect To Data etc…
 12.	Drag additional line fields to right axis until two green bars visible and drop
 
 NB Float legend - only in Dashboard
+
+## New Field
+Can be made in Data area or worksheet
+Example Right Click in "Measures" on worksheet and select "Create"/"Calculated Field"
+In Data Click an header and do the same 
+Example For a field called Yesterday 
+
+    //Change name From Calculation1 to Yesterday then add   
+    MAKEDATE(DATEPART('year',NOW() -1),DATEPART('month',NOW() -1),DATEPART('day',NOW() -1))  
+
+## MAKEDATE Examples  
+
+    //Code For: Yesterday
+    MAKEDATE(DATEPART('year',NOW() -1),DATEPART('month',NOW() -1),DATEPART('day',NOW() -1))  
+
+    //Code For: First Day Of Month  
+    MAKEDATE(DATEPART('year',NOW() -1),DATEPART('month',NOW() -1),1)  
+
+## Case Examples  
+
+    CASE MID([<SOME_FIELD>],12,3)  
+    WHEN '<SOME_VAL_1>' THEN '<SOME_NEW_VAL_1>'  
+    WHEN '<SOME_VAL_1>' THEN '<SOME_NEW_VAL_2>'  
+    ELSE  
+    'NA'  
+    END  
+
+
+
