@@ -5,6 +5,7 @@
 [Linking Data Fields](#linking-data-fields)  
 [Makedate Examples](#makedate-examples#)  
 [New Field](#new-field)  
+[Table Creation](#table-creation)   
 [Tableau graphs Example](#tableau-graphs-Example)  
 
 ![](https://github.com/auto-mate/CheatSheetWiki/blob/master/TableaGraphExample.png)
@@ -125,3 +126,11 @@ Where some criteria are calculated fields
 Use Data/Edit Relationships, Select Primary and Secondary Tables and Add Links as required.  NB You can change the data in a field by making a calculated field and use the calculated field to make the join.
 
 NB links show a red chain symbol when in use.
+
+## Table Creation  
+
+Drag Analysis Fields to Row And Columns and drop value field in Marks and set value to Text (and Marks to Text if required).
+
+If you want to use most of the measures Drag Required Fields into Rows And Cols if desired then drag "Measure Names" into Rows or Columns as desired then drop "Measure Values" into Marks.  Set Type to Text and remove non required items. NB this can be done in the filter which will appear. 
+
+
