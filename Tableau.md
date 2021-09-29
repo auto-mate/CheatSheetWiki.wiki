@@ -2,6 +2,7 @@
 [Case Examples](#case-examples)  
 [Data Filters](#data-filters)  
 [Datetime To Date](#datetime-to-date)  
+[IF](#if)  
 [Linking Data Fields](#linking-data-fields)  
 [Makedate Examples](#makedate-examples#)  
 [New Field](#new-field)  
@@ -133,4 +134,12 @@ Drag Analysis Fields to Row And Columns and drop value field in Marks and set va
 
 If you want to use most of the measures Drag Required Fields into Rows And Cols if desired then drag "Measure Names" into Rows or Columns as desired then drop "Measure Values" into Marks.  Set Type to Text and remove non required items. NB this can be done in the filter which will appear. 
 
+
+## IF
+
+    IF [<SOME_FIELD_1>] = '<SOME_STRING>' AND [<SOME_FIELD_2>] = [<SOME_DATE>] THEN  
+        [<SOME_FIELD_X>] * 100
+    ELSE  
+        0  
+    END  
 
