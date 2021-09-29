@@ -2,7 +2,8 @@
 [Case Examples](#case-examples)  
 [Data Filters](#data-filters)  
 [Datetime To Date](#datetime-to-date)  
-[MAKEDATE Examples](#makedate-examples#)  
+[Linking Data Fields](#linking-data-fields)  
+[Makedate Examples](#makedate-examples#)  
 [New Field](#new-field)  
 [Tableau graphs Example](#tableau-graphs-Example)  
 
@@ -118,3 +119,9 @@ Filters on Incoming Data can include formulas e.g.
     AND MIN([<SOME_DATE_FIELD>]) >= [FirstDayOfMonth]
 
 Where some criteria are calculated fields
+
+## Linking Data Fields
+
+Use Data/Edit Relationships, Select Primary and Secondary Tables and Add Links as required.  NB You can change the data in a field by making a calculated field and use the calculated field to make the join.
+
+
