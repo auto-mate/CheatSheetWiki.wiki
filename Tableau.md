@@ -2,6 +2,7 @@
 [Case Examples](#case-examples)  
 [Data Filters](#data-filters)  
 [Datetime To Date](#datetime-to-date)  
+[Graph Creation](#graph-creation)  
 [IF](#if)  
 [Linking Data Fields](#linking-data-fields)  
 [Makedate Examples](#makedate-examples#)  
@@ -142,4 +143,22 @@ If you want to use most of the measures Drag Required Fields into Rows And Cols 
     ELSE  
         0  
     END  
+
+## Graph Creation
+
+For example with Date as X/base  parameter:
+
+Drag Date into Columns. Change to (Exact Date)
+Drag "Measure Values" into Rows  
+Remove unwanted items in Filters Card.
+
+To Color: Click icon next to Measure Names in Marks Card and choose color, click large color button in Marks to change colors.
+
+To Mark End of Line with data value right clik on node and select Mark Label/Always Show
+
+Click Header To Change
+
+Axis: Right click on Axis and Edit Axis 
+
+Include a second Axis:  Drag Data For Second Axis to Rows, Click on its tab in the rows just created and select Dual Axis.  Change Axis scale/color etc to suit.
 
