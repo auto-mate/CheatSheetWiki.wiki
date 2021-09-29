@@ -124,4 +124,4 @@ Where some criteria are calculated fields
 
 Use Data/Edit Relationships, Select Primary and Secondary Tables and Add Links as required.  NB You can change the data in a field by making a calculated field and use the calculated field to make the join.
 
-
+NB links show a red chain symbol when in use.
