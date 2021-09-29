@@ -1,6 +1,8 @@
 # TABLEAU
 [Case Examples](#case-examples)  
-[MAKEDATE Examples](makedate-examples#)  
+[Data Filters](#data-filters)  
+[Datetime To Date](#datetime-to-date)  
+[MAKEDATE Examples](#makedate-examples#)  
 [New Field](#new-field)  
 [Tableau graphs Example](#tableau-graphs-Example)  
 
@@ -95,7 +97,7 @@ Example For a field called Yesterday
 
 ## Case Examples  
 
-    CASE MID([<SOME_FIELD>],12,3)  
+    CASE MID(TRIM([<SOME_FIELD>]),12,3)  
     WHEN '<SOME_VAL_1>' THEN '<SOME_NEW_VAL_1>'  
     WHEN '<SOME_VAL_1>' THEN '<SOME_NEW_VAL_2>'  
     ELSE  
@@ -104,3 +106,15 @@ Example For a field called Yesterday
 
 
 
+## Datetime To Date  
+
+    DATE([<SOME_DATETIME>])  
+
+## Data Filters  
+
+Filters on Incoming Data can include formulas e.g.
+
+        MAX([<SOME_DATE_FIELD>]) <  [Yesterday] 
+    AND MIN([<SOME_DATE_FIELD>]) >= [FirstDayOfMonth]
+
+Where some criteria are calculated fields
