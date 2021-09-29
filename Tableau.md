@@ -7,6 +7,7 @@
 [Linking Data Fields](#linking-data-fields)  
 [Makedate Examples](#makedate-examples#)  
 [New Field](#new-field)  
+[Parameters](#parameters)  
 [Table Creation](#table-creation)   
 [Tableau graphs Example](#tableau-graphs-Example)  
 
@@ -161,4 +162,17 @@ Click Header To Change
 Axis: Right click on Axis and Edit Axis 
 
 Include a second Axis:  Drag Data For Second Axis to Rows, Click on its tab in the rows just created and select Dual Axis.  Change Axis scale/color etc to suit.
+
+## Parameters  
+
+Right click in Measures Area (bottom left) and click Create Parameter.
+Name New Parameter in Pop Up
+Select Type. etc
+Use LIST or RANGE if required and ADD Data Direct From Field or Paste in
+Right click on new parameter and Show Parameter Control
+
+If using for selection drag the selection field into the Filters and select Condition/By Formula and enter [Field Name]=[Parameter Name]
+(You may need to do this twice for both joined fields where there is a join)
+
+
 
