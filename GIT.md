@@ -9,6 +9,7 @@
 * [show diff](#show-diff)
 * [make actual files or the working copy reflect a branch](#make-actual-files-or-the-working-copy-reflect-a-branch)
 * [merge](#merge)
+* [Name and Email](#name-and-email)  
 * [show a commit file in windows CMD](#show-a-commit-file-in-windows-cmd)
 * [restore earlier committed file in windows CMD](#restore-earlier-committed-file-in-windows-cmd)
 * [shared network walkthrough](#shared-network-walkthrough)
@@ -255,3 +256,9 @@ reset to working files to master
 ## gitignore
 
 add a .gitignore file before any other and commit withe content you dont want.  Once a file is in the repo it will be tracked whatever you put in .gitignore !
+
+## Name And Email  
+
+    git config --global user.email "<SOME_FIRST_NAME.SOME_SECOND_NAME>"  
+    git config --global user.email "<SOME_NAME@SOME.COM>"  
+
