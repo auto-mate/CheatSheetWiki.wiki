@@ -15,6 +15,7 @@
 * [show a commit file in windows CMD](#show-a-commit-file-in-windows-cmd)
 * [restore earlier committed file in windows CMD](#restore-earlier-committed-file-in-windows-cmd)
 * [shared network walkthrough](#shared-network-walkthrough)
+* [reset to match remote](#reset-to-match-remote)  
 * [roll back and return](#roll-back-and-return)
 * [Simple Restore](#simple-restore)
 * [View Remote](#view-remote)
@@ -321,3 +322,18 @@ Run "git init --bare" in the directory where creating master repo to push pull f
 Run "git init" in the directory where there are files to work on or use, then use as standalone or clone from the --bare repo set up as the archive repo.  
 
 create a .gitignore in the dev location from the start, once committed a file stays that way.  
+
+## reset to match remote  
+
+Delete your folder and git clone again from its parent folder  
+
+OR  
+
+If required save your current work first
+
+    git commit -a -m "Pre Reset Work"  
+    git branch Pre-Reset-Work  
+
+    git fetch <remote-name-e.g.-origin>  
+    git reset --hard <remote-name-e.g.-origin>/<remote-branch-e.g./master>  
+
