@@ -16,7 +16,8 @@
 * [restore earlier committed file in windows CMD](#restore-earlier-committed-file-in-windows-cmd)
 * [shared network walkthrough](#shared-network-walkthrough)
 * [reset to match remote](#reset-to-match-remote)  
-* [roll back and return](#roll-back-and-return)
+* [roll back and return](#roll-back-and-return)  
+* [roll back git database](#roll-back-git-database)  
 * [Simple Restore](#simple-restore)
 * [View Remote](#view-remote)
 
@@ -363,4 +364,21 @@ If required save your current work first
 
     git fetch <remote-name-e.g.-origin>  
     git reset --hard <remote-name-e.g.-origin>/<remote-branch-e.g./master>  
+
+## roll back git database  
+
+In Dev 
+
+roll back git database
+
+    :: to go back one revision
+    git reset HEAD~1  
+
+    :: if you want to reset the working copy back to the last commit run 
+
+    git checkout .  
+
+    :: remove any untracked items with (remove --dry-run if happy)  
+    git clean -f  --dry-run
+    git clean -fd --dry-run 
 
