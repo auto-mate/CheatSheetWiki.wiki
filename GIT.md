@@ -6,6 +6,7 @@
 * [commit](#commit) 
 * [Excel](#excel)  
 * [gitignore](#gitignore) 
+* [git init](#git-init) 
 * [show changed files](#show-changed-files)
 * [show diff](#show-diff)
 * [make actual files or the working copy reflect a branch](#make-actual-files-or-the-working-copy-reflect-a-branch)
@@ -312,3 +313,11 @@ add a .gitignore file before any other and commit withe content you dont want.  
             Debug.Print strOutput
         Set sh = Nothing
     End Sub
+
+## git init  
+
+Run "git init --bare" in the directory where creating master repo to push pull from.  
+
+Run "git init" in the directory where there are files to work on or use, then use as standalone or clone from the --bare repo set up as the archive repo.  
+
+create a .gitignore in the dev location from the start, once committed a file stays that way.  
