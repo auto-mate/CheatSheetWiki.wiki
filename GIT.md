@@ -323,6 +323,33 @@ Run "git init" in the directory where there are files to work on or use, then us
 
 create a .gitignore in the dev location from the start, once committed a file stays that way.  
 
+add files with * or filename
+
+    git add *
+
+update files with 
+
+    git commit -a -m "<YourMessage>"   
+
+
+refresh with 
+
+    git pull  
+
+send to remote with 
+
+   git push  
+
+in production bring upto date with  
+
+    :: run git log to show last commit - copy hash  
+    git log  
+    git pull  
+    :: if there is a problem rest with hash from above  
+    git checkout hash  
+
+
+
 ## reset to match remote  
 
 Delete your folder and git clone again from its parent folder  
