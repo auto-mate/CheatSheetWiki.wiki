@@ -338,14 +338,14 @@ refresh with
 
 send to remote with 
 
-   git push  
+    git push  
 
-in production bring upto date with  
+in production bring up to date with  
 
     :: run git log to show last commit - copy hash  
     git log  
     git pull  
-    :: if there is a problem rest with hash from above  
+    :: if there is a problem reset with hash from above  
     git checkout hash  
 
 
