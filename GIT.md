@@ -20,6 +20,7 @@
 * [roll back git database](#roll-back-git-database)  
 * [Simple Restore](#simple-restore)
 * [View Remote](#view-remote)
+* [In VSC](#in-vsc)   
 
 ### status
 
@@ -382,3 +383,120 @@ roll back git database
     git clean -f  --dry-run
     git clean -fd --dry-run 
 
+
+## In VSC  
+
+For an (On Site Archive/Dev/Production Model)  
+
+**Set Up**  
+**User**  
+* git config --global user.email "<SOME_FIRST_NAME.SOME_SECOND_NAME>"  
+* git config --global user.email "<SOME_NAME\@SOME.COM>"  
+
+**In Archive Folder**  
+* git init --bare  
+
+**In Dev Folder**  
+* git init; 
+* git clone <path>;  
+_NB make a  .gitignore file;_  
+
+**Working in dev**  
+* git add * or .   
+* git commit -a -m "\<YourMessage>"   
+* git status (confirm local database status is ready)  
+* git pull  (to ensure using up to date repo)  
+* git push  
+
+**Working on a new branch**  
+_From master - Make New Branch_
+* git branch \<new branch name>  
+
+_To work in branch_  
+* git switch \<new branch name>  
+
+_Commit changes In Branch_  
+* git commit -a -m "your message"  
+
+_To Merge changes into master_  
+* git switch master  
+* git merge <new branch name>  
+
+_Send to archive_  
+* git push  
+	
+
+**Git merge conflicts in VSC**  
+
+_In VSC with GitLens use Accept Button to choose from options in conflict files   
+Save the amended file (you will still be in master)    
+Run Stage Changes option (you will still be in master)    
+At Command line (you will still be in master) Run_     
+ * git commit     
+
+_Edit Commit Info File it will display if Required and Close_    
+
+	
+
+
+**Working in Prod**  
+Initial Setup
+* git init; 
+* git clone \<path>;      
+
+Making Changes
+* git log (see where we are); 
+* git pull;   
+
+For any problem to reset immediately use   
+* git checkout \<last good hash from git log above> *  
+
+
+
+**A Little Extra**  
+
+**Problems in Dev**  
+Undo commit (keep running to step back)  
+Best way (leaves record)  
+* git revert <sha>   
+OR  
+* git reset HEAD~1 (OR git revert head to keep a record)  
+
+Reset working copy with  
+* Git checkout .  
+
+Merger errors  
+* git reset --merge  
+
+Change Message of last commit  
+* git commit --amend -m "new message"  
+
+
+**Branches**  
+List  
+* git branch   
+
+Make  
+* git branch "dev"  
+
+Switch  
+* git switch master  
+
+Merge  
+* git switch master;
+* git merge \<branchname>  
+
+Undo Merge (git merge --abort)  or  
+* git reset --hard \<shacode> (dangerous - get sha from git log before merge)  
+
+**Finding Errors**  
+Changes between any 2 shas    
+* git diff \<older_sha1> \<newer_sha2> \<blank or list of files>  
+
+**Set Files to a sha but keep all commits in database view**  
+Use * or list of file(s)  
+* git checkout <sha_you_want_to_go_back_to> *  
+
+**Set files and database all back to master**  
+* git checkout master *  
+(if any problems use git switch master and retry)  
