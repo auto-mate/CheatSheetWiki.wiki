@@ -12,7 +12,8 @@
 * [make actual files or the working copy reflect a branch](#make-actual-files-or-the-working-copy-reflect-a-branch)
 * [merge](#merge)
 * [Name and Email](#name-and-email)  
-* [show a commit file in windows CMD](#show-a-commit-file-in-windows-cmd)
+* [show a commit file in windows CMD](#show-a-commit-file-in-windows-cmd)  
+* [show old version of a file as command line output](#show-old-version-of-a-file-as-command-line-output)  
 * [restore earlier committed file in windows CMD](#restore-earlier-committed-file-in-windows-cmd)
 * [shared network walkthrough](#shared-network-walkthrough)
 * [reset to match remote](#reset-to-match-remote)  
@@ -500,3 +501,16 @@ Use * or list of file(s)
 **Set files and database all back to master**  
 * git checkout master *  
 (if any problems use git switch master and retry)  
+
+
+## show old version of a file as command line output  
+
+Requires / in windows too
+
+    git show <PartOfSha>:./filename  
+
+NB without ":"  
+
+    git show <PartOfSha> ./filename  
+
+will show changes  
