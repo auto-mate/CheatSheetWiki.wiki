@@ -413,7 +413,7 @@ Reset Count using Partition (Both give the same result)
 
 OR
 
-  SELECT           
+    SELECT           
       CASE     
         WHEN [SHOP NAME] IN ('Bakers', 'Butchers')    Then 'Food'    
         WHEN [SHOP NAME] IN ('Clothes')                Then 'Other'    
