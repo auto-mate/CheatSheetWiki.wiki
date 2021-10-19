@@ -26,6 +26,7 @@
 * [Open File and Read (Skip N Lines)](#open-file-and-read-skip-n-lines)
 * [Open File and Read (Skip X Lines :: Read Only First Y Lines)](#open-file-and-read-skip-x-lines--read-only-first-y-lines)
 * [Open File and Read (Skip X Lines :: Read Only First Y Lines :: Ignore Lines Matching a Simple Pattern)](#open-file-and-read-skip-x-lines--read-only-first-y-lines--ignore-lines-matching-a-simple-pattern)  
+* [Open A File And Write](#open-a-file-and-write)  
 * [Orphaned Processes](#orphaned-processes)  
 * [Outlook Not Spam Confirmation ](#outlook-not-spam-confirmation)  
 * [Parse Text](#parse-text)  
@@ -1023,3 +1024,8 @@ alt use of Where-Object (list contents of files in path)
     [System.Runtime.Interopservices.Marshal]::ReleaseComObject($objExcel);  
     Kill -Name Excel;  
 
+## Open A File And Write  
+
+
+    # optional -Append  
+    echo $someString | Out-File -Encoding <OPTIONS> -FilePath <PATH>   
