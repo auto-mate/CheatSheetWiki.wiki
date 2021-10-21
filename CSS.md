@@ -1,5 +1,6 @@
 # CSS
 [Box](#box)  
+[Box Model - Show Boxes on all items in a page](#show-box-model-boxes-on-all-items-in-a-page)  
 [Classes](#classes)  
 [Center An Element](#center-an-element)  
 [Display](#display)  
@@ -198,3 +199,10 @@ simple table view, set border for table,th,td and border-collapse on the table
 Use to wrap text around image
 Or divs to float next to rather than on top of each other  
 see clearfix hack for overflow issues
+
+
+## Show Box Model Boxes on all items in a page
+
+Add below to a style tag
+
+        * {border:solid; border-width:thin;border-color:red; ! important}
