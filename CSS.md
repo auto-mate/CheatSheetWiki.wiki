@@ -1,4 +1,5 @@
 # CSS
+[Box Model -New](#new-box-model)  
 [Box](#box)  
 [Box Model - Show Boxes on all items in a page](#show-box-model-boxes-on-all-items-in-a-page)  
 [Classes](#classes)  
@@ -11,6 +12,19 @@
 [Selectors](#selectors)  
 [Table](#table)  
 [Text](#text)  
+
+## New Box Model
+
+Use this for width and height to be as its value:
+
+    html {
+      box-sizing: border-box;
+    }
+
+    *, *::before, *::after {
+      box-sizing: inherit;
+    }
+
 
 ## Elements
 
