@@ -129,5 +129,24 @@ This can be standalone or use a template (e.g. siteMaster)
 * This menu also has an "Edit Columns..." option to Add Buttons/Paging and Sorting Options  
     
 ## SQL Data Display Fast      
+        
+* Add Web form with master page (choose page to add this to)
+* Add  <asp:GridView id="your id" runat = "server"> to new page between asp:Content tags
+* Go into design
+* Click > on gridview
+* Choose Data Source or pick new datasource
+  * Follow instructions
+  * Set up / paging/sorting/format options as required
+  *  In edit columns rename etc as required
+  *  Run f5
+  *  In edit columns add
+  *  Command field Edit/Update/Cancel;
+  * (changes will fail unless update commands are added to asp:SqlDataSource e.g.)
     
-    
+			        SelectCommand="SELECT * FROM [SOME_TABLE]"  
+			        UpdateCommand="UPDATE [SOME_TABLE] SET fieldNameToUp01=@fieldnameToUp01,... where firldnameForId=@firldnameForId";  
+			        DeleteCommand="<ADD_SQL>";  
+			        InsertCommand="<ADD_SQL>";  
+
+  * If setting a field as readonly add it as   
+    * DataKeyNames="col1"  or  DataKeyNames="col1,col2" etc in asp:gridview  
