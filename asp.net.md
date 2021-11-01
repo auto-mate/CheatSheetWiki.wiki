@@ -41,12 +41,12 @@ This can be standalone or use a template (e.g. siteMaster)
 * Add Page to Menu  
   * Open SiteMaster   
   * Copy  
-          
-       <li><a runat="server" href="~/About">About</a></li>  
-         
+        
+        <li><a runat="server" href="~/About">About</a></li>  
+        
   * Paste and change to  
-         
-       <li><a runat="server" href="~/T1">T1</a></li>    
+        
+        <li><a runat="server" href="~/T1">T1</a></li>    
          
    
 
