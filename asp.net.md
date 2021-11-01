@@ -4,6 +4,7 @@
   * [Add Master Page to Previous Page](#add-master-page-to-previous-page)  
   * [Add Page to Menu](#add-page-to-menu)  
   * [Add Code to aspx page](#add-code-to-aspx-page)  
+  * [Add Code to aspx.cs page](#add-code-to-aspx.cs-page)  
 * [Read Post Data](#read-postdata)  
 
 
@@ -60,10 +61,18 @@ This can be standalone or use a template (e.g. siteMaster)
     // Change <p>Hello</p> to  
     <p>Hello<%: DateTime.Now.Date %></p>  
 
+### Add Code to aspx.cs page  
 
+* Add the following in T1.aspx.cs  
+    
+    protected string retMyString()  
+                 {
+                    return "from function retMyString()";
+                 }
 
-
-
+* Add the following in T1.aspx  
+    
+    <p><%: retMyString() %></p>
 
 ## Read Post Data
 
