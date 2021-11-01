@@ -5,6 +5,7 @@
   * [Add Page to Menu](#add-page-to-menu)  
   * [Add Code to aspx page](#add-code-to-aspx-page)  
   * [Add Code to aspx.cs page](#add-code-to-aspx.cs-page)  
+* [SQL Data Display](#sql-data-display)  
 * [Read Post Data](#read-postdata)  
 
 
@@ -83,3 +84,19 @@ This can be standalone or use a template (e.g. siteMaster)
                 string   postDataName = this.Page.Request.Form.GetKey( 0 );
                 string[] postDataVal  = this.Page.Request.Form.GetValues( 0 );
             }
+
+
+
+## SQL Data Display  
+
+* Select menu options view/SQL Server Explorer  
+* Right click add sql server 
+* Select DB and connect  
+* In the properties get the connection string and copy  
+    (something like) DataSourse=...;Integrated Security=True etc...  
+* In web.config add
+    
+    <connectionStrings>  
+      <add name = "<YOUR_NAME_FOR_CON_STR>" connectionString="<YOUR_COPIED_STR>" >  
+    </connectionStrings>  
+
