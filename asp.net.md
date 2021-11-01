@@ -1,5 +1,54 @@
+* [Basic Walkthrough](#basic-walkthrough)  
 * [Read Post Data](#read-postdata)  
 
+
+## Basic Walkthrough
+
+Using VS2019
+
+* Create a new project 
+* Select ASP .NET Web Application (.NET Framework)  
+* Name aspNetWebApp
+* Create
+* Select Web Forms Option (  and HTTPS Options as required )
+* Run/F5 to see the basic framework on a dev server  
+  * this page is called default and can be edited as required
+
+### Adding a new page
+
+This can be standalone or use a template (e.g. siteMaster)  
+
+* Adding the new page  (No Template then Template Added later)
+  * In Solution Explorer
+  * Under Solution 'aspNetWebApp' (1 of 1 project)  select aspNetWebApp
+  * Right Click and add web form  
+  * Enter name e.g. T1  
+
+  * Test Page by entering "<p>Hello</p>" between the div on the new page.  and Press F5.  
+
+* Add Master Page to Previous Page (T1.aspx)
+  * Add Master PageFile="~/Site.Master" to <%@ Page Language="C#" AutoEventWireup="true" CodeBehind="T1.aspx.cs" Inherits="aspNetWebApp.T1" %>  
+  * T1.aspx should now look like the below  
+        
+        <%@ Page Title="?" Language="C#" MasterPageFile="~/Site.Master" AutoEventWireup="true" CodeBehind="T1.aspx.cs" Inherits="aspxSqlServer.T1" %>  
+        <asp:Content ID="BodyContent" ContentPlaceHolderID="MainContent" runat="server">  
+           <div>  
+               <p>Hello</p>  
+           <div>  
+        </asp:Content>  
+
+
+* Add Page to Menu  
+  * Open SiteMaster   
+  * Copy  
+          
+       <li><a runat="server" href="~/About">About</a></li>  
+         
+  * Paste and change to  
+         
+       <li><a runat="server" href="~/T1">T1</a></li>    
+         
+   
 
 ## Read Post Data
 
