@@ -100,3 +100,31 @@ This can be standalone or use a template (e.g. siteMaster)
       <add name = "<YOUR_NAME_FOR_CON_STR>" connectionString="<YOUR_COPIED_STR>" >  
     </connectionStrings>  
 
+* In the page to display the data add (change ID "GV" as required)  
+    
+    <asp:GridView ID="GV" AutoGeneratecolumns="true" runat="server">
+    </asp:GridView>
+
+*  In the associated aspx.cs file add
+
+            // *** Add this inside the Page_Load function ***  
+    
+            //Connection String DataBaseConnectionString  
+            string dbConStr = ConfigurationManager.ConnectionStrings["<YOUR_CON_NAME>"].ConnectionString;  
+            var queryStr = "SELECT * FROM ETC...";  
+            var dbConn = new SqlConnection(dbConStr);  
+            var dbAdpt = new SqlDataAdapter(queryStr, dbConn);  
+            var comBld = new SqlCommandBuilder(dbAdpt);  
+                
+            var ds = new DataSet();  
+            dbAdpt.Fill(ds);  
+            // change GV for the id you used (GV will only appear in intellisense/be valid if GV has runat="server" attribute set)  
+            GV.DataSource = ds.Tables[0];  
+            GV.DataBind();  
+
+    
+    
+    
+    
+    
+    
