@@ -1,4 +1,8 @@
 * [Basic Walkthrough](#basic-walkthrough)  
+  * [Create a new project](#create-a-new-project)  
+  * [Adding a new page](#adding-a-new-page)  
+  * [Add Master Page to Previous Page](#add-master-page-to-previous-page)  
+  * [Add Page to Menu](#add-page-to-menu)  
 * [Read Post Data](#read-postdata)  
 
 
@@ -26,7 +30,8 @@ This can be standalone or use a template (e.g. siteMaster)
 
   * Test Page by entering "<p>Hello</p>" between the div on the new page.  and Press F5.  
 
-* Add Master Page to Previous Page (T1.aspx)
+### Add Master Page to Previous Page 
+  * Previous Page  = T1.aspx
   * Add Master PageFile="~/Site.Master" to <%@ Page Language="C#" AutoEventWireup="true" CodeBehind="T1.aspx.cs" Inherits="aspNetWebApp.T1" %>  
   * T1.aspx should now look like the below  
         
@@ -38,7 +43,7 @@ This can be standalone or use a template (e.g. siteMaster)
         </asp:Content>  
 
 
-* Add Page to Menu  
+### Add Page to Menu  
   * Open SiteMaster   
   * Copy  
         
