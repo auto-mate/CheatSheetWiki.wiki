@@ -6,7 +6,8 @@
   * [Add Code to aspx page](#add-code-to-aspx-page)  
   * [Add Code to aspx.cs page](#add-code-to-aspx.cs-page)  
 * [SQL Data Display](#sql-data-display)  
-* [SQL Data Display Fast]()  
+* [SQL Data Display Fast](#sql-data-display-fast)  
+* [SQL Data Display Manual](#sql-data-display-manual)  
 * [Read Post Data](#read-postdata)  
 
 
@@ -150,3 +151,47 @@ This can be standalone or use a template (e.g. siteMaster)
 
   * If setting a field as readonly add it as   
     * DataKeyNames="col1"  or  DataKeyNames="col1,col2" etc in asp:gridview  
+
+## SQL Data Display Manual  
+
+Copy T1 to T2  fo manual version  
+
+* remove content so only below remains  
+    
+    <%@ Page Language="C#" MasterPageFile="~/Site.Master" AutoEventWireup="true" CodeBehind="T2.aspx.cs" Inherits="aspNetWebApp.T2" %>
+	<asp:Content ID="BodyContent" ContentPlaceHolderID="MainContent" runat="server">
+            <div id = "Barry">
+            </div>
+	</asp:Content>
+
+
+		• View code and change to class T2 and Page_load to 
+			protected void Page_Load(object sender, EventArgs e)
+			        {
+			
+			            string dbConf = ConfigurationManager.ConnectionStrings["<YOUR_STRING>"].ConnectionString;
+			            var qry = "SELECT * FROM [<YOUR_DATA_TABLE>]";
+			            var dbCon = new SqlConnection(dbConf);
+			            var dbAdpt = new SqlDataAdapter(qry, dbCon);
+			            var comBld = new SqlCommandBuilder(dbAdpt);
+			
+			            var ds = new DataSet();
+			            dbAdpt.Fill(ds);
+			
+			            string outStr = "<table>";
+			
+			           int rw = ds.Tables[0].Rows.Count;
+			            for ( int n = 0; n < rw; n++ )
+			            {
+			                //string d1 = ds.Tables[0] 
+                                        // assumes just 2 cols
+			                DataRow x = ds.Tables[0].Rows[n]; //  .Field(n,0)  //.Field[0];
+			                outStr += "<tr><td>" + x.ItemArray[0].ToString() + "</td>";
+			                outStr += "<td>"     + x.ItemArray[1].ToString() + "</td></tr>";
+			
+			            }
+			
+			            outStr += "</table>";
+			            /* barry has to be runat="server" to appear in intellisense / be valid etc */
+			            Barry.InnerHtml = outStr;
+			        }
