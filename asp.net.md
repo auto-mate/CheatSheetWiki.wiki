@@ -6,6 +6,7 @@
   * [Add Code to aspx page](#add-code-to-aspx-page)  
   * [Add Code to aspx.cs page](#add-code-to-aspx.cs-page)  
 * [SQL Data Display](#sql-data-display)  
+* [SQL Data Display Fast]()  
 * [Read Post Data](#read-postdata)  
 
 
@@ -123,8 +124,10 @@ This can be standalone or use a template (e.g. siteMaster)
             GV.DataBind();  
 
     
+* In the aspx page select the Design view (bottom left of code pane)  
+* You can click on the grid select "Auto Format..." from a popup menu to style  
+* This menu also has an "Edit Columns..." option to Add Buttons/Paging and Sorting Options  
     
-    
-    
+## SQL Data Display Fast      
     
     
