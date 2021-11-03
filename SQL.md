@@ -1,4 +1,15 @@
 # SQL
+
+## Determine a string  
+Make text file  
+Rename <NAME>.udl  
+Double Click File  
+Enter Details  
+Test Connection  
+If OK click OK else edit  
+Open with Notepad and extract string  
+
+
 * [Add and Delete User](#add-and-delete-user)  
 * [@ At Variable](#at-variable)  
 * [Accounts](#orphaned-accounts)  
