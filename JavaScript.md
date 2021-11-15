@@ -13,6 +13,7 @@
 [Concatanate](#Concatanate)  
 [Convert](#parseInt)  
 [Common Commands](#common-commands)  
+[Copy Element Text](#copy-element-text)  
 [Direct Download](#direct-download)   
 [Event Listener](#event-listener)   
 [getElementById](#getelementbyid)  
@@ -734,3 +735,13 @@ Options 'beforeBegin', 'afterBegin', 'beforeEnd', or 'afterEnd'.
 
     <Some_New_Element> = document.createElement("div");  
     document.getElementById("<Some_Existing_Element>").insertAdjacentElement("afterEnd",<Some_New_Element>)  
+
+
+## Copy Element Text  
+
+        function copy(id) {
+            window.getSelection().selectAllChildren(
+                document.getElementById(id)
+            );
+            document.execCommand('copy');
+        }
