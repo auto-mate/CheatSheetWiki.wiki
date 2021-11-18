@@ -21,6 +21,7 @@
 [Inject / Reload External Script](#inject-or-reload-external-script)  
 [Insert Element](#insert-element)  
 [Image From String](#image-from-string)  
+[Loop Objects](#loop-objects)  
 [onclick](#onclick)  
 [operators](#operators)  
 [ploty.js](#ploty-js)  
@@ -745,3 +746,13 @@ Options 'beforeBegin', 'afterBegin', 'beforeEnd', or 'afterEnd'.
             );
             document.execCommand('copy');
         }
+
+
+## Loop Objects  
+
+    STR = "";
+    for (let <SOME_VAR> in <SOME_OBJECT>) {
+
+        STR += <SOME_OBJECT>[<SOME_VAR>].<SOME_NAME_OF_ITEM>;
+
+    }
