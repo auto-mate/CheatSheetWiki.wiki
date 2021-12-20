@@ -1,5 +1,6 @@
 # TABLEAU
 [Case Examples](#case-examples)  
+[CHEAT SHEET](#cheat-sheet)  
 [Data Filters](#data-filters)  
 [Datetime To Date](#datetime-to-date)  
 [Graph Creation](#graph-creation)  
@@ -175,4 +176,95 @@ If using for selection drag the selection field into the Filters and select Cond
 (You may need to do this twice for both joined fields where there is a join)
 
 
+
+## CHEAT SHEET
+
+	RC = Right Click, LC = Left Click etc.
+	
+	• Show Me - Select Fields with ctrl + (click on field) then select show me
+
+	• Devise Specific - Toggle on/off with Device Preview
+		○ Select Phone/Tablet etc. click "Add <Device> Layout"
+		○ Format - once added wont change other views
+		○ Use initial dashboard as a template as only items on here can be used in device dashboards
+
+	• Dual Axis Graph 
+		○ Two Fields
+			§ Drag field to cols (X axis)
+			§ Drag two fields to rows
+			§ Right click on rows and select dual axis
+			§ Right click on axis and select Synchronise
+		○ Multiple 
+			• Drag field to cols for (X axis)
+			• Drag Field to rows for line/bar etc.
+			• Drag Field to left of graph till two bars || sign visible and drop 
+			• Continue for as many lines/bars as required
+			• Drag Field to rows for new graph type (e.g. line if bar) or vice versa etc.
+			• Change new field to desired graph type
+			• Right click on left axis of bottom graph and choose dual axis
+			• Swap item positions in row shelves to move forward or back like z-index
+			• Set axis as desired
+
+		
+
+
+	• Table means the same as crosstab or pivot
+		○ Use measure names and drag to centre.
+
+	• Hierarchy - for auto levels +/- ( duplicate a field in the hierarcy to use without the drill down option )
+
+	• Formatting can Copy from a Worksheet tab to another Worksheet tab (only copies formats for items in format Tab (Pane on Left) )
+
+	• Tooltip  
+		○ Show Graph/Table in tooltip -  Insert Sheet into tooltip to show mini graph etc.
+			§ Option use entire view if to big or change default size from 300*300
+		○ <ATTR(Field1)><ATTR(Field2)>  If these strings <ATTR(Field1)> and <ATTR(Field2)> etc. are colored differently and are F1/F2 are calculations such that others evaluate to "" only the remaining one will display and be in the set color.  E.g. their could be three evaluating to Reg Green and Amber.
+	
+	
+	• Sorting - Use 
+		○ Axis buttons or 
+		○ Manual - drag to required position
+		○ Click on pill in row/col shelf
+		○ Nested sort use axis button 
+	• Groups - for a lot of small items they can be changed to just one category e.g. other 
+		○ Right click dimension and Create/Group (creates new pill with the grouping in it)
+		○ OR select multiple rows in result and  right click group
+		○ Include Other Option - Right click on pill with group select "include other" - switches non grouped into one category - Other
+	• Sets - Use sets to highlight specific items, - 
+		○ sets can be combined inclusive/exclusive etc. e.g. by dropping on color in marks card to show in/out (i.e. IN/OUT of set)
+	• Set Actions
+		○ Select Field for Set RC
+		○ Create/Set options
+			§ Change Name and OK
+		○ Worksheet menu/Actions /Add/Change Set Values
+			§ Select Name/Where its applied and invoke method plus target set
+		○ Use By dropping on say color in marks or adding to formula
+		○ Actions in tooltips set by action not tooltip editor
+
+
+	• Level of Detail LOD - Select Fields with ctrl + (click on field) then create calculation (Not Available!!!!)
+
+	• Filters
+		○ Use ALL (allows new items to be auto included in the filter!!)
+		○ Different for Measure/Dimension
+		○ Formula Like SQL Having Clause
+		○ Dates have some presets
+			§ Last X years etc
+		○ Interactive
+			§ Have option for where they are used click ^ (C^)
+			§ Customise (include search/All etc)
+			§ Only Relevant (pre filtered excluded) or all option 
+		○ Individual Record Vs Category filtering
+			§ Drag val e.g. profit to filters choose all to filter at record level or sum to filter at summary level
+		○ Context filters - these are applied first - efficiency?
+				
+			
+
+	• Discrete will create chunks e.g. year/qtr , continuous would be datetime
+
+	• Parameters
+		○ Use in formula e.g. Drilling on A crosstab example
+		○ Use in 
+		
+	• Dashboard containers (Objects Vert/Horiz) resize where there is less/more data to show
 
