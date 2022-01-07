@@ -57,6 +57,8 @@ Open with Notepad and extract string
   * [IF](#if)  
   * [TABLE Exits And Drop](#table-exits-and-drop)  
 * [Offset / Pagination](#pagination)
+* [OpenQuery](#openquery-and-oracle)  
+* [Oracle via SQL Server](#openquery-and-oracle)  
 * [Orphaned Accounts](#orphaned-accounts)
 * [Password Change](#password-change)  
 * [**PERFORMANCE**](#performance)  
@@ -1811,3 +1813,28 @@ Create Subqueries outside main query using WITH SubQ_01_Name AS (SOME SQL),SubQ_
 
     USE [master]
     DROP LOGIN [<USER_ID>]
+
+## Openquery and Oracle
+
+See Active Directory for other examples
+
+For Linked Server 
+* Use OraOLEDB.Oracle and check "Allow inprocess" in Providers Section.
+When Adding 
+* Name Linked Server in dialog
+* Select Provider ORACLE
+* Data Source = (DESCRIPTION=(ADDRESS_LIST=(ADDRESS=(PROTOCOL=TCP)(HOST=<SERVER_ADDRESS>)(PORT=<YOUR_PORT_NO>)))(CONNECT_DATA=(SERVICE_NAME=<YOUR_SERVICE_NAME>)))
+Security Tab Add Remote Login and Password (4th option)
+
+
+
+Example for top 10 rows  
+
+    SELECT 
+    	* 
+    FROM 
+    	OPENQUERY( <LINKED_SERVER_NAME>,
+    
+    	'SELECT * FROM (SELECT * FROM <TABLE_NAME>) WHERE ROWNUM<10'
+
+    ) 
