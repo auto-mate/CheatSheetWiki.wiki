@@ -10,6 +10,7 @@
 * [Delete Files By Date](#delete-files-by-date)  
 * [Date](#date)
 * [Dir](#dir)
+* [dotnet](#dotnet)  
 * [Drive Space](#drive-space)  
 * [Email](#email)  
 * [Excel](#excel)  
@@ -1029,3 +1030,10 @@ alt use of Where-Object (list contents of files in path)
 
     # optional -Append  
     echo $someString | Out-File -Encoding <OPTIONS> -FilePath <PATH>   
+
+## dotnet  
+
+  To use .net methods enter as below  
+
+    Enter as [Namespace.Class]::Method
+    
