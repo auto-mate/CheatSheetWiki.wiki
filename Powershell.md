@@ -14,6 +14,7 @@
 * [Drive Space](#drive-space)  
 * [Email](#email)  
 * [Excel](#excel)  
+* [File Is Locked check](#file-is-locked-check)  
 * [For](#for)  
 * [ForEach-Object](#foreach-object)  _example line count in files_
 * [Form - Simple](#form---simple )
@@ -34,6 +35,7 @@
 * [Parse Program For SAP Reports](#parse-program-for-sap-reports)  
 * [Ping Port](#ping-port)  
 * [Reference](#general-reference)  
+* [Set Working Directory](set-working-directory)  
 * [Snippets ISE Only](#snippets-ise-only)  
 * [SQL](#sql)  
 * [Top](#top)  
@@ -969,6 +971,22 @@ for ( $n = 0; $n -lt $data.Tables[0].Rows.Count; $n++ ) {
      $outRow;
 }
 
+### easy sql
+
+    # Read Data to $data
+    $data = Invoke-Sqlcmd -ServerInstance "<SOME_SERVER>" -Database "<SOME_DATABASE>" -Query "SELECT TOP 10 * FROM <SOME_TABLE>"
+
+    # get a field count if needed
+    foreach ($prop in  Get-Member -InputObject $data[0] -MemberType Property ) {$ctr ++}
+
+    # loop records
+    foreach ($rec in $data) { 
+        # loop fields
+        for ($i=0; $i -lt $ctr; $i++) {    
+            $rec[$i];
+        }
+    }
+
 
 ## Delete Files By Date  
 
@@ -1039,3 +1057,21 @@ alt use of Where-Object (list contents of files in path)
 
     Enter as [Namespace.Class]::Method
     
+
+
+## File Is Locked check
+
+function waitTillFileUnLocked($fileName) {
+    $loopEnd="f"
+    while ($loopEnd -eq "f") { 
+      Wait-Event -Timeout 1
+      try{
+        [System.IO.File]::OpenWrite($fileName).close();
+        $loopEnd="t"
+      } catch {}
+    }
+  }
+
+## Set Working Directory
+
+    Set-Location -path $PSScriptRoot
