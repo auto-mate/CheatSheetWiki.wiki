@@ -9,7 +9,8 @@
 * [Cmd Dos use in PS sheduled tasks backup](#cmd-dos-use-in-ps-sheduled-tasks-backup)  
 * [Delete Files By Date](#delete-files-by-date)  
 * [Date](#date)
-* [Dir](#dir)
+* [Dir](#dir)  
+* [Dot Sourcing](#dot-sourcing)  
 * [dotnet](#dotnet)  
 * [Drive Space](#drive-space)  
 * [Email](#email)  
@@ -1075,3 +1076,10 @@ alt use of Where-Object (list contents of files in path)
 ## Set Working Directory
 
     Set-Location -path $PSScriptRoot
+
+## Dot Sourcing  
+
+To load a function in external file in the current file
+
+    . .\<filename.ps1>
+    . .\<SomeFolder>\<SomeFile.ps1>
