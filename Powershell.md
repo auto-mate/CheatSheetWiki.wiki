@@ -1061,16 +1061,16 @@ alt use of Where-Object (list contents of files in path)
 
 ## File Is Locked check
 
-function waitTillFileUnLocked($fileName) {
-    $loopEnd="f"
-    while ($loopEnd -eq "f") { 
-      Wait-Event -Timeout 1
-      try{
-        [System.IO.File]::OpenWrite($fileName).close();
-        $loopEnd="t"
-      } catch {}
-    }
-  }
+    function waitTillFileUnLocked($fileName) {  
+        $loopEnd="f"  
+        while ($loopEnd -eq "f") {   
+          Wait-Event -Timeout 1  
+          try{  
+            [System.IO.File]::OpenWrite($fileName).close();  
+            $loopEnd="t"  
+          } catch {}  
+        }  
+      }  
 
 ## Set Working Directory
 
