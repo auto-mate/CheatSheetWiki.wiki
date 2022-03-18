@@ -343,6 +343,8 @@ Run From a batch file.
        comment
     #>
 
+    backtick ` for line continuation.
+
     verb-noun naming convention
 
     tab to auto complete
