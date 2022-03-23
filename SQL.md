@@ -11,6 +11,7 @@ Open with Notepad and extract string
 
 
 * [Add and Delete User](#add-and-delete-user)  
+* [Add Users own private schema](#add-users-own-private-schema)  
 * [@ At Variable](#at-variable)  
 * [Accounts](#orphaned-accounts)  
 * [AD and LDAP](#ad-and-ldap)  
@@ -1671,6 +1672,9 @@ see [MS Docs](https://docs.microsoft.com/en-us/sql/t-sql/statements/grant-transa
 
 view permissions of a user
 
+    
+
+
     USE <DB_NAME>
     GO
 
@@ -1838,3 +1842,21 @@ Example for top 10 rows
     	'SELECT * FROM (SELECT * FROM <TABLE_NAME>) WHERE ROWNUM<10'
 
     ) 
+
+## Add Users own private schema
+
+    /* CREATE SCHEMA FOR USER TO FULLY OWN WITHOUT ACCESS TO OTHE DATA */  
+
+    USE <SOME_DATABASE>;    
+
+    CREATE ROLE <SOME_ROLE_NAME> AUTHORIZATION dbo;  
+
+    EXEC sp_addrolemember <SOME_ROLE_NAME>, <SOME_USER>;  
+    GO  
+    CREATE SCHEMA <SOME_SCHEMA_NAME> AUTHORIZATION <SOME_ROLE_NAME>;  
+    GO  
+
+    GRANT ALTER, DELETE, EXECUTE, INSERT, REFERENCES, SELECT,  
+              UPDATE, VIEW DEFINITION ON SCHEMA::<SOME_SCHEMA_NAME> TO <SOME_ROLE_NAME>;  
+
+    GRANT CREATE TABLE, CREATE PROCEDURE, CREATE FUNCTION, CREATE VIEW TO <SOME_ROLE_NAME>;  
