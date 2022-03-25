@@ -1865,7 +1865,7 @@ Example for top 10 rows
 
 ## Home Network
 
-Requires 
+SQL Server Express Requires:  
 * TCP and Pipes on in sql config.
 * Firewall on server to allow tcp on private network for port 1433
 * Connection to be made as <server>,1433\<instance_name>
