@@ -38,6 +38,7 @@ Open with Notepad and extract string
 * [Extended Properties](#extended-properties)  
 * [FORMAT](#format)
 * [Grant Revoke Permissions](#grant-revoke-permissions)  
+* [Home Network](#home-network)  
 * [FirstLast](#firstlast)  
 * [Grouping Sets](#grouping-sets)
 * [Hash](#hash)
@@ -1860,3 +1861,12 @@ Example for top 10 rows
               UPDATE, VIEW DEFINITION ON SCHEMA::<SOME_SCHEMA_NAME> TO <SOME_ROLE_NAME>;  
 
     GRANT CREATE TABLE, CREATE PROCEDURE, CREATE FUNCTION, CREATE VIEW TO <SOME_ROLE_NAME>;  
+
+
+## Home Network
+
+Requires 
+* TCP and Pipes on in sql config.
+* Firewall on server to allow tcp on private network for port 1433
+* Connection to be made as <server>,1433\<instance_name>
+
