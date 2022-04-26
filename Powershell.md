@@ -98,6 +98,22 @@ Run From a batch file.
     SquareIt(4)
     DoubleIt(16)
 
+    # multi parameter example
+
+    function ConfirmFileExists( $fileDetails ) {
+        $dlList = Get-ChildItem $fileDetails[0];
+        foreach ($dl in $dlList ) {
+            # NB -eq is case sensitive
+            if ($dl.name -eq $fileDetails[1] ) { 
+                return $true;
+            }
+        }
+        return $false;
+    }
+
+    $result = ConfirmFileExists $ENV:USERPROFILE\Downloads\, "SomeFile.SomeExt";
+
+
 ## User Input - Simple
 ### Yes/No
 
