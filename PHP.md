@@ -1713,46 +1713,46 @@ Check a login:
         }
     }    
 
-check a username is valid:
+check a username is valid:  
 
 
-<?php
-
-    /* S E T T I N G S */
-    // Create a tree area to search
-    $ldaptree                   = "OU=<YOUR_CRITERIA>,OU=<YOUR_EXTRA_CRITERIA>,OU=<ECT>,DC=<YOUR_DOMAIN exclude .com etc>,DC=<COM or other per your domain>"; 
-    // User Login to Search For
-    $sAMAccountName             = "<LOGIN_TO_SEARCH_FOR>";
-    // Credentials 
-    $LDAP_Address               = "LDAP://<YOURDOMAIN>.com";
-    $domainSlashUser            = "<YOUR_DOMAIN>\<USER_ID>";
-    $passwordFordomainSlashUser = "<YOUR_PASSWORD FOR <YOUR_DOMAIN>\<USER_ID>";
-
-
-    /* C O N N E C T   S E T   U P   P R O T O C O L   A N D   B I N D  */
-    // Get A Connection Object with the Address
-    $ldapconn = ldap_connect( $LDAP_Address );
-
-    // Set Protocol to Version 3
-    ldap_set_option( $ldapconn, LDAP_OPT_PROTOCOL_VERSION, 3 );
-
-    // Bind with current users login
-    $ldapbind = ldap_bind( $ldapconn, $domainSlashUser, $passwordFordomainSlashUser);
-
-
-    /* A D D   F I L T E R   A N D   R U N */
-    // Set A Filter
-    $ldapFilter = "(sAMAccountName=".$sAMAccountName.")";
-
-    // Run the Search
-    $result = ldap_search( $ldapconn, $ldaptree, $ldapFilter ) or die ("Oh No!");
-
-    /* L O A D   R E S U L T S   T O   A R R A Y   A N D   O U T P U T   l o g i n   n a m e   s e a r c h e d   f o r   o r   " n o t   f o u n d " */
-    //  Echo the result
-    $data = ldap_get_entries( $ldapconn, $result );
-
-    if ( count( $data ) == 1 ) {
-        echo "not Found";
-    } else {
-        echo $data[0]["samaccountname"][0];
-    }
+<?php  
+  
+    /* S E T T I N G S */  
+    // Create a tree area to search  
+    $ldaptree                   = "OU=<YOUR_CRITERIA>,OU=<YOUR_EXTRA_CRITERIA>,OU=<ECT>,DC=<YOUR_DOMAIN exclude .com etc>,DC=<COM or other per your domain>";   
+    // User Login to Search For  
+    $sAMAccountName             = "<LOGIN_TO_SEARCH_FOR>";  
+    // Credentials   
+    $LDAP_Address               = "LDAP://<YOURDOMAIN>.com";  
+    $domainSlashUser            = "<YOUR_DOMAIN>\<USER_ID>";  
+    $passwordFordomainSlashUser = "<YOUR_PASSWORD FOR <YOUR_DOMAIN>\<USER_ID>";  
+  
+  
+    /* C O N N E C T   S E T   U P   P R O T O C O L   A N D   B I N D  */  
+    // Get A Connection Object with the Address  
+    $ldapconn = ldap_connect( $LDAP_Address );  
+  
+    // Set Protocol to Version 3  
+    ldap_set_option( $ldapconn, LDAP_OPT_PROTOCOL_VERSION, 3 );  
+  
+    // Bind with current users login  
+    $ldapbind = ldap_bind( $ldapconn, $domainSlashUser, $passwordFordomainSlashUser);  
+  
+  
+    /* A D D   F I L T E R   A N D   R U N */  
+    // Set A Filter  
+    $ldapFilter = "(sAMAccountName=".$sAMAccountName.")";  
+  
+    // Run the Search  
+    $result = ldap_search( $ldapconn, $ldaptree, $ldapFilter ) or die ("Oh No!");  
+  
+    /* L O A D   R E S U L T S   T O   A R R A Y   A N D   O U T P U T   l o g i n   n a m e   s e a r c h e d   f o r   o r   " n o t   f o u n d " */  
+    //  Echo the result  
+    $data = ldap_get_entries( $ldapconn, $result );  
+  
+    if ( count( $data ) == 1 ) {  
+        echo "not Found";  
+    } else {  
+        echo $data[0]["samaccountname"][0];  
+    }  
