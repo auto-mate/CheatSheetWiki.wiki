@@ -136,8 +136,14 @@ At Variable cont... getting var from _**SQL QUERY**_ (Example gets last user upd
     USE database; 
     
     CREATE TABLE database.dbo.table (
+      -- Optional If autoincrement is required (also made primary key here)
+      ID int IDENTITY(1,1) PRIMARY KEY, -- add ID as autocount field and Primary Key (No Dups)
+      -- Required Field Names and Types
       [FieldNameX] Varchar(MAX),
-      [FieldNameY] Varchar(MAX)
+      [FieldNameY] Varchar(MAX),
+      -- Optional ONE primary key statement if not used above
+      -- PRIMARY KEY ([ID],[FieldNameX],[FieldNameY]) -- Mix of these 3 fields can only appear once
+      -- PRIMARY KEY ([ID],[FieldNameX]) -- Mix of these 2 fields can only appear once
     )
 
     /* FIELD TYPES  
