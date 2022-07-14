@@ -36,6 +36,7 @@
 * [Parse Program For SAP Reports](#parse-program-for-sap-reports)  
 * [Ping Port](#ping-port)  
 * [Reference](#general-reference)  
+* [SAP Automation](#sap-automation)  
 * [Set Working Directory](#set-working-directory)  
 * [Snippets ISE Only](#snippets-ise-only)  
 * [SQL](#sql)  
@@ -1099,3 +1100,82 @@ To load a function in external file in the current file
 
     . .\<filename.ps1>
     . .\<SomeFolder>\<SomeFile.ps1>
+
+
+## SAP Automation
+
+    # F U N C T I O N S  F O R  U S E  I N  S C R I P T
+
+     #-Get-Property--------------------------------------------------------
+        function Get-Property {
+          param([__ComObject] $object, [String] $propertyName)
+          $objectType = [System.Type]::GetType($object)
+          $objectType.InvokeMember($propertyName,
+            "GetProperty", $NULL, $object, $NULL)
+        }
+
+      #-Invoke-Method-------------------------------------------------------
+        function Invoke-Method {
+          param([__ComObject] $object, [String] $methodName,
+            $methodParameters)
+          $objectType = [System.Type]::GetType($object)
+          $output = $objectType.InvokeMember($methodName,
+            "InvokeMethod", $NULL, $object, $methodParameters)
+          if ( $output ) { $output }
+        }
+
+
+    #-Wait Till File Unlocked------------------------------------------------
+    function waitTillFileUnLocked($fileName) {
+        $loopEnd="f"
+        while ($loopEnd -eq "f") { 
+          Wait-Event -Timeout 1
+          try{
+            [System.IO.File]::OpenWrite($fileName).close();
+            $loopEnd="t"
+          } catch {}
+        }
+      }
+
+    # S T A R T S  H E R E
+    Set-Location -path $PSScriptRoot
+    Clear-Host;
+
+    # KILL ANY OPEN SAP AND REOPEN WAIT 15SEC and CONTINUE
+    Stop-Process -Name saplogon -ErrorAction SilentlyContinue
+    start-Process -FilePath "C:\Program Files (x86)\SAP\FrontEnd\SAPgui\saplogon.exe" 
+    Wait-Event -Timeout 15
+
+    # S A P  I N I T I A L I S A T I O N
+
+    # Needed for [microsoft.visualbasic.Interaction] to exist
+    [System.Reflection.Assembly]::LoadWithPartialName("Microsoft.VisualBasic")
+
+    # C o n n e c t  t o  S A P
+
+    # if connection exists USE >> $connection  = Get-Property  $application "Children" @(0) 
+    $SapGuiAuto  = [microsoft.visualbasic.Interaction]::GetObject("SAPGUI")
+    $application = Invoke-Method $SapGuiAuto  "GetScriptingEngine"
+    # $connection  = $application.OpenConnection("<NAME-OF-CONNECTION-ON-MENU>") 
+    $connection  = $application.OpenConnectionByConnectionString("/R/<NAME>/G/<GROUP>", "true", "true")
+    $session     = Get-Property  $connection  "Children" @(0)
+    $session.findById("wnd[0]").maximize()
+
+    # L o g  i n t o  S A P
+
+    # Login
+    $session.FindById( "/app/con[0]/ses[0]/wnd[0]/usr/txtRSYST-BNAME" ).text = <UID>
+    $session.FindById( "/app/con[0]/ses[0]/wnd[0]/usr/pwdRSYST-BCODE" ).text = <PASSWORD>
+    $session.FindById( "/app/con[0]/ses[0]/wnd[0]/tbar[0]/btn[0]"     ).press()
+    # multilogon choose to run this script over any already running
+    try {
+        if ( $session.FindById( "/app/con[0]/ses[0]/wnd[1]" ).text() -eq "License Information for Multiple Logons") {
+            $session.FindById( "/app/con[0]/ses[0]/wnd[1]/usr/radMULTI_LOGON_OPT1" ).select()  #  radMULTI_LOGON_OPT3 to Terminate
+            $session.FindById( "/app/con[0]/ses[0]/wnd[1]/tbar[0]/btn[0]"          ).press()
+        }
+    }
+    catch {
+    Write-Output "No Earlier Logon"
+    }
+
+
