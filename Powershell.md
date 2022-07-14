@@ -35,6 +35,7 @@
 * [Outlook Not Spam Confirmation ](#outlook-not-spam-confirmation)  
 * [Parse Text](#parse-text)  
 * [Parse Program For SAP Reports](#parse-program-for-sap-reports)  
+* [Pipes](#pipes)  
 * [Ping Port](#ping-port)  
 * [Reference](#general-reference)  
 * [SAP Automation](#sap-automation)  
@@ -1193,3 +1194,32 @@ $PSSessionConfigurationName,
 $PSSessionOption, 
 $PSUICulture, 
 $psUnsupportedConsoleApplications
+
+## pipes
+
+### Using Get-Member
+
+e.g. 
+
+Look at getting info from Get-Alias
+After running  Get-Alias  we will see a list of Alias Items
+
+    Get-Alias;
+
+
+After piping to Get-Member We see items we can choose on or show";
+
+    Get-Alias | Get-Member;
+
+After piping to Select-Object and choosing a property from  Get-Member  we see values of the chosen property";
+
+    Get-Alias | Select-Object -Property DisplayName;
+
+After piping to Where-Object and choosing a property from  Get-Member  we can filter on the chosen property";
+
+    Get-Alias | Where-Object -Property DisplayName -Like "*invoke*";
+
+After piping this to Select-Object we can choosing which property(s) from  Get-Member  to view";
+    Get-Alias | Where-Object -Property DisplayName -Like "*invoke*" | Select-Object -Property Name,Definition
+
+
