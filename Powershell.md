@@ -1199,6 +1199,9 @@ $psUnsupportedConsoleApplications
 
 ### Using Get-Member
 
+NB here we are using data from Get-Alias, it could be any Get function or even a variable say $sql from some SQL returned via  
+$sql = Invoke-Sqlcmd -ServerInstance <SERVER_NAME> -Query "SELECT TOP 10 * FROM <TABLE>"
+
 e.g. 
 
 Look at getting info from Get-Alias
