@@ -1220,6 +1220,7 @@ After piping to Where-Object and choosing a property from  Get-Member  we can fi
     Get-Alias | Where-Object -Property DisplayName -Like "*invoke*";
 
 After piping this to Select-Object we can choosing which property(s) from  Get-Member  to view";
+
     Get-Alias | Where-Object -Property DisplayName -Like "*invoke*" | Select-Object -Property Name,Definition
 
 
