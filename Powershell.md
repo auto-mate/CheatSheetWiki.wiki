@@ -15,6 +15,7 @@
 * [dotnet](#dotnet)  
 * [Drive Space](#drive-space)  
 * [Email](#email)  
+* [Env Variables](#env-variables)  
 * [Excel](#excel)  
 * [File Is Locked check](#file-is-locked-check)  
 * [For](#for)  
@@ -1235,3 +1236,7 @@ Save as
     SaveVar = Get-Alias | Where-Object -Property DisplayName -Like "*invoke*" | Select-Object -Property Name,Definition
 
     # NB using $_. gives a different result type!
+
+## Env Variables
+
+Plenty of Environment Variables e.g. $env:USERNAME
