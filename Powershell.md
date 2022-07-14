@@ -1223,4 +1223,6 @@ After piping this to Select-Object we can choosing which property(s) from  Get-M
 
     Get-Alias | Where-Object -Property DisplayName -Like "*invoke*" | Select-Object -Property Name,Definition
 
+    # if using $_. wrap in {}
 
+    Get-Alias | Where-Object -Property DisplayName -Like "*invoke*" | Select-Object {$_.Name,$_.Definition}
