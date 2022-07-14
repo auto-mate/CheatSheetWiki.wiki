@@ -1,5 +1,6 @@
 # Powershell
 
+* [$PS variables]($ps-variables)  
 * [API Calls to Close JS Message](#close-js-message)  
 * [Arrays](#arrays)
 * [Args](args)  
@@ -1179,3 +1180,16 @@ To load a function in external file in the current file
     }
 
 
+## $PS variables
+
+Various data is available in $PS variables e.g. 
+$PSVersionTable , 
+$PSCulture, 
+$PSEdition, 
+$PSHOME, 
+$psISE, 
+$PSSessionApplicationName, 
+$PSSessionConfigurationName, 
+$PSSessionOption, 
+$PSUICulture, 
+$psUnsupportedConsoleApplications
