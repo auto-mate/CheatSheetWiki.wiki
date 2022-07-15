@@ -667,6 +667,8 @@ Powershell SAP Parser Program (setup file path as parameter)
 
 ## Arrays  
 
+See also [General Reference] (#general-reference)
+
 Arrays are fixed size use $x = @(0) * $fldCount to create an array called $x of size $fldcount filled with 0's
 use $x[$n] to retrieve a value from index $n
 use $x[$n] = $v to set a value of $v in index $n
