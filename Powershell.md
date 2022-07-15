@@ -430,6 +430,24 @@ Run From a batch file.
     # retrieve value
         $arr.arr.item.size
 
+      $update_def = @{
+        sourceRptPath    = "..\Temp\TMP.txt";
+        outputSqlPath    = "..\Temp\TMP.sql";
+        database         = "MyDb";
+        schema           = "dbo";
+        table            = "MyTable";
+        sampleHeader     = "Header";
+        datFieldNosCsv   = "4";
+        numFieldNosCsv   = "";
+        totalFields      = "52";
+        fieldLocationCsv = "22,23,7,25,5,4,6,50,36,8";
+        timestamp        = "[TimeStamp]";
+        fields           = "[F1],  " + 
+                           "[F2], " + 
+                           "[F3]";
+        sqlbcpFlag       = "sql";
+      }
+
     Bypass the execution policy for a particular file 
     =================================================
     ExecutionPolicy bypass -file myFile.ps
