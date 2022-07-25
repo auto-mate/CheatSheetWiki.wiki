@@ -1879,11 +1879,9 @@ SQL Server Express Requires:
 
 ## Move Users
 
-Run the below on old server  
-Set Output to text  
-  NB SHA is wrong (1 Not 256) on pre 2012 servers  
-Use output text as script on new server   
-  NB Remove non-required users    
+Run the below on old server to create sp_help_revlogin  
+Run "EXEC sp_help_revlogin" on old server ( Set Output to text ) NB SHA is wrong (1 Not 256) on pre 2012 servers  
+Use output text as script on new server ( NB Remove non-required users )   
 
       
     USE [master]  
