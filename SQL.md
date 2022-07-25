@@ -1882,28 +1882,28 @@ SQL Server Express Requires:
 * Run the below on old server  
 * Set Output to text
   NB SHA is wrong (1 Not 256) on pre 2012 servers 
-* Use output text as script on new server ( Remove non-required users )
+* Use output text as script on new server ( Remove non-required users )  
 
-    USE [master]
-      GO
-      IF OBJECT_ID ('sp_hexadecimal') IS NOT NULL
-      DROP PROCEDURE sp_hexadecimal
-      GO
-      CREATE PROCEDURE [dbo].[sp_hexadecimal]
-      (
-          @binvalue varbinary(256),
-          @hexvalue varchar (514) OUTPUT
-      )
-      AS
-      BEGIN
-          DECLARE @charvalue varchar (514)
-          DECLARE @i int
-          DECLARE @length int
-          DECLARE @hexstring char(16)
-          SELECT @charvalue = '0x'
-          SELECT @i = 1
-          SELECT @length = DATALENGTH (@binvalue)
-          SELECT @hexstring = '0123456789ABCDEF'
+    USE [master]  
+      GO  
+      IF OBJECT_ID ('sp_hexadecimal') IS NOT NULL  
+      DROP PROCEDURE sp_hexadecimal  
+      GO  
+      CREATE PROCEDURE [dbo].[sp_hexadecimal]  
+      (  
+          @binvalue varbinary(256),  
+          @hexvalue varchar (514) OUTPUT  
+      )  
+      AS  
+      BEGIN  
+          DECLARE @charvalue varchar (514)  
+          DECLARE @i int  
+          DECLARE @length int  
+          DECLARE @hexstring char(16)  
+          SELECT @charvalue = '0x'  
+          SELECT @i = 1  
+          SELECT @length = DATALENGTH (@binvalue)  
+          SELECT @hexstring = '0123456789ABCDEF'  
     
           WHILE (@i <= @length)
           BEGIN
