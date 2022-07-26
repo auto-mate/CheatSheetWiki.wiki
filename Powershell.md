@@ -45,7 +45,7 @@
 * [SQL](#sql)  
 * [Top](#top)  
 * [User Input - Simple](#user-input---simple)  
-* [VB.net](#vb.net)
+* [VB dotnet](#vb-dotnet)
 
 ## Bypass Policy
 
@@ -1261,7 +1261,7 @@ Save as
 
 Plenty of Environment Variables e.g. $env:USERNAME
 
-## VB.net
+## VB dotnet
 
 Example;
 
