@@ -45,7 +45,7 @@
 * [SQL](#sql)  
 * [Top](#top)  
 * [User Input - Simple](#user-input---simple)  
-
+* [VB.net](#vb.net)
 
 ## Bypass Policy
 
@@ -1260,3 +1260,27 @@ Save as
 ## Env Variables
 
 Plenty of Environment Variables e.g. $env:USERNAME
+
+## VB.net
+
+Example;
+
+    Add-Type -TypeDefinition @"
+
+    Imports System
+    Imports Microsoft.VisualBasic
+    
+    Namespace NS1
+      Public Class CL1
+        Public sub main()
+           MsgBox (`"Name`", MsgBoxStyle.OkOnly, `"Hello`")
+        End Sub
+      End Class
+    End Namespace
+    `
+    "@ `
+    -Language VisualBasic;
+
+    $instance = [NS1.CL1]::new();
+
+    $instance.main();
