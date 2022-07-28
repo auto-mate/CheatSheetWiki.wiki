@@ -770,7 +770,12 @@ NB escape backtics on $
     "
 
 
-    New-ISESnippet -Text $sn -Title ForLoop -Description "Adds a ForLoop." -Author "Automate" -Force
+    New-ISESnippet -Text $sn -Title ForLoop -Description "Adds a ForLoop." -Author "Automate" -Force  
+
+### Remove
+
+    # Remove (stays till ISE re-opened)
+    Get-IseSnippet | Where-Object -Property  Name -like "ForLoop*" | Remove-Item
 
 ## Here Strings C Sharp Example  
 
