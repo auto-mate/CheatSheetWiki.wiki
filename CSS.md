@@ -1,4 +1,5 @@
 # CSS
+[Animate From JS](#[animate-from-js])  
 [Box Model -New](#new-box-model)  
 [Box](#box)  
 [Box Model - Show Boxes on all items in a page](#show-box-model-boxes-on-all-items-in-a-page)  
@@ -220,3 +221,12 @@ see clearfix hack for overflow issues
 Add below to a style tag
 
         * {border:solid; border-width:thin;border-color:red; ! important}
+
+
+## Animate From JS  
+
+This finds the first Input element specifically with [type=text] and changes the Background Color from red to white over  a 2 sec period.
+It also resets the value to its original state (assuming ele is also the input box)
+
+        document.querySelector("Input[type=text]").animate( { backgroundColor: ["red", "white"] }, 2000 );
+        ele.value = ele.getAttribute('value');
