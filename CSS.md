@@ -1,5 +1,5 @@
 # CSS
-[Animate From JS](#[animate-from-js])  
+[Animate From JS](#animate-from-js)  
 [Box Model -New](#new-box-model)  
 [Box](#box)  
 [Box Model - Show Boxes on all items in a page](#show-box-model-boxes-on-all-items-in-a-page)  
