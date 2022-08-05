@@ -239,6 +239,7 @@ Simple grid for centering a popup of size 500*500
     <body>
         <p>Other stuff</p>
         <div style="
+            position: absolute;
             display: grid;
             grid-template-columns: auto 500px auto;
             grid-template-rows: auto 500px auto;
