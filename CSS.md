@@ -246,6 +246,19 @@ Simple grid for centering a popup of size 500*500
             width: 100%;
             height: 100%;">
 
+              <-- optional - makes area underneath non responsive -->
+              <div style="grid-area: 1 / 1; z-index:50;"> </div>
+              <div style="grid-area: 1 / 2; z-index:50;"> </div>
+              <div style="grid-area: 1 / 3; z-index:50;"> </div>
+              <div style="grid-area: 2 / 1; z-index:50;"> </div>
+              <div style="grid-area: 2 / 3; z-index:50;"> </div>
+              <div style="grid-area: 3 / 1; z-index:50;"> </div>
+              <div style="grid-area: 3 / 2; z-index:50;"> </div>
+              <div style="grid-area: 3 / 3; z-index:50;"> </div>
+              <-- optional end  -->
+
+
+
                 <div style="
                     width: 100%;
                     height: 100%;
