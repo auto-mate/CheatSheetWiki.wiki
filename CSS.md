@@ -8,6 +8,7 @@
 [Display](#display)  
 [Elements](#elements)  
 [Float](#float)  
+[Grid](#grid)  
 [Position](#position)  
 [Print Screen and media](#print-screen-and-media)  
 [Selectors](#selectors)  
@@ -230,3 +231,28 @@ It also resets the value to its original state (assuming ele is also the input b
 
         document.querySelector("Input[type=text]").animate( { backgroundColor: ["red", "white"] }, 2000 );
         ele.value = ele.getAttribute('value');
+## Grid  
+
+Simple grid for centering a popup of size 500*500  
+
+
+    <body>
+        <p>Other stuff</p>
+        <div style="
+            display: grid;
+            grid-template-columns: auto 500px auto;
+            grid-template-rows: auto 500px auto;
+            width: 100%;
+            height: 100%;">
+
+                <div style="
+                    width: 100%;
+                    height: 100%;
+                    background-color: red;
+                    grid-area: 2 / 2;">
+
+                    Hello
+                </div>
+
+        </div>
+    </body>
