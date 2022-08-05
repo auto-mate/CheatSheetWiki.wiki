@@ -1,6 +1,7 @@
 # JQuery  
 
 [Ajax Send Arrays](#ajax-send-arrays)  
+[Ajax Send File](#ajax-send-file)  
 [Elements (Get)](#elements-get)   
 [\$.post](#post)  
 [\$.post No Async](#post-no-async)  
@@ -123,3 +124,27 @@ The data is posted to "dataSourceFile.php" with $.post().
     By class               $(".class-name")[0]
     By atrribute           $("[data-toggle=wy-nav-shift]")[0]
     By tag and atrribute   $("div [data-toggle=wy-nav-shift]")[0]
+
+## Ajax Send File  
+
+Use an input element with type = file  
+
+     /*
+     In Html
+     <input type="file" style="width:80%;" id="fileSelector">
+     */
+
+        // Create a form data object
+        fd = new FormData();
+        // Add the file from our element
+        fd.append( "file", document.getElementById("fileSelector").files[0] );
+        // Add additional data if required (2 more items added here)
+        fd.append( "someOtherData1", document.getElementById("someOtherData1").value.trim() );
+        fd.append( "someOtherData2", document.getElementById("someOtherData2").value.trim() );
+        // Post the data to TBC.php
+        $.ajax({ 
+            url:"TBC.php", 
+            type: 'post', 
+            contentType: false, 
+            processData: false, 
+            data:fd });
