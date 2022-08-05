@@ -241,8 +241,8 @@ Simple grid for centering a popup of size 500*500
         <div style="
             position: absolute;
             display: grid;
-            grid-template-columns: auto 500px auto;
-            grid-template-rows: auto 500px auto;
+            grid-template-columns: 1fr 500px 1fr;
+            grid-template-rows: 1fr 500px 1fr;
             width: 100%;
             height: 100%;">
 
