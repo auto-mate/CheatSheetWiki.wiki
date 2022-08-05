@@ -148,3 +148,20 @@ Use an input element with type = file
             contentType: false, 
             processData: false, 
             data:fd });
+
+    /*
+    //Example of Handling in php
+
+    <?php
+
+    $fileName= $_POST['someOtherData1'] . $_POST['someOtherData1'];
+
+    $dir  = __DIR__ ;
+    $to   = $dir . "\\OurDownloadDirectory\\" . $fileName ;
+    $from = $_FILES['file']['tmp_name'];
+
+    move_uploaded_file( $from, $to );
+
+    ?>
+
+    */
