@@ -135,13 +135,17 @@ Use an input element with type = file
      */
 
         // Create a form data object
+        // -------------------------
         fd = new FormData();
         // Add the file from our element
+        // -----------------------------
         fd.append( "file", document.getElementById("fileSelector").files[0] );
         // Add additional data if required (2 more items added here)
+        // ----------------------------------------------------------
         fd.append( "someOtherData1", document.getElementById("someOtherData1").value.trim() );
         fd.append( "someOtherData2", document.getElementById("someOtherData2").value.trim() );
         // Post the data to TBC.php
+        // -------------------------
         $.ajax({ 
             url:"TBC.php", 
             type: 'post', 
@@ -151,7 +155,7 @@ Use an input element with type = file
 
     /*
     //Example of Handling in php
-
+    // -------------------------
     <?php
 
     $fileName= $_POST['someOtherData1'] . $_POST['someOtherData1'];
