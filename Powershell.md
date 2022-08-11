@@ -1077,6 +1077,8 @@ alt use of Where-Object (list contents of files in path)
 
     Send-MailMessage -Subject "SOME_SUBJECT" -BodyAsHtml $body -From "SENDER@EMAIL" -to "RECIEVER@EMAIL" -SmtpServer "SOME_SMTP_SERVER" -Attachments "C:\...fullPathTo....<fileNameOnlyNoPath>.png"  
 
+    #or 
+    Send-MailMessage -Subject "SOME_SUBJECT" -BodyAsHtml $body -From "SENDER@EMAIL" -to @("RECIEVER_01@EMAIL","RECIEVER_02@EMAIL") -SmtpServer "SOME_SMTP_SERVER" -Attachments "C:\...fullPathTo....<fileNameOnlyNoPath>.png"  
 
 ## Excel  
 
