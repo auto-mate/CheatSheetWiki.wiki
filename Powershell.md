@@ -125,6 +125,8 @@ Run From CMD
 
     # Read from Command Line to $n
     $n = Read-Host  
+    # Read Password from Command Line to $pw (securly)  
+    $pw = Read-Host -Prompt "Enter PW" -AsSecureString
     # Write to Command Line from $n  
     Write-Host $n   
 
@@ -370,6 +372,7 @@ Run From CMD
 
     [System.IO.Directory].GetMember               # NON - STATIC FUNCTION  
     [System.IO.Directory]::GetCurrentDirectory()  # STATIC FUNCTION  
+    [System.IO.FileInfo]("C:\temp\1.js")          # ??
 
     # single line comment
 
