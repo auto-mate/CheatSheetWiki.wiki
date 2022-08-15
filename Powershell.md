@@ -58,6 +58,9 @@ Run From a batch file.
 
     @echo off
     Start /MIN "PS Form" powershell  -ExecutionPolicy Bypass -file "fullPathAndScriptName"
+Run From CMD  
+
+    powershell -ExecutionPolicy ByPass ".\<folder>\<folder>\<fileName>.ps1"
 
 ## Drive Space
 
