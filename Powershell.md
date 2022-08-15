@@ -122,6 +122,12 @@ Run From CMD
 
 
 ## User Input - Simple
+
+    # Read from Command Line to $n
+    $n = Read-Host  
+    # Write to Command Line from $n  
+    Write-Host $n   
+
 ### Yes/No
 
     $z=[System.Windows.MessageBox]::Show("Form Body Text", "Form Title", "YesNo", "Question")
