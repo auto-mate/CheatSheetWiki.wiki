@@ -368,6 +368,9 @@ Run From CMD
 
 ## General Reference
 
+    [System.IO.Directory].GetMember               # NON - STATIC FUNCTION  
+    [System.IO.Directory]::GetCurrentDirectory()  # STATIC FUNCTION  
+
     # single line comment
 
     <# 
