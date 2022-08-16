@@ -6,6 +6,7 @@
 * [Args](args)  
 * [Bypass Policy](#bypass-policy)
 * [Close all ie browsers and open new ie as object](#close-all-ie-browsers)
+* [Clipboard](#clipboard)  
 * [Com Items List](#com-items-list)
 * [Cmd Dos use in PS sheduled tasks backup](#cmd-dos-use-in-ps-sheduled-tasks-backup)  
 * [Delete Files By Date](#delete-files-by-date)  
@@ -373,6 +374,8 @@ Run From CMD
     [System.IO.Directory].GetMember               # NON - STATIC FUNCTION  
     [System.IO.Directory]::GetCurrentDirectory()  # STATIC FUNCTION  
     [System.IO.FileInfo]("C:\temp\1.js")          # ??
+
+    Get Text From Objects with !!! OUT-STRING !!!!  see clipboard example  
 
     # single line comment
 
@@ -1306,3 +1309,11 @@ Example;
     $instance = [NS1.CL1]::new();
 
     $instance.main();
+
+
+## Clipboard  
+
+e.g. Get SQL Data and write to clipboard  
+
+    $sqlData =  Invoke-Sqlcmd -ServerInstance <SERVER_NAME> -Database <DB_NAME> -Query  "SELECT TOP 10 <FIELD_NAME> from [<TABLE_NAME>]"  
+    $sqlData   | Format-Table -HideTableHeaders  |  Out-String | Set-Clipboard  
