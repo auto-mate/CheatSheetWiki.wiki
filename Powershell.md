@@ -1360,6 +1360,12 @@ Example for users with the same substring in their account (eg _Admin) find thos
     Write-Host ("Total Users for " + $rootSearch.Filter + " = " + $Users)  
 
     # CLEAN UP  
-    $rootSearch = $null  
-    $root       = $null  
-    $cred       = $null  
+    $resultSet.Dispose()
+    $rootSearch.Dispose()
+    $root.Close() 
+    $root.Dispose()
+
+    $resultSet  = $null
+    $rootSearch = $null
+    $root       = $null
+    $cred       = $null
