@@ -401,6 +401,7 @@ Run From CMD
 
     Windows Management Instrumentation listing "Get-WmiObject -List"
 
+    OUT-STRING                                    # Get Text From Objects with !!! OUT-STRING !!!!  see clipboard example  
     Get-ComputerInfo                              # Your Computer info
     Pause                                         # Wait For User To Press
     Get-FileHash -Algorithm SHA256 -Path C:\..... # calc file hash
