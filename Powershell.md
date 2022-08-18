@@ -401,6 +401,54 @@ Run From CMD
 
     Windows Management Instrumentation listing "Get-WmiObject -List"
 
+    Get-ComputerInfo                              # Your Computer info
+    Pause                                         # Wait For User To Press
+    Get-FileHash -Algorithm SHA256 -Path C:\..... # calc file hash
+    Get-Location                                  # get current dir
+    Set-Location <PATH>                           # set current dir
+    Get-Random                                    # Random Number
+    Get-ScheduledTask                             # show Scheduled Tasks
+    Get-Service                                   # Get Services List
+    Get-StartApps                                 # Get StartApps List
+    Get-TimeZone                                  # Get TimeZone
+    Split-Path  -Parent -Leaf                     # Path and Filename
+    Invoke-WebRequest -Uri http://bbc.co.uk       # can send credentials with get-credentials
+    Test-Path "C:\temp"                           # File/Path Exists
+    | Out-GridView                                # Nice Filterable Output View
+    New-Guid                                      # Make a GUID
+    Resolve-Path C:\... -Relative                 # Get Relative Path
+    Import-Csv                                    # Import To Variable via $n = Import-Csv -Path C:\...\example.csv
+                                                  #      View Record 1 $n[0]
+                                                  #      View Field Name in Record 1 $n[0].Name
+                                                  #      Count Records $n.Length
+    ConvertFrom-Json                              # Convert From JSON and Show Sample Data via 
+                                                  #      $js = ConvertFrom-Json '{"Array1":["1","2","3"],"Array2":["4","5","6"]}'
+                                                  #      $js[0].Array1[0] # = 1
+                                                  #      $js[0].Array2[2] # = 6
+                                                  #      NB Count on Array Only as mix of objects and arrays e.g. $js[0].Array1.Count
+
+    Compress-Archive -Path C:\... -DestinationPath C:\....zip            # zip write/extract
+    Expand-Archive   -Path C:\....zip -DestinationPath C:\...\newFolder  # zip write/extract
+    
+    # Convert From And To Require PS Object
+    #######################################
+
+    # From array of strings @("Hello;World","You;Again") 
+    $psOb = @("Hello;World","You;Again") | ConvertFrom-String  -Delimiter ";" -PropertyNames "F1","F2" 
+
+    # Access with 
+    $psOb.F2
+    $psOb.F2[0] #etc
+
+    # Convert to csv text format
+    $psOb | ConvertTo-Csv -Delimiter "," 
+
+    # Convert To HTML/JSON 
+    $psOb | ConvertTo-Html 
+    $psOb | ConvertTo-Json
+
+
+
     -? after command shows help
 
     > writes to file
