@@ -1,6 +1,7 @@
 # Powershell
 
 * [$PS variables]($ps-variables)  
+* [Active Directory and LDAP](#active-directory-and-ldap)  
 * [API Calls to Close JS Message](#close-js-message)  
 * [Arrays](#arrays)
 * [Args](args)  
@@ -1317,3 +1318,48 @@ e.g. Get SQL Data and write to clipboard
 
     $sqlData =  Invoke-Sqlcmd -ServerInstance <SERVER_NAME> -Database <DB_NAME> -Query  "SELECT TOP 10 <FIELD_NAME> from [<TABLE_NAME>]"  
     $sqlData   | Format-Table -HideTableHeaders  |  Out-String | Set-Clipboard  
+
+## Active Directory and LDAP  
+
+Example for users with the same substring in their account (eg _Admin) find those users with <SOME_PROPERTY_NAME_STRING>' equal to  "<SOME_SEARCH_STRING>  
+
+    cls  
+
+    # GET A GROUP OF USERS WITH SIMILAR PROPERTY IN THEIR NAME
+    $filter ="(sAMAccountName=*<SOME_NETWORK_ACCOUNT_SUBSTRING>*)";  
+
+    # GET CREDENTIALS TO ACCESS AD  
+    $cred = Get-Credential `
+        -UserName $env:ADDOMAIN\$env:USERNAME `
+        -Message "Enter Network Login Details"     
+
+    # SET UP AD CONNECTION
+    $root = new-object DirectoryServices.DirectoryEntry  (
+        "LDAP://" + $env:ADDOMAIN + ".com",
+        $cred.UserName,
+        $cred.GetNetworkCredential().Password # extracts password from secure.string
+    );
+
+    # SET SEARCH TO RUN IN $root and ADD FILTER/QUERY AND SET TO FIND ALL
+    $rootSearch           = New-Object System.DirectoryServices.DirectorySearcher($root);
+    $rootSearch.Filter    = $filter;
+    $rootSearch.PageSize  = 1000; # Allows > 1000 records search...
+    $resultSet            = $rootSearch.FindAll();
+
+
+    $Users = 0  
+
+    # COUNT $Users FOR MEMBERS OF THE FILTER/QUERY  
+    for ($i=0;$i -lt $resultSet.Count;$i++) {  
+        if ( $resultSet[$i].Properties['<SOME_PROPERTY_NAME_STRING>'] -eq "<SOME_SEARCH_STRING>" ) {  
+        $Users += 1  
+        }  
+    }  
+
+    # SHOW RESULT  
+    Write-Host ("Total Users for " + $rootSearch.Filter + " = " + $Users)  
+
+    # CLEAN UP  
+   $rootSearch = $null  
+   $root       = $null  
+   $cred       = $null  
