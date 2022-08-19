@@ -24,6 +24,11 @@
 [Flask Website With Plotly and Template](flask-website-with-plotly-and-template)  
 [Xml Data Extraction](xml-data-extraction)  
 
+## General 
+
+    exec(open("filename.py").read()) # run a script in python 3 shell  
+    
+
 ## Calculator
 
 Run with python3 /..path../pycalc.py  
