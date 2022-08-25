@@ -1717,7 +1717,7 @@ Check a login:
 check a username is valid:  
 
 
-<?php  
+    <?php  
   
     /* S E T T I N G S */  
     // Create a tree area to search  
