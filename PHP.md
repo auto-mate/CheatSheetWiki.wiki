@@ -2,6 +2,7 @@
 
 [Access Object Variables](#access-object-variables)  
 [Arrays](#arrays)  
+[Classes](#classes)  
 [Constants](#constants)    
 [Cookies](#cookies)  
 [Dates](#dates)  
@@ -1756,3 +1757,28 @@ check a username is valid:
     } else {  
         echo $data[0]["samaccountname"][0];  
     }  
+
+## Classes  
+
+    class TestClass {
+
+        const BEANS = 100;
+
+        public function hello() {
+            echo "Hello BARRYBEANS\n";
+        }
+        public static function oy() {
+            echo "OYOY!\n";
+        }
+    }
+
+    // ACCESS Static Functions And Constants ::
+         TestClass::oy();
+    echo TestClass::BEANS;
+
+    // CREATE CLASS INSTANCE (new)
+    $classInstance = new TestClass();
+
+    // ACCESS Functions -> And Constants :: FROM INSTANCE 
+    $classInstance->hello();
+    echo $classInstance::BEANS;
