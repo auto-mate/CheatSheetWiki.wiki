@@ -1788,12 +1788,20 @@ check a username is valid:
 ## Autoloading and spl_autoload_register  
 
     /*
-    When a class is requested e.g in 
+
+    An alternative to 
+        require_once "a.php";
+        require_once "b.php";
+        require_once "c.php";
+        require_once "d.php";
+           "    " etc
+
+    By using spl_autoload_register, when a class is requested and has not already been required e.g in 
 
     $TestClassInstance = new TestClass;
 
     the spl_autoload_registered function will automatically be called
-    we have tod it that when this occurs we want it to run the anonymous function 
+    we have told it here that when this occurs we want it to run the anonymous function 
 
     function($class) {
         require_once($class.".php");
@@ -1805,18 +1813,19 @@ check a username is valid:
 
     require_once("TestClass.php");
 
-    So as long as TestCLass is in TestClass.php in the path it will be loaded as required.
+    So as long as TestCLass is in TestClass.php and in the path it will be loaded as required.
     We can then carry on and use the instantiated class object as normal e'g. calling some function in the object.
 
     $TestClassInstance->someFunctionInTestClass();
 
     */
 
+    // NB function does not have to be autonomous you can write a function separately and add its the name in the ()
     spl_autoload_register(function($class) {
         require_once($class.".php");
     });
 
 
-    $TestClassInstance = new TestClass;
+    $TestClassInstance = new TestClass; // If not loaded the function in spl_autoload_register will be run first loading the class file
 
     $TestClassInstance->someFunctionInTestClass();
