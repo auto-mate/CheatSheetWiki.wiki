@@ -1760,25 +1760,25 @@ check a username is valid:
 
 ## Classes  
 
-    class TestClass {
+    class TestClass {  
 
-        const BEANS = 100;
+        const BEANS = 100;  
 
-        public function hello() {
-            echo "Hello BARRYBEANS\n";
-        }
-        public static function oy() {
-            echo "OYOY!\n";
-        }
-    }
+        public function hello() {  
+            echo "Hello BARRYBEANS\n";  
+        }  
+        public static function oy() {  
+            echo "OYOY!\n";  
+        }  
+    }  
 
-    // ACCESS Static Functions And Constants ::
-         TestClass::oy();
-    echo TestClass::BEANS;
+    // ACCESS Static Functions And Constants ::  
+         TestClass::oy();  
+    echo TestClass::BEANS;  
 
-    // CREATE CLASS INSTANCE (new)
-    $classInstance = new TestClass();
+    // CREATE CLASS INSTANCE (new)  
+    $classInstance = new TestClass();  
 
-    // ACCESS Functions -> And Constants :: FROM INSTANCE 
-    $classInstance->hello();
-    echo $classInstance::BEANS;
+    // ACCESS Functions -> And Constants :: FROM INSTANCE   
+    $classInstance->hello();  
+    echo $classInstance::BEANS;  
