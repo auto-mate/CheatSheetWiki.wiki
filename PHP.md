@@ -2,6 +2,7 @@
 
 [Access Object Variables](#access-object-variables)  
 [Arrays](#arrays)  
+[Autoloading and spl_autoload_register](#autoloading-and-spl_autoload_register)  
 [Classes](#classes)  
 [Constants](#constants)    
 [Cookies](#cookies)  
