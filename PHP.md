@@ -1782,3 +1782,40 @@ check a username is valid:
     // ACCESS Functions -> And Constants :: FROM INSTANCE   
     $classInstance->hello();  
     echo $classInstance::BEANS;  
+
+
+## Autoloading and spl_autoload_register  
+
+    /*
+    When a class is requested e.g in 
+
+    $TestClassInstance = new TestClass;
+
+    the spl_autoload_registered function will automatically be called
+    we have tod it that when this occurs we want it to run the anonymous function 
+
+    function($class) {
+        require_once($class.".php");
+    }
+
+    "TestClass" the class name will be provided as variable $class to the anonymous function therefore
+
+    the function code will become 
+
+    require_once("TestClass.php");
+
+    So as long as TestCLass is in TestClass.php in the path it will be loaded as required.
+    We can then carry on and use the instantiated class object as normal e'g. calling some function in the object.
+
+    $TestClassInstance->someFunctionInTestClass();
+
+    */
+
+    spl_autoload_register(function($class) {
+        require_once($class.".php");
+    });
+
+
+    $TestClassInstance = new TestClass;
+
+    $TestClassInstance->someFunctionInTestClass();
