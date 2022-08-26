@@ -43,6 +43,7 @@
 * [Reference](#general-reference)  
 * [SAP Automation](#sap-automation)  
 * [Set Working Directory](#set-working-directory)  
+* [Start-Process](#start-process)  
 * [Snippets ISE Only](#snippets-ise-only)  
 * [SQL](#sql)  
 * [Top](#top)  
@@ -1418,3 +1419,7 @@ Example for users with the same substring in their account (eg _Admin) find thos
     $rootSearch = $null
     $root       = $null
     $cred       = $null
+
+## Start-Process  
+
+Use -pasthru to return an object that has info about the process created!  
