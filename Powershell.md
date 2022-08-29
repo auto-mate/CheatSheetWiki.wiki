@@ -1461,4 +1461,4 @@ use as
 
     # or say  
 
-   dir C:\temp | sort | ForEach-Object -Begin $headerScript  -Process {<SOME-$_SCRIPT>} -End {<SOME_ENDING_SCRIPT>}  
+    dir C:\temp | sort | ForEach-Object -Begin $headerScript  -Process {<SOME-$_SCRIPT>} -End {<SOME_ENDING_SCRIPT>}   
