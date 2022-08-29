@@ -613,7 +613,7 @@ ForEach-Object -Process {some ps script with $_ as pipped in item }
 
     Get-ChildItem -Path  C:\inetpub\wwwroot\Jobs\* -Recurse  -Include *.bat,*.sql,*.vbs,*.cs,*.cpp,*.ps1,*.py,*.php,*.js,*.wsf  | ForEach-Object -Process { Get-Content $_.FullName } | Measure-Object -Line  
 
-
+NB you can use -Begin {<some_scriptblock>} and -End {<some_scriptblock>} to run seperate scipt at begining and end. 
 
 
 
