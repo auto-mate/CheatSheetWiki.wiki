@@ -746,6 +746,17 @@ use $x[$n] to retrieve a value from index $n
 use $x[$n] = $v to set a value of $v in index $n
 
 
+    # FIND ARRAY DUPLICATES  
+    #######################
+    $x = @(1,2,3,4,5,6,1,2,4)
+
+    $a = $x|sort
+    $b = $x|sort -Unique
+
+    $diff = Compare-Object -ReferenceObject $a -DifferenceObject $b
+    $diff | ForEach-Object {echo $_.InputObject}
+
+
     <#
 
     function creates an array  of size $fldCount
