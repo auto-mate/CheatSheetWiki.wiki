@@ -488,9 +488,9 @@ Run From CMD
     [System.Math]|Get-Member -Static -MemberType Methods (more math info than just Get_Member)
     [System.Math]::Round(120.44444,2)=120.44 etc...
 
-    arrays
-    ======
-    # create array
+    arrays (hashtable)
+    ==================
+    # create array # (hashtable)
         $arr=@{}
         $arr["ARR"] = @{}
         $arr["ARR"]["ITEM"] = @{}
@@ -737,6 +737,8 @@ Powershell SAP Parser Program (setup file path as parameter)
 ## Arrays  
 
 See also [General Reference](#general-reference)
+
+Arrays use += to add item even though fixed! [e.g. $ar=@();$ar += 200;$ar += 100]
 
 Arrays are fixed size use $x = @(0) * $fldCount to create an array called $x of size $fldcount filled with 0's
 use $x[$n] to retrieve a value from index $n
