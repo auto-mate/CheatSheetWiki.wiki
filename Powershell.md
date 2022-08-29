@@ -42,7 +42,8 @@
 * [Pipes](#pipes)  
 * [Ping Port](#ping-port)  
 * [Reference](#general-reference)  
-* [SAP Automation](#sap-automation)  
+* [SAP Automation](#sap-automation)    
+* [Scriptblock](#scriptblock)  
 * [Set Working Directory](#set-working-directory)  
 * [Start-Process](#start-process)  
 * [Snippets ISE Only](#snippets-ise-only)  
@@ -1445,3 +1446,19 @@ use -as to convert type e.g.
 
     $n =  "1" -as [long];
     $n.GetType();  
+
+
+##  Scriptblock  
+
+Create a scriptblock as follows  
+
+    $headerScriptText = "echo `"My Echo Text`""  
+    $headerScript     = [scriptblock]::Create( $headerScriptText )  
+
+use as  
+
+    $headerScript.Invoke()
+
+    # or say  
+
+   dir C:\temp | sort | ForEach-Object -Begin $headerScript  -Process {<SOME-$_SCRIPT>} -End {<SOME_ENDING_SCRIPT>}  
