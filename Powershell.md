@@ -6,6 +6,7 @@
 * [Arrays](#arrays)
 * [Args](args)  
 * [Bypass Policy](#bypass-policy)
+* [Cast Convert](#cast-convert)  
 * [Close all ie browsers and open new ie as object](#close-all-ie-browsers)
 * [Clipboard](#clipboard)  
 * [Com Items List](#com-items-list)
@@ -1425,3 +1426,11 @@ Example for users with the same substring in their account (eg _Admin) find thos
 ## Start-Process  
 
 Use -pasthru to return an object that has info about the process created!  
+
+
+## Cast Convert
+
+use -as to convert type e.g. 
+
+    $n =  "1" -as [long];
+    $n.GetType();  
