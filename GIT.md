@@ -527,8 +527,11 @@ Show Shas In last 2 weeks
     git show master  
 
 Show File As Is Currently  
+
     git show master:Help/AHelpFile.html  
+
 Show File As At Sha  
+
     git show <full sha>:Help/AHelpFile.html  
 
 
