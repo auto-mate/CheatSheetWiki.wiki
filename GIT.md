@@ -538,4 +538,7 @@ Show File As At Sha
 
     git show <full sha>:Help/AHelpFile.html  
 
+git_test_debug_unsafe_directories error (in windows add * for all or the dir for just that directory) 
+
+    git config --global --add safe.directory *  
 
