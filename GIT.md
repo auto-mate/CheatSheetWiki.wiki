@@ -519,15 +519,16 @@ will show changes
 ## Working With Bare Repos  
 
 Show Shas In last 2 weeks    
+
     git log master --since="2 weeks ago"  
 
     git show <sha or part of>  
 
     git show master  
 
-Show File As Is Currently
-    git show master:Help/AHelpFile.html
-Show File As At Sha
-    git show <full sha>:Help/AHelpFile.html
+Show File As Is Currently  
+    git show master:Help/AHelpFile.html  
+Show File As At Sha  
+    git show <full sha>:Help/AHelpFile.html  
 
 
