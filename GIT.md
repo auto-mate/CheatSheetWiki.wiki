@@ -518,11 +518,15 @@ will show changes
 
 ## Working With Bare Repos  
 
-Show Shas In last 2 weeks    
+Show SHAs In last 2 weeks    
 
     git log master --since="2 weeks ago"  
 
+Show Changes in a SHA  
+
     git show <sha or part of>  
+
+Show Changes latest changes  
 
     git show master  
 
