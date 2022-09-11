@@ -549,3 +549,11 @@ Show Initial Commit Abbreviated Ref use %H for Full ref
 Files in a commit  
 
     git show --name-only --pretty=""  
+
+If "Less" truncates lines use  
+
+    git --no-pager show 7ce4205:booked.php | more  
+
+or
+
+    git --no-pager show 7ce4205:booked.php  
