@@ -542,3 +542,10 @@ git_test_debug_unsafe_directories error (in windows add * for all or the dir for
 
     git config --global --add safe.directory *  
 
+Show Initial Commit Abbreviated Ref use %H for Full ref
+
+    git log --reverse -1 --pretty="%h"  
+
+Files in a commit  
+
+    git show --name-only --pretty=""  
