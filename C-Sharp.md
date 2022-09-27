@@ -672,6 +672,8 @@ Example to loop through and find windows with given text
 
 ## Automation
 
+Might need to right click on "dependencies" and "add project reference" browse and add "UIAutomationClient.dll" and "UIAutomationTypes.dll"  
+
 Setting the Root Element  
  
     AutomationElement RootEle = AutomationElement.RootElement;
