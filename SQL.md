@@ -92,7 +92,7 @@ Open with Notepad and extract string
 * [SELECT](#select)  
 * [Single User](#single-user)  
 * [SQLCMD](#sqlcmd)  
-* [SQLCOMMAND MODE](#sqlcmd-mode)  
+* [SQLCOMMAND MODE](#sqlcommand-mode)  
 * [SYSTEM DATA](#system-data)  
 * [TEMPORARY TABLES](#temporary-tables)
 * [Trace](#trace)  
