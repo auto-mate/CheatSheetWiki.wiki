@@ -2105,7 +2105,7 @@ Use SET NOEXEC ON to compile and test a query without running
     <SQL SCRIPT TO TEST>   
     SET NOEXEC OFF  
 
-SQLCOMMAND MODE
+## SQLCOMMAND MODE
 
 Use SQL Command Mode in SSMS allows the use of
 
