@@ -55,6 +55,7 @@ Open with Notepad and extract string
 * [MAKE TABLE](#make-table)  
 * [Missing Index](#missing-index)  
 * [Move Users](#move-users)  
+* [SET NOEXEC ON](#set-noexec-on)  
 * [Openrowset](#openrowset)
 * [OTHER](#other)  
   * [IF](#if)  
@@ -2096,3 +2097,69 @@ Use output text as script on new server ( NB Remove non-required users )
           RETURN 0
       END
 
+## SET NOEXEC ON
+
+Use SET NOEXEC ON to compile and test a query without running  
+
+    SET NOEXEC ON 
+    <SQL SCRIPT TO TEST>   
+    SET NOEXEC OFF  
+
+SQLCOMMAND MODE
+
+Use SQL Command Mode in SSMS allows the use of
+
+    :setvar VAR_NAME     "<VAR_VALUE>"
+
+    -- use as 
+
+    SELECT * FROM $(VAR_NAME)
+
+Commands  
+
+GO [count] --
+
+:List -- Prints the content of the statement cache.  
+
+[:] RESET -- Clears the statement cache.  
+
+:Error <file name> -- Redirect all error output to the file specified by <file name> 
+
+[:] ED  -- Starts the text editor.  
+
+:Out --
+
+[:] !! -- < command>  
+Executes operating system commands. To execute an operating system command, start a line with two exclamation marks (!!) followed by the operating system command. For example:
+
+:!! Dir
+
+:Perftrace  -- 
+
+[:] QUIT -- Causes sqlcmd to exit.  
+
+:Connect -- 
+
+[:] EXIT (statement)-- 
+     :EXIT  
+     Does not execute the batch, and then quits immediately and returns no value.  
+
+     :EXIT( )  
+     Executes the batch, and then quits and returns no value.  
+
+     :EXIT(query)  
+     Executes the batch that includes the query, and then quits after it returns the results of the query.  
+
+:On Error -- 
+
+:r <file name> -- run from a file 
+
+:Help -- 
+
+:ServerList -- Lists the locally configured servers 
+
+:XML [ON | OFF] -- 
+
+:Setvar -- see above  
+
+:Listvar -- Displays a list of the scripting variables that are currently set.  
