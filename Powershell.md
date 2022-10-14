@@ -21,6 +21,7 @@
 * [Env Variables](#env-variables)  
 * [Excel](#excel)  
 * [File Is Locked check](#file-is-locked-check)  
+* [File System Watcher](#file-system-watcher)  
 * [For](#for)  
 * [ForEach-Object](#foreach-object)  _example line count in files_
 * [Form - Simple](#form---simple )
@@ -1462,3 +1463,24 @@ use as
     # or say  
 
     dir C:\temp | sort | ForEach-Object -Begin $headerScript  -Process {<SOME-$_SCRIPT>} -End {<SOME_ENDING_SCRIPT>}   
+
+## File System Watcher  
+
+Run a script when a file is created or deleted.   
+
+    $watcher                     = [System.IO.FileSystemWatcher]::new();  
+    $watcher.Path                = "C:\temp";  
+    $watcher.EnableRaisingEvents = $true;  
+
+
+    Register-ObjectEvent -InputObject $watcher -Action {WRITE-HOST "New File Added";                         } -EventName Created -SourceIdentifier c_TEMP_ADDED  
+    Register-ObjectEvent -InputObject $watcher -Action {[System.Windows.Forms.MessageBox]::Show("DELETED");  } -EventName Deleted -SourceIdentifier c_TEMP_DELETED  
+
+    CLS  
+
+
+    <#  
+    # run when finished  
+    Unregister-Event -SourceIdentifier c_TEMP_ADDED  
+    Unregister-Event -SourceIdentifier c_TEMP_DELETED  
+    #>  
