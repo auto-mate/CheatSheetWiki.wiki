@@ -27,7 +27,7 @@
 [Run Function](#run-function)  
 [Sessions](#sessions)  
 [Try Catch](#try-catch)  
-[SSE](#sse)
+[SSE](#sse)  
 [shell_exec](#shell_exec)
 [SQL Server Error](#sqlserver-error)
 [Switch](#switch)  
