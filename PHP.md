@@ -27,6 +27,7 @@
 [Run Function](#run-function)  
 [Sessions](#sessions)  
 [Try Catch](#try-catch)  
+[SSE](#sse)
 [shell_exec](#shell_exec)
 [SQL Server Error](#sqlserver-error)
 [Switch](#switch)  
@@ -1829,3 +1830,43 @@ check a username is valid:
     $TestClassInstance = new TestClass; // If not loaded the function in spl_autoload_register will be run first loading the class file
 
     $TestClassInstance->someFunctionInTestClass();
+
+## SSE
+
+Client Page  
+
+    <!DOCTYPE html>
+    <html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>SSE Example</title>
+    </head>
+    <body>
+        <div id="sseOut">
+        </div>
+    </body>
+    <script>
+        var sseSource = new EventSource("sse.php");
+        sseSource.onmessage = function(event) {
+            document.getElementById("sseOut").innerHTML = event.data;
+        };
+    </script>
+    </html>
+
+Server Page sse.php  
+
+    <?php
+    // Server Send Every 10 sec
+    header('Content-Type: text/event-stream');
+    header('Cache-Control: no-cache');
+
+    $time = date('G:i');
+    echo "retry: 10000\n"; // default is 3 seconds - here its 10
+    echo "data: (any message between data: and ending with \\n\\n) "
+        ."e.g.  Current Time :"
+        .$time. 
+        "\n\n";
+    flush(); // force output 
+    ?>
