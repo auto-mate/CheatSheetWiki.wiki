@@ -83,6 +83,7 @@ Open with Notepad and extract string
 * [Procedures](#procedures)
 * [Recursive Queries](#recursive-queries)  
 * [Regex Type Searches](#regex-type-searches)  
+* [Rename Check Dependencies](#rename-check-dependencies)    
 * [Rename Database](#rename-database)  
 * [Rename Table](#rename-table)  
 * [Resource Governor](#resource-governor)  
@@ -2176,3 +2177,58 @@ Executes operating system commands. To execute an operating system command, star
     GO  
     EXEC sp_rename '<OLD_TABLE_NAME>' ,   '<NEW_TABLE_NAME>';  
     EXEC sp_rename '<OLD_TABLE_NAME>' ,   '<NEW_TABLE_NAME>';  
+
+DECLARE @DB    VARCHAR(MAX);
+SET     @DB = '<SOMEDB>';
+
+
+## Rename Check Dependencies  
+
+    EXEC('USE ' + @DB +';  
+
+
+    SELECT   
+    	Ob.name as       [Object],  
+    	Ob.type_desc as  [Object Type],  
+    	Ref.name AS      [Linked To],  
+    	Ref.type_desc AS [Linked To Type]   
+    FROM   
+    	sys.sql_dependencies D   
+    LEFT JOIN   
+    	sys.all_objects Ob   
+    ON   
+    	D.object_id = Ob.object_id   
+    LEFT JOIN   
+    	sys.all_objects Ref   
+    ON  
+    	D.referenced_major_id = Ref.object_id  
+    GROUP BY  
+    	Ob.name,  
+    	Ob.type_desc,  
+    	Ref.name,  
+    	Ref.type_desc  
+
+
+
+
+
+    SELECT   
+    	Ob.name as       [Object],  
+    	Ob.type_desc as  [Object Type],  
+    	Ref.name AS      [Linked To],  
+    	Ref.type_desc AS [Linked To Type]   
+    FROM   
+    	sys.sql_expression_dependencies D   
+    LEFT JOIN   
+    	sys.all_objects Ob   
+    ON   
+    	D.referencing_id = Ob.object_id   
+    LEFT JOIN   
+    	sys.all_objects Ref   
+    ON  
+    	D.referenced_id = Ref.object_id  
+    GROUP BY  
+    	Ob.name,  
+    	Ob.type_desc,  
+    	Ref.name,  
+    	Ref.type_desc')  
