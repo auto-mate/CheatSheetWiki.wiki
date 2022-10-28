@@ -2178,14 +2178,13 @@ Executes operating system commands. To execute an operating system command, star
     EXEC sp_rename '<OLD_TABLE_NAME>' ,   '<NEW_TABLE_NAME>';  
     EXEC sp_rename '<OLD_TABLE_NAME>' ,   '<NEW_TABLE_NAME>';  
 
-DECLARE @DB    VARCHAR(MAX);
-SET     @DB = '<SOMEDB>';
-
 
 ## Rename Check Dependencies  
 
-    EXEC('USE ' + @DB +';  
+    DECLARE @DB    VARCHAR(MAX);  
+    SET     @DB = '<SOMEDB>';  
 
+    EXEC('USE ' + @DB +';  
 
     SELECT   
     	Ob.name as       [Object],  
@@ -2207,9 +2206,6 @@ SET     @DB = '<SOMEDB>';
     	Ob.type_desc,  
     	Ref.name,  
     	Ref.type_desc  
-
-
-
 
 
     SELECT   
