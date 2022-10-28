@@ -83,6 +83,7 @@ Open with Notepad and extract string
 * [Procedures](#procedures)
 * [Recursive Queries](#recursive-queries)  
 * [Regex Type Searches](#regex-type-searches)  
+* [Rename Database](#rename-database)  
 * [Rename Table](#rename-table)  
 * [Resource Governor](#resource-governor)  
 * [Rollup](#rollup)
@@ -2164,3 +2165,14 @@ Executes operating system commands. To execute an operating system command, star
 :Setvar -- see above  
 
 :Listvar -- Displays a list of the scripting variables that are currently set.  
+
+## Rename Database 
+
+    --RENAME DB AND TABLES  
+    ----------------------  
+    ALTER DATABASE <OLD_DB_NAME> MODIFY NAME = <NEW_DB_NAME>  
+    GO  
+    USE <NEW_DB_NAME>;  
+    GO  
+    EXEC sp_rename '<OLD_TABLE_NAME>' ,   '<NEW_TABLE_NAME>';  
+    EXEC sp_rename '<OLD_TABLE_NAME>' ,   '<NEW_TABLE_NAME>';  
