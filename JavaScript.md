@@ -553,6 +553,9 @@ parseInt("<string>") and parseFloat("<string>") convert string to value.
 
 ## Class 
 
+    NB # in front of function e.g. #multiply(a,b) makes function private (same for field)  
+    can use static in front of function  
+
     //Make Class Template
 
     class ah1  {    
