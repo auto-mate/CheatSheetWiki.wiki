@@ -30,7 +30,22 @@
 [Run Script That Belongs to a Frame](#run-existing-script)  
 [Scroll and Set Interval](#scroll-and-set-interval)  
 [Speech](#speech)  
+[Update Object](#update-object)  
 [XHTML](#xhtml)  
+
+
+## Update Object  
+
+    console.clear()
+
+    original            = { a:  1, b: 2         };
+    adiitionsAndChanges = {        b: 34, c: 75 };
+
+    Object.assign( original, adiitionsAndChanges );
+
+    // Original Has "a" as is, "b" updated to 34 and "c" added  
+    console.log( original );
+
 
 ### Run Existing Script
 ### Run Javascript that exists in a named frame  
