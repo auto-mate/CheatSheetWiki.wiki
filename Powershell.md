@@ -49,6 +49,7 @@
 * [Start-Process](#start-process)  
 * [Snippets ISE Only](#snippets-ise-only)  
 * [SQL](#sql)  
+* [SQL With Secure String](#sql-with-secure-string)   
 * [Top](#top)  
 * [User Input - Simple](#user-input---simple)  
 * [VB dotnet](#vb-dotnet)
@@ -1490,3 +1491,13 @@ Run a script when a file is created or deleted.
     Unregister-Event -SourceIdentifier c_TEMP_ADDED  
     Unregister-Event -SourceIdentifier c_TEMP_DELETED  
     #>  
+
+
+## SQL With Secure String  
+
+    # BSTR basic or binary string (used in com objectes)  
+    $pw               = Read-Host -Prompt "Enter PW" -AsSecureString  
+    $BSTR             = [System.Runtime.InteropServices.Marshal]::SecureStringToBSTR($PW)  
+    $UnsecurePassword = [System.Runtime.InteropServices.Marshal]::PtrToStringAuto($BSTR)  
+    Invoke-Sqlcmd -Query "SELECT 10" -ServerInstance <SERVER_ADDRESS> -Username WebUser -Password $UnsecurePassword   
+
