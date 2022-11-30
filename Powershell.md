@@ -136,6 +136,12 @@ Run From CMD
     # Write to Command Line from $n  
     Write-Host $n   
 
+    # secure string to plain text
+    $pw               = Read-Host -Prompt "Enter PW" -AsSecureString
+    $BSTR             = [System.Runtime.InteropServices.Marshal]::SecureStringToBSTR($PW)
+    $UnsecurePassword = [System.Runtime.InteropServices.Marshal]::PtrToStringAuto($BSTR)
+
+
 ### Yes/No
 
     $z=[System.Windows.MessageBox]::Show("Form Body Text", "Form Title", "YesNo", "Question")
