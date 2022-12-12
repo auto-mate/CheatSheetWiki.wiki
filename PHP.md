@@ -26,6 +26,7 @@
 [PHP Tags](#php-tags)  
 [Run Function](#run-function)  
 [Sessions](#sessions)  
+[Timeout current script only](timeout-current-script-only)      
 [Try Catch](#try-catch)  
 [SSE](#sse)  
 [shell_exec](#shell_exec)
@@ -1870,3 +1871,8 @@ Server Page sse.php
         "\n\n";
     flush(); // force output 
     ?>
+
+## Timeout current script only  
+
+    ini_set('max_execution_time', '300'); // 300 seconds = 5 minutes  
+    ini_set('max_execution_time', '0');   // for infinite time of execution   
