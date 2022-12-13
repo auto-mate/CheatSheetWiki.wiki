@@ -28,7 +28,8 @@ Open with Notepad and extract string
 * [CUBE](#cube)  
 * [Cursor Example](#cursor-example)
 * [Compare two tables](#compare-two-tables)  
-* [CONVERT](#convert)
+* [Connecting different Collations](#connecting-different-collations)  
+* [CONVERT](#convert)  
 * [DELETE](#delete)  
 * [DROP](#drop)  
 * [DTEXEC.EXE](#dtexec)  
@@ -2228,3 +2229,22 @@ Executes operating system commands. To execute an operating system command, star
     	Ob.type_desc,  
     	Ref.name,  
     	Ref.type_desc')  
+
+
+## Connecting different Collations  
+
+Force Col1 and 2 of Table1 to be Latin1_General_CI_AS  
+
+    SELECT   
+       Col1 COLLATE Latin1_General_CI_AS AS Col1,   
+       Col2 COLLATE Latin1_General_CI_AS AS Col2  
+    FROM  
+      Table1  
+
+    UNION ALL   
+
+    SELECT  
+      Col1,  
+      Col2   
+    FROM  
+      Table2  
