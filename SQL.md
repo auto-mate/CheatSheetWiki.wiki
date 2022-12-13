@@ -53,6 +53,7 @@ Open with Notepad and extract string
 * [Logins see Orphaned Accounts](#orphaned-accounts)  
 * [In](#in) 
 * [Indexing](#indexing)  
+* [Maintenance](#maintenance)  
 * [MAKE TABLE](#make-table)  
 * [Missing Index](#missing-index)  
 * [Move Users](#move-users)  
@@ -2248,3 +2249,11 @@ Force Col1 and 2 of Table1 to be Latin1_General_CI_AS
       Col2   
     FROM  
       Table2  
+
+## Maintenance  
+
+Regularly clear backup history say to 90 days
+
+    USE msdb;    
+    GO    
+    EXEC sp_delete_backuphistory @oldest_date = '2010-01-01';    
