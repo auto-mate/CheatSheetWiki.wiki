@@ -14,7 +14,7 @@
 * [Delete Files By Date](#delete-files-by-date)  
 * [Date](#date)
 * [Dir](#dir)  
-* [Dot Sourcing](#dot-sourcing)  
+* [Dot Sourcing i.e. include another ps1 file](#dot-sourcing)  
 * [dotnet](#dotnet)  
 * [Drive Space](#drive-space)  
 * [Email](#email)  
