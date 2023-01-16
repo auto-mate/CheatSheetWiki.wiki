@@ -45,6 +45,7 @@
 * [Reference](#general-reference)  
 * [SAP Automation](#sap-automation)    
 * [Scriptblock](#scriptblock)  
+* [Secure String](#secure-string)  
 * [Set Working Directory](#set-working-directory)  
 * [Start-Process](#start-process)  
 * [Snippets ISE Only](#snippets-ise-only)  
@@ -1500,4 +1501,31 @@ Run a script when a file is created or deleted.
     $BSTR             = [System.Runtime.InteropServices.Marshal]::SecureStringToBSTR($PW)  
     $UnsecurePassword = [System.Runtime.InteropServices.Marshal]::PtrToStringAuto($BSTR)  
     Invoke-Sqlcmd -Query "SELECT 10" -ServerInstance <SERVER_ADDRESS> -Username WebUser -Password $UnsecurePassword   
+
+## Secure String  
+    cls  
+    # Make Password Secure-String  
+    $pwSsIn            = ConvertTo-SecureString -AsPlainText "pass123" -Force   
+    # Encrypt Secure-String  
+    $pwEnc            = ConvertFrom-SecureString -SecureString $pwSsIn  
+    # Echo Encrypted String (Save for use in file ?)  
+    echo ("pwEnc  = " + $pwEnc )  
+    
+    # Go From Encrypted to Secure  
+    $pwSsOut =  ConvertTo-SecureString $pwEnc    
+    
+    
+    # Get Data From Secured string  
+    $BSTR             = [System.Runtime.InteropServices.Marshal]::SecureStringToBSTR($pwSsOut)    
+    $UnsecurePassword = [System.Runtime.InteropServices.Marshal]::PtrToStringAuto($BSTR)    
+    
+    #OR  
+    
+    [System.Runtime.InteropServices.Marshal]::  
+        PtrToStringAuto(  
+            [System.Runtime.InteropServices.Marshal]::  
+                SecureStringToBSTR($pwSsOut))    
+    
+
+
 
