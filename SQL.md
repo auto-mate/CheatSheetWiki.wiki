@@ -1851,7 +1851,7 @@ Example for top 10 rows
     SELECT 
     	* 
     FROM 
-    	OPENQUERY( <LINKED_SERVER_NAME>,
+    	OPENQUERY( [<LINKED_SERVER_NAME>],
     
     	'SELECT * FROM (SELECT * FROM <TABLE_NAME>) WHERE ROWNUM<10'
 
