@@ -1,3 +1,19 @@
+Use Excel Value in named cell
+
+To get the "part" val from named cell "part"  
+
+    part = Excel.CurrentWorkbook(){[Name="part"]}[Content]{0}  
+    // value used as part[Column1]
+
+
+Concatanate
+
+    Text.Combine({"A","B"})  
+
+Text To Number  
+
+    Text.From(month[Column1]) 
+
 format  
 
     let  
