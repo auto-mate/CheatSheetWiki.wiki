@@ -20,6 +20,7 @@
 * [Email](#email)  
 * [Env Variables](#env-variables)  
 * [Excel](#excel)  
+* [Exit](#exit)
 * [File Is Locked check](#file-is-locked-check)  
 * [File System Watcher](#file-system-watcher)  
 * [For](#for)  
@@ -1529,3 +1530,6 @@ Run a script when a file is created or deleted.
 
 
 
+## Exit
+
+    Exits a script  
