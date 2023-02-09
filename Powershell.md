@@ -30,6 +30,7 @@
 * [HEAD](#head)  
 * [Here Strings C Sharp Example](#here-strings-c-sharp-example)  
 * [if](#if)
+* [iis Logs](#iis-logs)  
 * [import](#import)  
 * [Kill by Window Title](#kill-by-window-title)
 * [Open A File And Read Lines](#open-a-file-and-read-lines)
@@ -1533,3 +1534,10 @@ Run a script when a file is created or deleted.
 ## Exit
 
     Exits a script  
+
+## iis Logs  
+
+
+
+
+
