@@ -14,6 +14,7 @@
 * [Delete Files By Date](#delete-files-by-date)  
 * [Date](#date)
 * [Dir](#dir)  
+* [DNS Lookup](#dns-lookup)  
 * [Dot Sourcing i.e. include another ps1 file](#dot-sourcing)  
 * [dotnet](#dotnet)  
 * [Drive Space](#drive-space)  
@@ -1695,3 +1696,8 @@ time-taken
 
     main
 
+## DNS Lookup
+
+    Clear-Host  
+    $mch=Resolve-DnsName <IP_NUMBER>  
+    Write-Host $mch[0].NameHost  
