@@ -1537,7 +1537,161 @@ Run a script when a file is created or deleted.
 
 ## iis Logs  
 
+Adjust for fields not as below  
+
+Fields: 
+date 
+time 
+s-computername 
+s-ip 
+cs-method 
+cs-uri-stem 
+cs-uri-query 
+s-port 
+cs-username 
+c-ip 
+cs(User-Agent) 
+cs(Referer) 
+sc-status 
+sc-substatus 
+sc-win32-status 
+time-taken
+
+    CREATE TABLE [dbo].[<TABLE_NAME>](
+    	[date] [date] NULL,
+    	[time] [time](7) NULL,
+    	[server] [varchar](30) NULL,
+    	[ip] [varchar](20) NULL,
+    	[method] [varchar](20) NULL,
+    	[address] [varchar](255) NULL,
+    	[f7] [varchar](max) NULL,
+    	[port] [int] NULL,
+    	[f8] [varchar](max) NULL,
+    	[ip2] [varchar](100) NULL,
+    	[detail] [varchar](max) NULL,
+    	[f9] [varchar](max) NULL,
+    	[f10] [varchar](max) NULL,
+    	[res] [int] NULL,
+    	[f11] [int] NULL,
+    	[f12] [int] NULL
+        ) ON [PRIMARY] TEXTIMAGE_ON [PRIMARY]
+    GO
 
 
 
+
+
+
+
+    Clear-Host
+
+    $ErrorActionPreference = "Stop"
+
+    function clean($fieldVal) {
+        $rtv = $fieldVal.Replace("'",  "''"   );
+        $rtv = $rtv.     Replace("`"", "```"" );
+        $rtv = $rtv.     Replace("$",  "$$"   );
+        return $rtv;
+    }
+
+
+
+
+
+
+
+    function loadFile($file) {
+
+    #Full File
+    $fc = Get-Content $file
+
+    #File As array of rows
+    $fcArr = $fc.split("`n")
+
+    for ( $i=0; $i -lt $fcArr.length; $i++) {
+
+        #ignore comment rows
+        if ($fcArr[$i].Substring(0,1) -ne "#" ) {
+    
+        #Line As array of values
+        $fcLineArr=$fcArr[$i].split(" ")
+    
+        if ($fcLineArr.Length -ne 16) {
+            Write-Output $fcArr[$i]
+        } else {
+
+            $sql = ("INSERT INTO <TABLE> ([date],[time],[server],[ip],[method],[address],[f7],[port],[f8],[ip2],[detail],[f9],[f10],[res],[f11],[f12])     VALUES (   `
+                '"+(clean($fcLineArr[0]) )+"',  `
+                '"+(clean($fcLineArr[1]) )+"',  `
+                '"+(clean($fcLineArr[2]) )+"',  `
+                '"+(clean($fcLineArr[3]) )+"',  `
+                '"+(clean($fcLineArr[4]) )+"',  `
+                '"+(clean($fcLineArr[5]) )+"',  `
+                '"+(clean($fcLineArr[6]) )+"',  `
+                '"+(clean($fcLineArr[7]) )+"',  `
+                '"+(clean($fcLineArr[8]) )+"',  `
+                '"+(clean($fcLineArr[9]) )+"',  `
+                '"+(clean($fcLineArr[10]))+"',  `
+                '"+(clean($fcLineArr[11]))+"',  `
+                '"+(clean($fcLineArr[12]))+"',  `
+                '"+(clean($fcLineArr[13]))+"',  `
+                '"+(clean($fcLineArr[14]))+"',  `
+                '"+(clean($fcLineArr[15]))+"')")   
+
+            try {
+            
+                    Invoke-Sqlcmd -ServerInstance <SERVER_NAME> -Database <DB_NAME> -Query $sql
+
+                } catch {
+
+                    Write-Output ("ERROR ON >> " + $sql)
+                    return $false;
+
+                }
+
+        }
+
+        }
+
+    }
+
+    return $true;
+
+    }
+
+
+
+
+    function main() {
+
+        Invoke-Sqlcmd -ServerInstance <SERVER_NAME> -Database <DB_NAME> -Query "DELETE FROM <TABLE_NAME>";
+
+        $dirs = Get-ChildItem "<PATH_TO \inetpub\logs\LogFiles>";
+
+
+        for ($dir = 0; $dir -lt $dirs.Length; $dir++) {
+    
+            if ( $dirs[$dir].Name.Substring(0,3) -ne "FTP" ) {
+                echo ("in " + $dirs[$dir].FullName)
+
+
+                $files = Get-ChildItem $dirs[$dir].FullName
+
+                for ($file = 0; $file -lt $files.Length; $file++) {
+
+                    # DATE RESTRICT                    
+                    if ($files[$file].Name.substring(4,6) -ge "<YYMMDD>") {
+                        echo ("loadFile: " + $files[$file].FullName)
+                        $res=loadFile($files[$file].FullName)            
+                        if ( $res=$false ) {exit}
+
+                    }
+
+                }
+            }
+
+        }
+    }
+
+    main
 
