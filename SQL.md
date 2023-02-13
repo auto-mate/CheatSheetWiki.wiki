@@ -34,7 +34,7 @@ Open with Notepad and extract string
 * [DROP](#drop)  
 * [DTEXEC.EXE](#dtexec)  
 * [Encryption Simple](#encryption-simple)  
-* [EXAMPLE ADD ROLE AND EXCEC AS OTHER USER](#example-addrole-and-excec-as-other-user)  
+* [EXAMPLE ADD ROLE AND EXCEC AS OTHER USER](#example-add-role-and-excec-as-other-user)  
 * [Exists](#exists)  
 * [Excel Connection](#excel-connection)  
 * [Extended Properties](#extended-properties)  
