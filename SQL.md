@@ -34,6 +34,7 @@ Open with Notepad and extract string
 * [DROP](#drop)  
 * [DTEXEC.EXE](#dtexec)  
 * [Encryption Simple](#encryption-simple)  
+* [EXAMPLE ADD ROLE AND EXCEC AS OTHER USER](#example-addrole-and-excec-as-other-user)  
 * [Exists](#exists)  
 * [Excel Connection](#excel-connection)  
 * [Extended Properties](#extended-properties)  
@@ -2257,3 +2258,71 @@ Regularly clear backup history say to 90 days
     USE msdb;    
     GO    
     EXEC sp_delete_backuphistory @oldest_date = '2010-01-01';    
+
+
+
+## EXAMPLE ADD ROLE AND EXCEC AS OTHER USER
+
+    create database test
+    go
+
+    use test
+    go
+
+
+    create table A (
+    	fldA int
+    )
+
+    create table B ( 
+    	fldA int
+    )
+
+    create table C (
+    	fldA int
+    )
+
+    insert into A (fldA) VALUES (1)
+    insert into A (fldA) VALUES (2)
+    insert into A (fldA) VALUES (3)
+
+    insert into B (fldA) VALUES (4)
+    insert into B (fldA) VALUES (5)
+    insert into B (fldA) VALUES (6)
+
+    insert into C (fldA) VALUES (7)
+    insert into C (fldA) VALUES (8)
+    insert into C (fldA) VALUES (9)
+
+
+    CREATE ROLE [AB]
+    GRANT SELECT ON [dbo].[A] TO [AB]
+    GRANT SELECT ON [dbo].[B] TO [AB]
+
+
+    CREATE USER [<SOME_SQL_USER>] FOR LOGIN [<SOME_SQL_USER>]
+    ALTER ROLE [AB] ADD MEMBER [<SOME_SQL_USER>]
+
+    EXECUTE AS LOGIN='<SOME_SQL_USER>'
+
+	select * from A
+	select * from B
+
+	BEGIN TRY
+		select * from C
+	END TRY
+	BEGIN CATCH
+		select 'cant select from C' as [error 4 user with role] 
+	END CATCH
+
+    REVERT --BACK to std user
+
+
+    drop table A
+    drop table B
+    drop table C
+
+    use master
+    go
+    drop database test 
+    go
