@@ -56,6 +56,7 @@ Open with Notepad and extract string
 * [Indexing](#indexing)  
 * [Maintenance](#maintenance)  
 * [MAKE TABLE](#make-table)  
+* [Merge](#merge)  
 * [Missing Index](#missing-index)  
 * [Move Users](#move-users)  
 * [SET NOEXEC ON](#set-noexec-on)  
@@ -2326,3 +2327,14 @@ Regularly clear backup history say to 90 days
     go
     drop database test 
     go
+
+## Merge  
+
+    MERGE target_table t USING source_table  s
+    ON merge_condition  -- e.g. t.field = s.field AND t.field2 = s.field2 etc... 
+    WHEN MATCHED        
+        THEN update_statement  -- e.g. THEN SET t.f1 = s.f1, t.f2 = s.f2 etc.
+    WHEN NOT MATCHED  
+        THEN insert_statement  -- e.g. THEN INSERT (f1, f2, f3) VALUES (s.f1, s.f2, s.f3) 
+    WHEN NOT MATCHED BY SOURCE  
+        THEN DELETE;  -- e.g. if not matched not required
