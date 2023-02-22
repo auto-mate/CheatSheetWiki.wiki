@@ -106,6 +106,7 @@ Open with Notepad and extract string
 * [Tuning](#tuning)
 * [UPDATE](#update)   
 * [UNION](#union)  
+* [User Permissions](#user-permissions)  
 * [Variables](#at-variable)  
 * [View Views](#view-views)
 * [WHILE LOOP](#while-loop)  
@@ -2338,3 +2339,64 @@ Regularly clear backup history say to 90 days
         THEN insert_statement  -- e.g. THEN INSERT (f1, f2, f3) VALUES (s.f1, s.f2, s.f3) 
     WHEN NOT MATCHED BY SOURCE  
         THEN DELETE;  -- e.g. if not matched not required
+
+## User Permissions  
+
+    DECLARE @dbname    NVARCHAR(MAX)  
+    DECLARE @statement NVARCHAR(MAX)  
+    DECLARE @userList  NVARCHAR(MAX)  
+
+    SET @userList  = '''<USER1>'',''<USER2>'',''<USER3>'',''<USER4>'''  
+
+    DECLARE db_cursor CURSOR  
+    FOR  
+    SELECT name FROM master.sys.databases WHERE name NOT IN ('master','msdb','model','tempdb') AND state_desc='online'
+    OPEN db_cursor  
+    FETCH NEXT FROM db_cursor INTO @dbname  
+    WHILE @@FETCH_STATUS = 0  
+    BEGIN  
+
+    	SELECT @statement = 'use '+@dbname +';' + '
+    	SELECT
+    		ServerName=@@servername, 
+    		dbname=db_name(db_id()),
+    		p.name as UserName, 
+    		p.type_desc as TypeOfLogin, 
+    		pp.name as PermissionLevel, 
+    		pp.type_desc as TypeOfRole
+    	FROM 
+    		sys.database_role_members roles
+    	JOIN 
+    		sys.database_principals p ON roles.member_principal_id = p.principal_id
+    	JOIN 
+    		sys.database_principals pp ON roles.role_principal_id = pp.principal_id
+    	WHERE 		
+    		p.name IN ('+ @userList  +')' 
+    
+    	EXEC sp_executesql @statement
+    
+    	FETCH NEXT FROM db_cursor INTO @dbname  
+    
+    END  
+    CLOSE db_cursor  
+    DEALLOCATE db_cursor
+    
+    /* SYSADMINS */
+    /*************/
+    
+    SELECT 
+    	@@SERVERNAME as SQLInstance, 
+    	R.name AS server_role, 
+    	P.name AS role_member 
+    FROM 
+    	sys.server_role_members RM
+    INNER JOIN 
+    	sys.server_principals P 
+    ON 
+    	RM.member_principal_id = P.principal_id
+    INNER JOIN 
+    	(SELECT principal_id, name FROM sys.server_principals WHERE type_desc = 'SERVER_ROLE') R
+    ON 
+    	RM.role_principal_id = R.principal_id
+    
+    
