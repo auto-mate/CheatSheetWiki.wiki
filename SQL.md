@@ -1593,6 +1593,59 @@ See
 
 ## Trace  
 
+goto query   
+
+
+    --Set Trace Vars
+    declare @rc int
+    declare @TraceID int
+    declare @maxfilesize bigint
+    declare @DateTime datetime
+
+    --Set Input Vars
+    set @DateTime = '2023-03-02 08:42:00.000' -- ### END TIME ####
+    set @maxfilesize = 5 -- MB
+
+    --Create trace and capture ID @TraceID and result @rc
+    --NB File must be writeable by service account and not already exist e.g. ( "C:\temp\Trace" )
+    --May need to override permissions on saved file to access
+    exec @rc = sp_trace_create @TraceID output, 0, N'C:\temp\Trace', @maxfilesize, @Datetime 
+    if (@rc != 0) goto error
+
+    -- Set the events to capture ( see https://docs.microsoft.com/en-us/sql/relational-databases/system-stored-procedures/sp-trace-setevent-transact-sql?view=sql-server-ver15)
+    declare @on bit
+    set @on = 1 -- use to turn on event
+    exec sp_trace_setevent @TraceID, 13, 1, @on -- 13 Batch Starting, 1 = Text
+    exec sp_trace_setevent @TraceID, 13, 6, @on -- 13 Batch Starting, 6 = NTUserName
+    exec sp_trace_setevent @TraceID, 13, 7, @on -- 13 Batch Starting, 7 = NTDomainName
+    exec sp_trace_setevent @TraceID, 13,10, @on -- 13 Batch Starting,10 = ApplicationName
+    exec sp_trace_setevent @TraceID, 13,11, @on -- 13 Batch Starting,11 = LoginName
+    exec sp_trace_setevent @TraceID, 13,11, @on -- 14 Batch Starting,11 = Start
+    exec sp_trace_setevent @TraceID, 13,11, @on -- 15 Batch Starting,11 = End
+    exec sp_trace_setevent @TraceID, 13,60, @on -- 15 Batch Starting,60 = Is System
+
+
+    -- Add Filter example exclude Login matching *NT AUTH*
+    --exec sp_trace_setfilter @TraceID, 11, 0, 7, N'%NT AUTH%' -- Where 11 = LoginName ,0 = "=", 7 = "NOT LIKE" i.e LoginName = NOT LIKE N'%NT AUTH%' 
+    -- filter for text in sql
+    exec sp_trace_setfilter @TraceID,  1, 0, 6, N'%<SOME_TEXT>%' -- Where 1 = Text ,0 = "=", 6 = "LIKE"
+    -- Set the trace status to 1 to start the trace
+    exec sp_trace_setstatus @TraceID, 1
+
+    -- display trace id for future references
+    select TraceID=@TraceID
+    goto finish
+
+    error: 
+    select ErrorCode=@rc
+
+    finish: 
+    go
+
+    SELECT * FROM  master.sys.traces
+
+
+
 Get the trace details from master.sys.traces  
 
     -- To Stop a trace
