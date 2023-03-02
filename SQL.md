@@ -1595,6 +1595,7 @@ See
 
 goto query   
 
+    --NB add < "APP"=>"<SOME_APP_NAME>" > to sqlserver connection array in php for detail trace info
 
     --Set Trace Vars
     declare @rc int
