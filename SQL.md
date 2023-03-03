@@ -1649,6 +1649,17 @@ goto query
 
 Get the trace details from master.sys.traces  
 
+View filtered trace file  
+
+    use <DATABASE_NAME>  
+    go  
+    SELECT * INTO <TABLE_NAME> FROM ::fn_trace_gettable('C:\<LOCATION_OF_TRC_FILE>.trc', default)  
+    SELECT * FROM <TABLE_NAME> where NTUserName <> '<SOME_TEXT>' -- ## example to remove one user ##  
+    DROP TABLE <TABLE_NAME>  
+
+
+To Stop Trace
+
     -- To Stop a trace
     EXEC sp_trace_setstatus @traceid = id as int , @status = 0;
     -- Closes and delete
