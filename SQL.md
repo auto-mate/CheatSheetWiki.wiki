@@ -1651,6 +1651,11 @@ Get the trace details from master.sys.traces
 
 View filtered trace file  
 
+
+    SELECT * FROM ::fn_trace_gettable('C:\<LOCATION_OF_TRC_FILE>.trc', default) where NTUserName = '<SOME_TEXT>'  
+
+or
+
     use <DATABASE_NAME>  
     go  
     SELECT * INTO <TABLE_NAME> FROM ::fn_trace_gettable('C:\<LOCATION_OF_TRC_FILE>.trc', default)  
