@@ -46,3 +46,15 @@ NB Use a datashape else fields wont be accessible in any Mashups.
     connectionValidationString = SELECT CURRENT_TIMESTAMP  
 
 ## Service Creation  
+
+Use + to add a TS if not already created.  
+
+In the TS select services / Add / Local (javascript)  -- Add a service Name  
+Add Any Input Parameters and the Parameter Type in the "Inputs" Section  
+Select The Output Data type  
+
+
+
+
+
+
