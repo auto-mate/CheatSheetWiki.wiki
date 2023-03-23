@@ -68,3 +68,10 @@ wrap your code with
     
     }  
 
+Hello World. Input named p1 type string, Output Type string, p1 input as "Hello". Returns Hello World string.  
+NB In "inputs" the little arrow to the right can be clicked to add the parameter to the code at the current cursor position.  
+
+
+(function() {
+	result = p1 + " World";
+})();
