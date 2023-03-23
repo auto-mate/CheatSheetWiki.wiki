@@ -75,3 +75,10 @@ NB In "inputs" the little arrow to the right can be clicked to add the parameter
 (function() {
 	result = p1 + " World";
 })();
+
+Snippets
+
+Over 500 snippets are available for use in the snippets area.  Expand to use.
+Includes  
+* if  
+* try catch  
