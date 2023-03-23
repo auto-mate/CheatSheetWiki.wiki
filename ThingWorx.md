@@ -130,7 +130,8 @@ Name and Save.
 * Explorer, Tree of objects in the mashup  
 ### Bottom    
 * Properties, change name, drag bindings for actions etc. e.g. grid row select event, date picker formats etc.  
-  clicking on the bindings icon allows many binding options.  
+  Clicking on the bindings icon allows many binding options.  
+  If displayed clicking on the gear icon may allow additional settings e.g. renaming columns in a grid ( NB they must be described in a DS)  
 * Style, Apply Css styles to selected object
 
 ## Considerations and Issues 
