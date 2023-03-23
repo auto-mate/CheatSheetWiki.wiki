@@ -1,6 +1,7 @@
 [Intro](#intro)  
 [API](#api)  
 [Considerations and Issues](#considerations-and-issues)  
+[Mashups](#Mashups)  
 [Service Creation](#service-creation)  
 [SQL Server](#sql-server)  
 
@@ -115,9 +116,12 @@ NB as here our final "result" is an infotable set output type to match.
     })();  
 
 
+## Mashups  
 
+Use + to add an MU if not already created.  
+Name and Save.  
 
-
+![](https://support.ptc.com/help/thingworx/platform/r9/en/ThingWorx/images/MashupBuilderWorkSpace.png)
 
 ## Considerations and Issues 
 
