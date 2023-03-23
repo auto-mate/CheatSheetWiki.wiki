@@ -1,5 +1,6 @@
 [Intro](#intro)  
 [API](#api)  
+[SQL Server](#sql-server)  
 
 ## Intro
 
@@ -35,3 +36,10 @@ Sample Powershell script to get data from service API (note header).
         -Headers $header `  
         -Method Post  
 
+## SQL Server
+
+NB Use a datashape else fields wont be accessible in any Mashups.  
+
+    JDBC Driver Class Name     = com.microsoft.sqlserver.jdbc.SQLServerDriver  
+    JDBC Connection String     = jdbc:sqlserver://<IP>:1433;databaseName=<dbname>;applicationName=Thingworx;  
+    connectionValidationString = SELECT CURRENT_TIMESTAMP  
