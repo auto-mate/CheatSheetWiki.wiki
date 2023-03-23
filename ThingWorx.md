@@ -129,6 +129,8 @@ Name and Save.
 * **Widget** Tab, Drag/Drop widgets to designer  
 * **Explorer**, Tree of objects in the mashup  
 * **Mashups**, List of mashups that can be used  
+
+### Left Dock in Designer  
 ### Bottom    
 * **Properties**, change name, drag bindings for actions etc. e.g. grid row select event, date picker formats etc.  
   Clicking on the bindings icon allows many binding options.  
@@ -149,6 +151,10 @@ Name and Save.
 * **Session**, contains information that can be dragged to a widget.  
 * **User**, contains information that can be dragged to a widget.  
 
+### Right Dock in Designer  
+### Bottom  
+* **Data Properties**  
+* **Functions  **
 
 ## Considerations and Issues 
 
