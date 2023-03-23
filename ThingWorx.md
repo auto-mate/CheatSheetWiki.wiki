@@ -91,3 +91,7 @@ Includes
   getJSON - read from Json Webpage  
   PostJSON - send to Webpage  
 
+Me/Entities  
+
+This allows use of services etc from the current TS/TT we are in ( me ) and othe "Entities"  
+
