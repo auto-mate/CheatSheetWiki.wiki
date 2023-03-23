@@ -156,6 +156,10 @@ Name and Save.
 * **Data Properties**  
 * **Functions  **
 
+### Mashup Expressions And How To Bind  
+
+
+
 ## Considerations and Issues 
 
 let can be problematic - some snippets only seem to work when is deleted.    
