@@ -158,8 +158,13 @@ Name and Save.
 
 ### Mashup Expressions And How To Bind  
 
-* Decision - Use Validator fires true event or false event, add params as required. Output always one of the 2 events.    
-* 
+Don't wrap code in (function(){})();  
+Ensure to connect int to int string to string etc.  
+Ensure to include an event to fire your required Expression/Decision.  
+
+* Decision - Use Validator, fires true event or false event, add any params as required. Output always one of the 2 events.    
+* Expression - operation performed on any parameters. Ensure "result=<whatever you want to output>"  
+
 
 ## Considerations and Issues 
 
