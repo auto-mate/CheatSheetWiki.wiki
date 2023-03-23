@@ -1,5 +1,6 @@
 [Intro](#intro)  
 [API](#api)  
+[Service Creation](#service-creation)  
 [SQL Server](#sql-server)  
 
 ## Intro
@@ -43,3 +44,5 @@ NB Use a datashape else fields wont be accessible in any Mashups.
     JDBC Driver Class Name     = com.microsoft.sqlserver.jdbc.SQLServerDriver  
     JDBC Connection String     = jdbc:sqlserver://<IP>:1433;databaseName=<dbname>;applicationName=Thingworx;  
     connectionValidationString = SELECT CURRENT_TIMESTAMP  
+
+## Service Creation  
