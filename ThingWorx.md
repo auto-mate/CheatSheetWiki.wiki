@@ -129,7 +129,9 @@ Name and Save.
 * Widget Tab, Drag/Drop widgets to designer  
 * Explorer, Tree of objects in the mashup  
 ### Bottom    
-
+* Properties, change name, drag bindings for actions etc. e.g. grid row select event, date picker formats etc.  
+  clicking on the bindings icon allows many binding options.  
+* Style, Apply Css styles to selected object
 
 ## Considerations and Issues 
 
