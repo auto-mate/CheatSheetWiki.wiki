@@ -82,3 +82,12 @@ Over 500 snippets are available for use in the snippets area.  Expand to use.
 Includes  
 * if  
 * try catch  
+* logging  
+* infotable  
+* dates  
+* encryption  
+* contentloader functions 
+  e.g. 
+  getJSON - read from Json Webpage  
+  PostJSON - send to Webpage  
+
