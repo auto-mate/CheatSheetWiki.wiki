@@ -123,12 +123,12 @@ Name and Save.
 
 ![](https://support.ptc.com/help/thingworx/platform/r9/en/ThingWorx/images/MashupBuilderWorkSpace.png)
 
-Left Dock in Designer
-** Top  
+### Left Dock in Designer  
+### Top  
 * Layout Tab, Split the window into different sections e.g. header/footer/main data section/leftpanel/rightpanel etc. and sets size/alignment with the section.    
 * Widget Tab, Drag/Drop widgets to designer  
 * Explorer, Tree of objects in the mashup  
-** Bottom    
+### Bottom    
 
 
 ## Considerations and Issues 
