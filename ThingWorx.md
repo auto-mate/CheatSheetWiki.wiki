@@ -1,4 +1,5 @@
 [Intro](#intro)  
+[API](#api)  
 
 ## Intro
 
@@ -17,6 +18,20 @@ Things can offer services as an API
 
 Coding is done in javascript.
 
-API
+## API
 
+Menu Browse/Subsystem/PlatformSubsystem then goto Configuration. 
+* Ensure Filter Content Type is unchecked and Add Visibility Permission to Everyone
+* With + button create a new APIKey and specify Twx user and expiry date.
+* In the Thing Add Visibility Permission to Everyone and RunTime Permission to the user in the APIKey
+
+Sample Powershell script to get data from service API (note header).   
+
+    $postData = @{PostName1="Data1";PostName2="Data2"}  
+    $header   = @{appKey="<KEY>"}  
+
+    $x = Invoke-WebRequest -Uri "https://....../Thingworx/Things/<ThingName>/Services/<ServiceName>" `  
+        -Body $postData   `  
+        -Headers $header `  
+        -Method Post  
 
