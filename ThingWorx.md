@@ -154,7 +154,7 @@ Name and Save.
 ### Right Dock in Designer  
 ### Bottom  
 * **Data Properties**  
-* **Functions  **
+* **Functions**  
 
 ### Mashup Expressions And How To Bind  
 
