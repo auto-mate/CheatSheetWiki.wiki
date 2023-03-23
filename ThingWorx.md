@@ -158,7 +158,8 @@ Name and Save.
 
 ### Mashup Expressions And How To Bind  
 
-
+* Decision - Use Validator fires true event or false event, add params as required. Output always one of the 2 events.    
+* 
 
 ## Considerations and Issues 
 
