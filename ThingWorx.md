@@ -128,11 +128,26 @@ Name and Save.
 * Layout Tab, Split the window into different sections e.g. header/footer/main data section/leftpanel/rightpanel etc. and sets size/alignment with the section.    
 * Widget Tab, Drag/Drop widgets to designer  
 * Explorer, Tree of objects in the mashup  
+* Mashups, List of mashups that can be used  
 ### Bottom    
 * Properties, change name, drag bindings for actions etc. e.g. grid row select event, date picker formats etc.  
   Clicking on the bindings icon allows many binding options.  
   If displayed clicking on the gear icon may allow additional settings e.g. renaming columns in a grid ( NB they must be described in a DS)  
-* Style, Apply Css styles to selected object
+* Style, Apply Css styles to selected object. NB you can save a theme and use this in this section.  
+
+### Center Bottom Dock in Designer  
+* Displays and allows changes to bindings  to see data flow and event linkages.  
+
+### Right Dock in Designer  
+### Top  
+* Data
+  Use + to add a service from a thing. 
+  A service may have when expanded some parameters and a returned data section that can be bound to objects in the MU.  
+    e.g. Text Box For Input Param and grid for output.  It can be fired by say a button click event or on load or many other events.  
+    NB an infotable will only show its fields in the "returned data" section if described by a DS.  
+* Session, contains information that can be dragged to a widget.  
+* User, contains information that can be dragged to a widget.  
+
 
 ## Considerations and Issues 
 
