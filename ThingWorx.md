@@ -103,6 +103,22 @@ e.g. Selecting a service called myService that returns JSON in the current TS/TT
     	P1: undefined /* TEXT */  
     });  
 
+For "Entities" select entity from list e.g. a database entry that returns an infotable.   
+NB as here our final "result" is an infotable set output type to match.  
+
+    (function() {  
+        ///// below added
+        ///// NB let removed to get it to work!
+        // result: INFOTABLE dataShape: ""  
+    	result = Things["<SomeDatabaseThing>"].<SomeService>();  
+        ///// above added
+    })();  
+
+
+
+
+
+
 ## Considerations and Issues 
 
 let can be problematic - some snippets only seem to work when is deleted.    
