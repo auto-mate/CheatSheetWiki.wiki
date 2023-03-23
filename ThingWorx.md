@@ -7,18 +7,18 @@
 
 An IOT System that uses:
 
-Grouped Services in a (Thing Shape TS )
-Multiple Thing Shapes to make a Thing Template TT.
-Thing Template to make an instance (Thing T )
+Similar Services are grouped to make a Thing Shape ( TS )  
+Multiple Thing Shapes are used to make a Thing Template ( TT ).  
+A Thing Template is used to make an instance or "Thing" ( T )
 
-User Interfaces are created in mashups MU.
+User Interfaces are created in mashups ( MU ).  NB Data from a service in a MU my not be visible unless the data is described in a Datashape ( DS )  
 
-A thing inherits services from the Thing Template TT and its TS's 
+A Thing inherits services from the Thing Template TT and its TS's 
 Connection info and other constants etc can be held down the chain in a config table.
 
-Things can offer services as an API 
+Things can offer services as an API.   
 
-Coding is done in javascript.
+Coding is done in javascript.  
 
 ## API
 
