@@ -13,4 +13,10 @@ User Interfaces are created in mashups MU.
 A thing inherits services from the Thing Template TT and its TS's 
 Connection info and other constants etc can be held down the chain in a config table.
 
+Things can offer services as an API 
+
 Coding is done in javascript.
+
+API
+
+
