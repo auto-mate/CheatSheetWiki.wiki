@@ -145,6 +145,7 @@ Name and Save.
   A service may have when expanded some parameters and a returned data section that can be bound to objects in the MU.  
     e.g. Text Box For Input Param and grid for output.  It can be fired by say a button click event or on load or many other events.  
     NB an infotable will only show its fields in the "returned data" section if described by a DS.  
+    Additional Services can be added by + for a different Thing or the </> icon to add a service from the existing thing.  
 * Session, contains information that can be dragged to a widget.  
 * User, contains information that can be dragged to a widget.  
 
