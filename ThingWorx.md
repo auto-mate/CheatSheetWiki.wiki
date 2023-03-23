@@ -53,8 +53,18 @@ In the TS select services / Add / Local (javascript)  -- Add a service Name
 Add Any Input Parameters and the Parameter Type in the "Inputs" Section  
 Select The Output Data type  
 
+In the editor create the function as:  
 
+    (function() {  
+        <Your Code Here>  
+        result = <whatever you want the function to return>;
+    })();  
 
+wrap your code with   
 
-
+    try {  
+    
+    } catch(err) {  
+    
+    }  
 
