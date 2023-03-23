@@ -1,5 +1,6 @@
 [Intro](#intro)  
 [API](#api)  
+[Considerations and Issues](#considerations-and-issues)  
 [Service Creation](#service-creation)  
 [SQL Server](#sql-server)  
 
@@ -86,12 +87,23 @@ Includes
 * infotable  
 * dates  
 * encryption  
-* contentloader functions 
-  e.g. 
-  getJSON - read from Json Webpage  
-  PostJSON - send to Webpage  
+* contentloader functions  
+  e.g.  
+  getJSON - read from Json Webpage   
+  PostJSON - send to Webpage   
 
 Me/Entities  
 
-This allows use of services etc from the current TS/TT we are in ( me ) and othe "Entities"  
+This allows use of services etc from the current TS/TT we are in ( me ) and other "Entities"  
 
+e.g. Selecting a service called myService that returns JSON in the current TS/TT that requires a parameter P1 as Text will add the code as below.   
+
+    // result: JSON  
+    let result = me.myService({  
+    	P1: undefined /* TEXT */  
+    });  
+
+## Considerations and Issues 
+
+let can be problematic - some snippets only seem to work when is deleted.    
+nulls may be caught in try catch so use try catch!  
