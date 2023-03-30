@@ -21,3 +21,9 @@ Export the private key (password is required)
     openssl pkcs12 -in <path to file exported from >.pfx  -nocerts -out <path>key.pem -nodes  
 
     openssl rsa -in <path>key.pem -out <path>key.txt
+
+
+## FTP Secure On IIS - Get Certificate from client 
+
+    openssl s_client -connect <IP Address>:990 -showcerts  
+
