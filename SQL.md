@@ -2490,7 +2490,8 @@ NB * allows multi files to be joined in one query
     from  
       sys.fn_xe_file_target_read_file('C:\<path>\<filename>*.xel', null, null, null)   
 
-### Use the above as an input called XML, then "cross apply XML.event_data.nodes('event') as tbl(fld)" creates a table of fields that can be accessed and used with the XML query 'action[@name="client_app_name"]/value)[1]' to find <action name="client_app_name" sub to the event node.
+### Use the above as an input called XML
+With this input "cross apply XML.event_data.nodes('event') as tbl(fld)" creates a table of fields that can be accessed and used with the XML query 'action[@name="client_app_name"]/value)[1]' to find <action name="client_app_name" sub to the event node.
 
     select   
       fld.value('(action[@name="client_app_name"]/value)[1]', 'nvarchar(max)') as [client_app_name]  
