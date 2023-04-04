@@ -37,6 +37,7 @@ Open with Notepad and extract string
 * [EXAMPLE ADD ROLE AND EXCEC AS OTHER USER](#example-add-role-and-excec-as-other-user)  
 * [Exists](#exists)  
 * [Excel Connection](#excel-connection)  
+* [Extended Events](#extended-events)  
 * [Extended Properties](#extended-properties)  
 * [FORMAT](#format)
 * [Grant Revoke Permissions](#grant-revoke-permissions)  
@@ -2470,3 +2471,69 @@ Regularly clear backup history say to 90 days
     	RM.role_principal_id = R.principal_id
     
     
+## Extended Events  
+
+### Querying
+
+### Read as plain
+NB * allows multi files to be joined in one query  
+
+    select  
+      top 10 *  
+    from  
+      sys.fn_xe_file_target_read_file('C:\<path>\<filename>*.xel', null, null, null)   
+
+### As Table of 1 col of XML the event_data column cast to xml
+
+    select  
+      top 10 cast(event_data as XML) as event_data   
+    from  
+      sys.fn_xe_file_target_read_file('C:\<path>\<filename>*.xel', null, null, null)   
+
+### Use the above as an input called XML, then "cross apply XML.event_data.nodes('event') as tbl(fld)" creates a table of fields that can be accessed and used with the XML query 'action[@name="client_app_name"]/value)[1]' to find <action name="client_app_name" sub to the event node.
+
+    select   
+      fld.value('(action[@name="client_app_name"]/value)[1]', 'nvarchar(max)') as [client_app_name]  
+    from  
+	(  
+ 	    select top 10 cast(event_data as XML) as event_data  
+	    from sys.fn_xe_file_target_read_file('C:\<path>\<filename>*.xel', null, null, null)  
+	) XML  
+    cross apply XML.event_data.nodes('event') as tbl(fld)  
+
+tbl can be anything not used again and fld can be anthing but used in top level select statement.  
+
+### For More detail where the below fields have been requested  
+
+    SELECT TOP 10 * FROM (  
+    	select   
+    		n.value('(@timestamp)[1]',                            'datetime2')     as [utc_timestamp],    	  
+    		n.value('(action[@name="client_app_name"]/value)[1]', 'nvarchar(max)') as [client_app_name],  
+    		n.value('(action[@name="client_hostname"]/value)[1]', 'nvarchar(max)') as [client_hostname],  
+    		n.value('(action[@name="username"]/value)[1]',        'nvarchar(max)') as [username],  
+    		n.value('(action[@name="database_name"]/value)[1]',   'nvarchar(max)') as [database_name],  
+    		n.value('(action[@name="is_system"]/value)[1]',       'nvarchar(5)')   as [is_system],  
+    		n.value('(action[@name="sql_text"]/value)[1]',        'nvarchar(max)') as [sql_text]	  
+    	from (select   
+    	        cast(event_data as XML) as event_data  
+    	      from   
+    		     sys.fn_xe_file_target_read_file('C:\<path>\<filename>*.xel', null, null, null)  
+    			 )ed  
+    	cross apply ed.event_data.nodes('event') as tq(n)  
+    ) XML  
+    WHERE   
+        [sql_text] not like '%'C:\<path>\<filename>*.xel%' AND	  
+    	(   
+    	    [sql_text] like '%<SOME TEXT>%'        
+    	)  
+    
+e.g. the below would create suitable for the above  
+
+    CREATE EVENT SESSION [audit] ON SERVER   
+    ADD EVENT sqlserver.degree_of_parallelism(   ACTION(sqlserver.client_app_name,sqlserver.client_connection_id,sqlserver.client_hostname,  
+    sqlserver.database_name,sqlserver.is_system,sqlserver.nt_username,sqlserver.session_nt_username,sqlserver.sql_text,sqlserver.username))    
+    ADD TARGET package0.event_file(SET filename=N'C:\<PATH>.xel')  
+    WITH (MAX_MEMORY=4096 KB,EVENT_RETENTION_MODE=ALLOW_SINGLE_EVENT_LOSS,MAX_DISPATCH_LATENCY=30 SECONDS,MAX_EVENT_SIZE=0   
+    KB,MEMORY_PARTITION_MODE=NONE,TRACK_CAUSALITY=OFF,STARTUP_STATE=ON)  
+    GO
+
