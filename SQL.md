@@ -1551,6 +1551,14 @@ Show only records from table1 not also in table2
      EXCEPT 
      SELECT * FROM table2
 
+For Complete info also run  
+
+     SELECT * FROM table2  
+     EXCEPT  
+     SELECT * FROM table1  
+
+
+
 ## SYSTEM DATA  
 
 e.g. JOB list  
