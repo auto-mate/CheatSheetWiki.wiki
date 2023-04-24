@@ -34,6 +34,7 @@
 * [iis Logs](#iis-logs)  
 * [import](#import)  
 * [Kill by Window Title](#kill-by-window-title)
+* [Module Import or Update](module-import-or-update)  
 * [Open A File And Read Lines](#open-a-file-and-read-lines)
 * [Open File and Read (Skip N Lines)](#open-file-and-read-skip-n-lines)
 * [Open File and Read (Skip X Lines :: Read Only First Y Lines)](#open-file-and-read-skip-x-lines--read-only-first-y-lines)
@@ -1701,3 +1702,14 @@ time-taken
     Clear-Host  
     $mch=Resolve-DnsName <IP_NUMBER>  
     Write-Host $mch[0].NameHost  
+
+
+
+## Module Import or Update
+
+    Find-Module -Command invoke-sqlcmd # lists which modules are required for invoke-sqlcmd 
+
+    Install-Module -Name sqlserver -Scope CurrentUser -AllowClobber     # load the modules NB scope and clobber for update
+    Install-Module -Name pssqllegacy -Scope CurrentUser -AllowClobber   # load the modules NB scope and clobber for update
+
+    Import-Module SqlServer  # close the session then reimport with this
