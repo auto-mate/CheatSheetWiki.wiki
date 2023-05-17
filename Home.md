@@ -15,12 +15,13 @@
 | Other |Sysinternals|||
 |-|-|-|-|
 [Maths Notes](maths-notes)|[Sysinternals](Sysinternals)|
-[Win 10 icons](win-10-icons)|[Sysinternals](Sysinternals)|
+
 
 [Keyboard Shortcuts](#keyboard-shortcuts)  
 [My Style Guide](#my-style-guide)  
 [Narrator](#narrator)  
 [TinyMCE](#tinymce)    
+[Win 10 icons](#win-10-icons)  
 
 ## My Style Guide
 
