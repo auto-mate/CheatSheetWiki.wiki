@@ -1507,6 +1507,37 @@ Run a script when a file is created or deleted.
     Invoke-Sqlcmd -Query "SELECT 10" -ServerInstance <SERVER_ADDRESS> -Username WebUser -Password $UnsecurePassword   
 
 ## Secure String  
+
+
+### USE TO SET PASS AS ENC STRING IN FILE  
+
+Use 16 bytes as a key.  
+
+    SecureStr = Read-Host -AsSecureString  
+    $EncStr    = ConvertFrom-SecureString -SecureString $SecureStr -Key @(16,55,43,88,125,17,247,89,192,102,101,12,213,114,88,255)  
+    $EncStr    | Set-Content EncStr.txt  
+
+### USE TO GET PASS FROM ENC STRING IN FILE  
+
+Use Same 16 bytes as a key.  
+
+    $User      = "<SOME_USER>"  
+    $SecureStr = Get-Content EncStr.txt | ConvertTo-SecureString -Key @(16,55,43,88,125,17,247,89,192,102,101,12,213,114,88,255)  
+
+    $sqlCred = New-Object `
+         -TypeName System.Management.Automation.PSCredential `
+        -ArgumentList $User, $SecureStr 
+
+    invoke-sqlcmd `
+        -ServerInstance <SERVER_NAME> `
+        -Database <DB_NAME> `
+        -Credential $sqlCred  `
+        -TrustServerCertificate `
+        -Query "SELECT 10" 
+
+
+### RECOVER PW
+
     cls  
     # Make Password Secure-String  
     $pwSsIn            = ConvertTo-SecureString -AsPlainText "pass123" -Force   
