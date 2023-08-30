@@ -86,6 +86,7 @@ Open with Notepad and extract string
 * [Permissions](permissions)  
 * [Pivot](#pivot)  
 * [Procedures](#procedures)
+* [Read Write VarBinary To and From File](#read-write-varbinary-to-and-from-file)    
 * [Recursive Queries](#recursive-queries)  
 * [Regex Type Searches](#regex-type-searches)  
 * [Rename Check Dependencies](#rename-check-dependencies)    
@@ -2545,4 +2546,52 @@ e.g. the below would create suitable for the above
     WITH (MAX_MEMORY=4096 KB,EVENT_RETENTION_MODE=ALLOW_SINGLE_EVENT_LOSS,MAX_DISPATCH_LATENCY=30 SECONDS,MAX_EVENT_SIZE=0   
     KB,MEMORY_PARTITION_MODE=NONE,TRACK_CAUSALITY=OFF,STARTUP_STATE=ON)  
     GO
+
+## Read Write VarBinary To and From File  
+### Read VarBinary To File  
+
+	-- SET OPTIONS TO USE OLE
+	sp_configure 'show advanced options', 1;
+	GO
+	RECONFIGURE;
+	GO
+	sp_configure 'Ole Automation Procedures', 1;
+	GO
+	RECONFIGURE;
+	GO
+
+	-- CREATE VARS 
+	DECLARE 
+	  @init int
+	, @data varbinary(max)
+	, @fPath varchar(max) 
+
+	-- SET FILE PATH E.G. IF ITS AN xlsm FILE  
+	SET @fPath = 'c:\temp\temp.xlsm'
+
+	-- GET BINARY DATA TO VAR 
+	SET @data = (SELECT [<VARBIN_FIELD>] FROM [<TABLE>] WHERE [<SOME_FIELD>] = '<SOME_CLAUSE>')
+
+	-- WRITE TO FILE
+	EXEC sp_OACreate 'ADODB.Stream', @init OUTPUT;              -- An instance created
+	EXEC sp_OASetProperty @init, 'Type', 1; 
+	EXEC sp_OAMethod      @init, 'Open';                        -- Calling a method
+	EXEC sp_OAMethod      @init, 'Write',      NULL, @data;     -- Calling a method
+	EXEC sp_OAMethod      @init, 'SaveToFile', NULL, @fPath, 2; -- Calling a method
+	EXEC sp_OAMethod      @init, 'Close';                       -- Calling a method
+	EXEC sp_OADestroy     @init;                                -- Closed the resources
+
+
+	-- RESET OPTIONS FOR OLE
+	GO
+	sp_configure 'show advanced options', 1;
+	GO
+	RECONFIGURE;
+	GO
+	sp_configure 'Ole Automation Procedures', 0;
+	GO
+	RECONFIGURE;
+	GO
+
+
 
