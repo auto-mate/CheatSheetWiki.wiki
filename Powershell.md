@@ -55,6 +55,7 @@
 * [Snippets ISE Only](#snippets-ise-only)  
 * [SQL](#sql)  
 * [SQL With Secure String](#sql-with-secure-string)   
+* [SQL Varbinary/Blob to File](#sql-varbinary-or-blob-to-file)  
 * [Top](#top)  
 * [User Input - Simple](#user-input---simple)  
 * [VB dotnet](#vb-dotnet)
@@ -1744,3 +1745,22 @@ time-taken
     Install-Module -Name pssqllegacy -Scope CurrentUser -AllowClobber   # load the modules NB scope and clobber for update
 
     Import-Module SqlServer  # close the session then reimport with this
+
+
+## SQL Varbinary Or Blob to File  
+
+NB Need to set MaxBinaryLength > than filesize e.g. 20MB =  20000000
+
+    $name  = "FileName.Extension"  
+    $query ="SELECT <SOME_VARBINARY(MAX)_FIELD> FROM <TABLE> `  
+             WHERE X = Y"  
+
+    $binaryData = (Invoke-Sqlcmd -ServerInstance <SERVER> -TrustServerCertificate `  
+                                 -Query $query `  
+                                 -Database <DATABASE> `  
+                                 -MaxBinaryLength 20000000).<SOME_VARBINARY(MAX)_FIELD>
+
+    $path = ("C:\....\" + $name)   
+
+    Add-Content -Path $path -Value $binaryData -Encoding Byte  
+
