@@ -7,6 +7,7 @@
 [Constants in a Class](#constants-in-a-class)  
 [CurlIsh](#curlish)  
 [Directory List Recursive](#directory-list-recursive)  
+[Encryption](#encryption)  
 [Excel Example](#excel-example)  
 [Exit](#exit)
 [File List Recursive](#file-list-recursive)  
@@ -1055,3 +1056,121 @@ WMI PDF Available [here](https://docs.microsoft.com/en-us/windows/win32/opbuildp
                 }
 
 
+## Encryption  
+
+    using System;  
+    using System.IO;   
+    using System.Security.Cryptography;  
+    using System.Text;  
+
+    namespace simpleSymetricEncryption    
+    {  
+        class Program  
+        {  
+
+            // Example Works in .Net5 !!!   
+            //===========================   
+
+            // 16byte = 128bit (Must Be 16 byte change below as required)  
+            static private byte[] IV = { 0x01, 0x02, 0x01, 0x02, 0x03, 0x04, 0x02, 0xFF,  
+                                      0x01, 0x02, 0x01, 0x02, 0x03, 0x04, 0x02, 0x03};  
+
+        
+            static void Main(string[] args) {             
+                // Use our Encrypt method to return encrypted bytes for our text string using our key "MySecret".  
+                byte[] EncBytes  = Encrypt("Hello World :-)","MySecret");  
+                // Convert our encrypted bytes to base 64 so they can be managed as a string.  
+                string EncString = Convert.ToBase64String(EncBytes);  
+                // Show our final encrypted string  
+                Console.WriteLine(EncString);  
+                // Use our Decrypt method to return our original string in base64 string format using our key "MySecret".  
+                Console.WriteLine(Decrypt(EncString, "MySecret"));  
+            }  
+
+            static public byte[] PassTo16Byte(string Pass)  
+            {  
+                // The key must be 16 bytes long so we must truncate or extend anything not 16 bytes long  
+                if (Pass.Length > 16)  
+                {  
+                    // Reduce over long key  
+                    Pass = Pass.Substring(0, 16);  
+                }  
+                else if (Pass.Length < 16)  
+                {  
+                    // Increase short key by repeating it unlit its a 16 long string  
+                    int InitPassLen = Pass.Length;  
+                    int Padd        = (16 - Pass.Length);  
+                    int passPos     = 0;  
+
+                    for (int i = 0; i < Padd; i++) {                    
+                        Pass += Pass[passPos];  
+                        passPos += 1;  
+                        if (passPos >= InitPassLen) {  
+                            passPos = 0;  
+                        }  
+                    }  
+                }  
+                // Return the Key in Byte array format  
+                return Encoding.UTF8.GetBytes(Pass);  
+            }  
+
+
+            static public  byte[] Encrypt(string clearText,string key)  
+            {  
+                // Create an AES encryption object   
+                using Aes aes = Aes.Create();  
+                // Set it to use our 16 bytes key by sending our key to PassTo16Byte   
+                aes.Key = PassTo16Byte(key);  
+                // Set it to use our 16 bytes random Initiation vector (must be the same in encode and decode functions)  
+                aes.IV = IV;  
+                // Confirm the std padding mode (must be the same in encode and decode functions)    
+                aes.Padding = PaddingMode.PKCS7;   
+
+                // Create a memory stream to hold the encrypted data  
+                MemoryStream output = new();  
+                // Create a CryptoStream as an Encryptor in Write mode set to write to our memory stream  
+                CryptoStream cryptoStream = new(output, aes.CreateEncryptor(), CryptoStreamMode.Write);  
+                // Use the .Write command to read bytes from our converted to byte clearText and write encryted data to our output stream  
+                cryptoStream.Write(Encoding.Unicode.GetBytes(clearText));  
+                // ensure all data is flushed to the stream before returning  
+                cryptoStream.FlushFinalBlock();  
+                // return the encrpted stream as a byte array  
+                return output.ToArray();  
+            }  
+
+
+            static public string Decrypt(string crypt64Text,string key)  
+            {  
+                // Create an AES encryption object    
+                using Aes aes = Aes.Create();  
+                // Set it to use our 16 bytes key by sending our key to PassTo16Byte   
+                aes.Key = PassTo16Byte(key);  
+                // Set it to use our 16 bytes random Initiation vector (must be the same in encode and decode functions)  
+                aes.IV = IV;  
+                // Confirm the std padding mode (must be the same in encode and decode functions)    
+                aes.Padding = PaddingMode.PKCS7;  
+
+                // get the input data and convert from B64 to Bytes
+                byte[] inputBytes = Convert.FromBase64String(crypt64Text);  
+
+                // create a memory stream for the input data and load with the inputBytes  
+                using MemoryStream input = new(inputBytes);  
+                // Create a CryptoStream as an Dencryptor in Read mode set to Read to our input memory stream  
+                using CryptoStream cryptoStream = new(input, aes.CreateDecryptor(), CryptoStreamMode.Read);  
+                // create an empty memory stream for the output data  
+                using MemoryStream output = new();  
+                // use try to catch error on bad passkey etc  
+                try  
+                {  
+                    // write data from our decrypting cryptoStream to our output stream  
+                    cryptoStream.CopyTo(output);  
+                }  
+                catch (Exception)  
+                {  
+                    return "Error!";  
+                }           
+                // if all is ok return the output stream converted to a byte array and finally our original UTF string  
+                return Encoding.Unicode.GetString(output.ToArray());  
+            }  
+        }  
+    }  
