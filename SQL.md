@@ -100,6 +100,7 @@ Open with Notepad and extract string
 * [SELECT](#select)  
 * [Single User](#single-user)  
 * [SQLCMD](#sqlcmd)  
+* [SQL To Text File](#sql-to-text-file)  
 * [SQLCOMMAND MODE](#sqlcommand-mode)  
 * [SYSTEM DATA](#system-data)  
 * [TEMPORARY TABLES](#temporary-tables)
@@ -2594,4 +2595,12 @@ e.g. the below would create suitable for the above
 	GO
 
 
+
+## SQL To Text File
+
+use sqlcmd -y 0 for complete fields ( beware! )  
+
+example outputs a non truncated sql definition to temp.txt  
+
+    sqlcmd -S <SERVER> -E -d <DATABASE> -Q "select  CAST(definition as varchar(max)) from sys.all_sql_modules where object_id = <SOME_ID>" -o temp.txt -y 0  
 
