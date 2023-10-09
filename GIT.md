@@ -110,10 +110,11 @@ for detail
     { git add .
     { git commit -m "your commit message"
     { git remote add "TestRepoOrWhatever" "C:\path\to\master\dist"
-    { git push --set-upstream "TestRepoOrWhatever" master
-    { git pull dist master
+    { git push --set-upstream "TestRepoOrWhatever" main
+    { git pull dist main
     
-    
+    NB main used to be master
+
     { to get data from "C:\path\to\master\dist" into LIVE or TEST
     { git init
     { git pull "C:\path\to\master\dist"
