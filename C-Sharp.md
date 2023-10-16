@@ -15,6 +15,7 @@
 [Forms From Scratch](#forms-from-scratch)  
 [Image in picture box](#image-in-picture-box)  
 [Library Code](#code-as-a-library)  
+[List Top Level Window Handles](#list-top-level-window-handles)  
 [Message Box](#message-box)  
 [Multiple Code Files](#multiple-code-files)  
 [Printing](#printing)  
@@ -1174,3 +1175,37 @@ WMI PDF Available [here](https://docs.microsoft.com/en-us/windows/win32/opbuildp
             }  
         }  
     }  
+
+
+## List Top Level Window Handles  
+
+
+    using System;                         // Requires System  
+    using System.Runtime.InteropServices; // Requires System.Runtime.InteropServices  
+
+    namespace WinList // Any Name
+    {
+
+        // Add Delegate(Pointer to method) in namespace (Name as reqiured, parameters c# version of winapi declared params)  
+        public delegate bool MyCallBack(IntPtr hWnd, IntPtr lParam);
+
+        class Program
+        {
+
+            [DllImport("user32.dll", CharSet = CharSet.Unicode)]         // Enter the dll to use with any parameters     
+            private static extern int EnumWindows(MyCallBack A, int B);  // EnumWindows takes a callback pointer and an integer  
+                                                                         // Our delegate is the pointer and declared here with the   
+            static void Main(string[] args)                              // function declaration.  
+            {
+                MyCallBack CallBackInstance = new MyCallBack(Program.ListHandles);  // The call back is described but not set up  
+                EnumWindows(CallBackInstance, 0);                                   // it is created with the new <delegate>(function to use)  
+            }                                                                       // NB this function must have same inputs and outputs as the   
+                                                                                    // Delegate  
+            public static bool ListHandles(IntPtr hwnd, IntPtr lParam)
+            {                                                             // When EnumWindows is called our CallBackInstance is set to go to  
+                Console.Write("Window handle is ");                       // ListHandles. It passes the handles here and this then writes them to the  
+                Console.WriteLine(hwnd);                                  // Console  
+                return true;
+            }
+        }
+    }
