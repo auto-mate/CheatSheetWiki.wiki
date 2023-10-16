@@ -1209,3 +1209,26 @@ WMI PDF Available [here](https://docs.microsoft.com/en-us/windows/win32/opbuildp
             }
         }
     }
+
+To Add The Title add the following
+
+    using System.Text;                    // For String Builder  
+    // ........  
+
+     class Program    
+     {  
+        [DllImport("user32.dll", CharSet = CharSet.Unicode)]  
+        private static extern int GetWindowTextLength(IntPtr hWnd);  
+
+        [DllImport("user32.dll", CharSet = CharSet.Unicode)]  
+        private static extern int GetWindowText(IntPtr hWnd, StringBuilder strText, int maxCount);  
+        
+    // ........  
+
+    // in List Handles use   
+         Console.Write("Window handle is ");                        
+                    StringBuilder sb = new StringBuilder(tLen + 1);        // Create A StringBuilder of size +1 to catch WinText  
+                    GetWindowText(hwnd, sb, sb.Capacity );                 // Get WinText into sb  
+                    Console.WriteLine(hwnd + ": " + sb.ToString());            
+   
+
