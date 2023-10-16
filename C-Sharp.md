@@ -1191,8 +1191,8 @@ WMI PDF Available [here](https://docs.microsoft.com/en-us/windows/win32/opbuildp
 
         class Program
         {
-
-            [DllImport("user32.dll", CharSet = CharSet.Unicode)]         // Enter the dll to use with any parameters     
+                                                                         // Enter the dll to use with any parameters. NB this is OK as 
+            [DllImport("user32.dll", CharSet = CharSet.Unicode)]         // just [DllImport("user32.dll")] if required.     
             private static extern int EnumWindows(MyCallBack A, int B);  // EnumWindows takes a callback pointer and an integer  
                                                                          // Our delegate is the pointer and declared here with the   
             static void Main(string[] args)                              // function declaration.  
