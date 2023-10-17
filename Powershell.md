@@ -59,6 +59,7 @@
 * [Top](#top)  
 * [User Input - Simple](#user-input---simple)  
 * [VB dotnet](#vb-dotnet)
+* [Change Window Title](#change-window-title)  
 
 ## Bypass Policy
 
@@ -1764,3 +1765,7 @@ NB Need to set MaxBinaryLength > than filesize e.g. 20MB =  20000000
 
     Add-Content -Path $path -Value $binaryData -Encoding Byte  
 
+
+## Change Window Title  
+
+    $host.ui.RawUI.WindowTitle = "New Title"  
