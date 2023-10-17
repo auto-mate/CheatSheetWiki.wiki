@@ -1766,6 +1766,16 @@ e.g. grant permission to view definitions of views on a schema with.
 
 see [MS Docs](https://docs.microsoft.com/en-us/sql/t-sql/statements/grant-transact-sql?view=sql-server-ver15) for details
 
+NB Create Table requires Alter on schema e.g. 
+
+    USE [databasename]  
+    GRANT ALTER ON Schema :: [schemaname] TO [username]  
+    GRANT CREATE TABLE TO [username]  
+    GO  
+
+
+
+
 ## Permissions  
 
 view permissions of a user
