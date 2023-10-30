@@ -533,7 +533,7 @@ parseInt("<string>") and parseFloat("<string>") convert string to value.
     <!doctype html>
     <html>
     <body>
-    <button onclick = "SayStuff()" >Speak</button>
+    <button onclick = "ReadThis('Hello')" >Speak</button>
     <script>
 
     voice     = speechSynthesis.getVoices(); // Load first time is error so loaded here , gets 1st time out of the way!
