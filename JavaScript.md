@@ -536,7 +536,24 @@ parseInt("<string>") and parseFloat("<string>") convert string to value.
     <button onclick = "SayStuff()" >Speak</button>
     <script>
 
-    function SayStuff() {
+    voice     = speechSynthesis.getVoices(); // Load first time is error so loaded here , gets 1st time out of the way!
+
+    function ReadThis(ReadString) {
+
+        // Send text here chops into new line lengths (stops 15 second bug)
+        // Added ". " To allow pause.
+
+        stringArray = ReadString.split("\n")
+        stringCount = stringArray.length    
+
+        for ( i=0 ; i <  stringCount ; i++ ) {
+            if (stringArray[i].trim() != "") {
+                SayStuff(stringArray[i]+". ")
+            }
+        }
+    }
+
+    function SayStuff(toRead) {
 
       // Cant Speek unless User Runs a command !!
 
@@ -545,7 +562,7 @@ parseInt("<string>") and parseFloat("<string>") convert string to value.
       voice     = syn.getVoices()[5]; // get all voices but pick no 5
       
       say.voice = voice;
-      say.text  = "Well what do you want me to say?";
+      say.text  = toRead;
       
       syn.speak(say);
 
