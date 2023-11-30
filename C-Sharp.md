@@ -1235,7 +1235,8 @@ To Add The Title add the following
 
 ## Dotnet Browser and VSC Debug Attach
 
-Create a new windows forms app with  
+
+If unable to create in VS, create a new windows forms app with  
 
      dotnet new winforms -lang c#  
 
@@ -1243,11 +1244,11 @@ Add WebView2 with below (change version as required)
 
     dotnet add package Microsoft.Web.Webview2 --version 1.0.2151.40    
 
-In Normal VSC debug seems to miss the loading of the webviewer.  Run instead from the project root dir as 
+If debugging in VSC rather than VS, VSC debug seems to miss the loading of the webviewer.  Run instead from the project root dir as 
 
     dotnet run --confguration Debug
 
-Then attach to projectname.exe e.g it should be listed something like  
+Then attach to projectname.exe e.g it should be listed in attach list something like  
 
      c:\...\<project name>\bin\debug\net.....\<project name>.exe --confguration Debug
 
