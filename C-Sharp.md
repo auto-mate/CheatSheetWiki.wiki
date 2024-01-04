@@ -15,6 +15,7 @@
 [Forms From Form Project Debug Help](#forms-from-form-project-debug-help)  
 [Forms From Scratch](#forms-from-scratch)  
 [Image in picture box](#image-in-picture-box)  
+[LDAP](#ldap)  
 [Library Code](#code-as-a-library)  
 [List Top Level Window Handles](#list-top-level-window-handles)  
 [Message Box](#message-box)  
@@ -1253,5 +1254,64 @@ Then attach to projectname.exe e.g it should be listed in attach list something 
      c:\...\<project name>\bin\debug\net.....\<project name>.exe --confguration Debug
 
 
+## LDAP  
+
+c# console (pick .net as multiple types) if wrong type some .net platforms don't show.
+
+    // command line accepts samAccountName as argument and returns pre @ sign part of "mail" property.  Change <dc> values as required.  
+    // remove Console.ReadLine(); unless debugging.  
+
+    using System; 
+    using System.Collections.Generic;  
+    using System.DirectoryServices;  
+    using System.Linq;  
+    using System.Text;  
+    using System.Threading.Tasks;  
+
+    namespace LDAPQuery
+    {
+        class Program
+        {
+            static void Main(string[] args)
+            {
+
+                if (args.Length == 1)
+                {
+
+                    try
+                    {
+
+                        DirectoryEntry de = new DirectoryEntry("LDAP://dc=<SITE>,dc=<com/net/etc>");
+                        DirectorySearcher ds = new DirectorySearcher("samAccountName=" + args[0]);
+                        SearchResult res = ds.FindOne();
+
+                        if (res == null)
+                        {
+                            Console.WriteLine("ERROR");
+                        }
+                        else
+                        {
+                            Console.WriteLine(res.Properties["mail"][0].ToString().Split('@')[0]);
+                        }
+
+                        ds.Dispose();
+                        de.Close();
+                        de.Dispose();
+                    }
+                    catch (Exception)
+                    {
+
+                        Console.WriteLine("ERROR");
+                    }
+
+                } else
+                {
+                    Console.WriteLine("ERROR ARGS != 1");
+                }
+
+                Console.ReadLine();
+            }
+        }
+    }
 
 
