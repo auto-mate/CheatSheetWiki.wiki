@@ -59,6 +59,7 @@
 * [Top](#top)  
 * [User Input - Simple](#user-input---simple)  
 * [VB dotnet](#vb-dotnet)
+* [Web Post](#web-post) 
 * [Change Window Title](#change-window-title)  
 
 ## Bypass Policy
@@ -1769,3 +1770,19 @@ NB Need to set MaxBinaryLength > than filesize e.g. 20MB =  20000000
 ## Change Window Title  
 
     $host.ui.RawUI.WindowTitle = "New Title"  
+
+## Web Post  
+
+    function postData($val) {    
+        // post data    
+        $postData    = @{<POST_VAR_MANE_1>=$val}    
+        // data to add to header e.g a key    
+        $header      = @{Key="................."}    
+        // get page    
+        $webReply    = Invoke-WebRequest -Uri "https://....................." `    
+                          -Body $postData   `    
+                          -Headers $header `    
+                          -Method Post    
+       // return the inner html of the first item in the 1st table.    
+       return $webReply.ParsedHtml.getElementsByTagName("TD")[0].innerHTML;    
+    }      
