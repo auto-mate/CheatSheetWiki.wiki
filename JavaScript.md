@@ -429,6 +429,23 @@ e.g. in <button
 
     testPost (  "TEST.php" , {t1:'v1',t2:'v2',t3:3}  );  
 
+    // OR Run in chromium-browser --disable-web-security --user-data-dir="<some directory here>"  
+
+        let res="";
+
+        const xReq = new XMLHttpRequest();  
+        xReq.onload = function(d) {  
+           res=d
+           alert(res) 
+        }   
+        xReq.open("POST", "<address>", true);  // true/false for async also can add user,pass  
+        xReq.setRequestHeader("Content-type", "application/x-www-form-urlencoded");  
+        xReq.send("p1=v1&p2=v2");    
+        
+  
+
+
+
 
 ## Bookmarklet POST TESTER
 
