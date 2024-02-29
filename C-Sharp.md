@@ -12,6 +12,7 @@
 [Excel Example](#excel-example)  
 [Exit](#exit)
 [File List Recursive](#file-list-recursive)  
+[Fill Unconnected Datagrid](#fill-unconnected-datagrid)  
 [Forms From Form Project Debug Help](#forms-from-form-project-debug-help)  
 [Forms From Scratch](#forms-from-scratch)  
 [Image in picture box](#image-in-picture-box)  
@@ -26,6 +27,7 @@
 [SQL Connection](#sql-connection)  
 [Start External App](#start-external-app)  
 [Switch](switch)  
+[Table Array With Add as SQL Table Returns List<String[]>](#table-array-with-add-as-sql-table-returns-list<string[])  
 [Text Box And Rich Text Box](#text-box-and-rich-text-box)  
 [WebClient](#webclient)  
 [WinApi](#winapi)  
@@ -1314,4 +1316,70 @@ c# console (pick .net as multiple types) if wrong type some .net platforms don't
         }
     }
 
+
+## Table Array With Add as SQL Table Returns List<String[]>  
+
+    static public List<String[]> sqlData(string sql) {  
+
+        string server = <SOME-SQL-SERVER>;
+        string db = <SOME-DB>;
+
+        System.Data.SqlClient.SqlConnection con = new System.Data.SqlClient.SqlConnection();
+        con.ConnectionString = "Data Source=" + server + ";Initial Catalog=" + db + ";Integrated Security=SSPI;";
+        con.Open();
+        System.Data.SqlClient.SqlCommand cmd = con.CreateCommand();
+        cmd.CommandText = sql;
+        System.Data.SqlClient.SqlDataReader dr = cmd.ExecuteReader();
+    
+    
+        List<String>   recordList = new List<String>();
+        List<String[]> table      = new List<String[]>();
+    
+                    
+        while (dr.Read())
+        {
+    
+            for (int i = 0; i < dr.FieldCount; i++)
+            {
+                recordList.Add(
+                    dr.GetSqlValue(i).ToString()
+                );             
+            }
+            table.Add(recordList.ToArray());
+            recordList.Clear();
+        }
+        con.Close();
+    
+        return table;
+    }
+
+
+## Fill Unconnected Datagrid  
+
+        private void LoadDataGrid()
+        {
+            // add and size columns only if not already added
+            if (this.dataGridView1.ColumnCount == 0)
+            {
+                this.dataGridView1.Columns.Add("dbSkill", "Skill");
+                this.dataGridView1.Columns.Add("dbLevel", "Level");
+                this.dataGridView1.Columns[0].Width = 400;
+                this.dataGridView1.Columns[1].Width = 50;
+            }
+
+            // clear any prior rows
+            this.dataGridView1.Rows.Clear();
+
+            // e.g populate with data from sqlData() above
+            string sql= "SELECT * FROM <SOME-DB>"; 
+            List<String[]> retTable= sqlData(sql);
+
+            // loop data and write to table 1st and 2nd column data
+            for (int i = 0; i < retTable.Count; i++)
+            {
+                this.dataGridView1.Rows.Add(retTable[i][0], retTable[i][1]);
+            }
+        }
+
+    }
 
