@@ -29,6 +29,7 @@
 * [Form - Simple](#form---simple )
 * [Functions](#functions)  
 * [HEAD](#head)  
+* [Hex To ASCII](#hex-to-ascii)  
 * [Here Strings C Sharp Example](#here-strings-c-sharp-example)  
 * [if](#if)
 * [iis Logs](#iis-logs)  
@@ -1786,3 +1787,10 @@ NB Need to set MaxBinaryLength > than filesize e.g. 20MB =  20000000
        // return the inner html of the first item in the 1st table.    
        return $webReply.ParsedHtml.getElementsByTagName("TD")[0].innerHTML;    
     }      
+
+
+## Hex To ASCII  
+
+    $h = "4142434445"   
+
+    -join ($h -split '(..)' | ? { $_ } | % { [char][convert]::ToUInt32($_,16) })  
