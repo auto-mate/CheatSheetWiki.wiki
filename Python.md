@@ -1174,3 +1174,22 @@ Run as c:\python someProg.py "SomeArg" "SomeOtherArg"
     print(tStr[0:4])  # From 1st Char  To 4th Char  >>> "Hell"  
       
     # print(tStr[x:y])  # From x (starting at 0)  To y (starting at 1)  
+
+
+Django
+
+    :: make virtual env 
+    py -m venv "name of env"
+    :: activate virtual env     
+    "name of env"\Scripts\activate.bat
+    :: add django to env
+    py -m pip install Django
+    :: create project
+    django-admin startproject "projectName"
+    :: create project
+    django-admin startproject "projectName"
+    :: create startup app/page
+    django-admin startapp "startappName"
+    
+
+
