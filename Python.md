@@ -1190,6 +1190,39 @@ Django
     django-admin startproject "projectName"
     :: create startup app/page
     django-admin startapp "startappName"
-    
+    :: can run at this point with at venv\project folder as
+    py manage.py runserver
 
+    # update views.py in start app folder
+
+    from django.shortcuts import render
+    from django.http import HttpResponse
+
+    def <function-name-1>(request):
+        return HttpResponse("Some Text")
+    def <function-name-2>(request):
+        return HttpResponse("Some Other Text")
+
+
+
+    # update/add urls.py in startapp folder
+
+    from django.urls import path
+    from . import views
+
+    urlpatterns= [
+         path('<startapp>/',views.<function-name-1 or 2>,name='<startapp>')
+    ]
+
+    # update/add urls.py in venv\startProject folder
+    from django.contrib import admin
+    from django.urls import include,path
+
+    urlpatterns = [
+        path('',include('<startapp>.urls')),
+        path('admin/', admin.site.urls),
+    ]
+
+    # reads venv\startProject\urls.py this tells it to include  urls.py in the startapp so when nav to http://localhost:8000/<startapp> 
+    # it returns a view as defined in <startapp>\urls.py that point to a particular view/def in <startapp>\views.py
 
