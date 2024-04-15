@@ -1226,3 +1226,13 @@ Django
     # reads venv\startProject\urls.py this tells it to include  urls.py in the startapp so when nav to http://localhost:8000/<startapp> 
     # it returns a view as defined in <startapp>\urls.py that point to a particular view/def in <startapp>\views.py
 
+    # add template
+    # in <startapp> folder add \templates and an html file "template01.html"
+    # in <startapp> folder views.py update our rendered def to include
+
+    def <function-name-1 or 2>(request):
+        template = loader.get_template("template01.html")
+        print(template.render())
+        return HttpResponse(template.render())
+
+    # add <startapp> to INSTALLED_APPS in settings.py and run py manage.py migrate   
