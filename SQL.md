@@ -1970,6 +1970,40 @@ Example for top 10 rows
     GRANT CREATE TABLE, CREATE PROCEDURE, CREATE FUNCTION, CREATE VIEW TO <SOME_ROLE_NAME>;  
 
 
+    --2016 Version  
+
+    --SELECT DB
+    --------------
+    USE <DATABASE>  
+    GO  
+
+    --TO ADD SCHEMA  
+    ----------------  
+    CREATE SCHEMA  <SCHEMA>  
+    GO  
+    CREATE ROLE   <ROLE> AUTHORIZATION dbo  
+    GO  
+    GRANT CREATE TABLE TO <ROLE>  
+    GRANT CREATE VIEW  TO <ROLE>  
+    GO  
+    ALTER ROLE <ROLE> ADD MEMBER [<MEMBER>] -- Must Be in Members DB Users  
+    GO  
+    ALTER AUTHORIZATION ON SCHEMA::<SCHEMA> TO <ROLE>  
+    GO  
+
+    -- TO REMOVE SCHEMA  
+    -------------------  
+    -- NB SOME OWNED OBJECTS MAY NEED PRIOR REMOVAL  
+    ALTER ROLE [<ROLE>] DROP MEMBER [<MEMBER>]  
+    GO  
+    ALTER AUTHORIZATION ON SCHEMA::[<SCHEMA>] TO dbo  
+    GO  
+    DROP ROLE  [<ROLE>]  
+    GO  
+    DROP SCHEMA <SCHEMA>  
+    GO  
+
+
 ## Home Network
 
 SQL Server Express Requires:  
