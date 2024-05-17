@@ -2,6 +2,7 @@
 
 * [Basics](#basics)  
 * [Special](#special_commands)  
+* [Lookahead](#lookahead)  
 
 ## Basics
 
@@ -53,3 +54,7 @@
 `[[:xdigit:]] - hex`  
 `[[:<:]] - word start`  
 `[[:>:]] - word end`  
+
+## Lookahead
+
+`foo(?=bar) matches foo in foobar but not in foodoo`  
