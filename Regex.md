@@ -3,6 +3,7 @@
 * [Basics](#basics)  
 * [Special](#special_commands)  
 * [Lookahead Behind](#lookahead_behind)  
+* [Logical](#logical)  
 
 ## Basics
 
@@ -72,3 +73,8 @@
 * Behind   
 `(?<=foo)bar matches bar in foobar but not in fuubar`  
 `(?<!foo )bar matches bar in fuubar but not in  foobar `  
+
+## Logical
+
+`a|b matches a or b`  
+`(foo)|(fu{2}) matches foo and fuu in foobar fuubar`  
