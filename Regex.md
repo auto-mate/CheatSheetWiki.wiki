@@ -21,6 +21,7 @@
 `[a-zA-Z] all letters once`  
 `[a-zA-Z0-9] all letters and numbers once`  
 `[a-zA-Z0-9]{4} all letters and numbers 4 times e.g. 1aff AB12 AAAA eeee etc`  
+`[a-z&] one of all lowercase letters and & once`  
 
 
 ## Special Commands
