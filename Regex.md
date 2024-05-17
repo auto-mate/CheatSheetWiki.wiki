@@ -58,3 +58,5 @@
 ## Lookahead
 
 `foo(?=bar) matches foo in foobar but not in foodoo`  
+`foo(?!bar) matches foo in foodoo but not in foobar`  
+
