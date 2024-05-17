@@ -2,21 +2,31 @@
 
 * [Basics](#basics)  
 * [Special](#special_commands)  
-* [Lookahead](#lookahead)  
+* [Lookahead Behind](#lookahead_behind)  
 
 ## Basics
 
+* Characters  
 `1 matches 1  `  
+`. any character`  
+
+* Quantifiers - How many Times to Match  
 `* matches preceding char/group "0" or more times  `  
 `+ matches preceding char/group "1" or more times  `  
 `? matches preceding char/group "0" or "1" times  `  
-`\ escape e.g. if you want to match *  `  
-`. any character`  
-`^ beginning of line`  
-`$ end of line`  
 `{4}   matches preceding char/group 4 times`  
 `{4,}  matches preceding char/group 4 or MORE times`  
 `{4,6} matches preceding char/group 4 to 6 times`  
+
+
+* Escape Character  
+`\ escape e.g. if you want to match *  `  
+
+* Anchors  
+`^ beginning of line`  
+`$ end of line`  
+
+* Groups  
 `[] any item inside once`  
 `[e-s] lowercase e-s once `  
 `[a-zA-Z] all letters once`  
@@ -55,8 +65,10 @@
 `[[:<:]] - word start`  
 `[[:>:]] - word end`  
 
-## Lookahead
-
+## Lookahead Behind  
+* Ahead   
 `foo(?=bar) matches foo in foobar but not in foodoo`  
 `foo(?!bar) matches foo in foodoo but not in foobar`  
-
+* Behind   
+`(?<=foo)bar matches bar in foobar but not in fuubar`  
+`(?<!foo )bar matches bar in fuubar but not in  foobar `  
