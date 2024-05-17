@@ -41,13 +41,17 @@ For more info and testing see [regex101.com](https://regex101.com/)
 ## Special Commands
 `New Line \n`  
 `Tab \t`  
-`Null \0`  
+`Null \0`
+  
 `Whitespace \s`  
 `NON Whitespace \S`  
-`digit \d`  
-`NON digit \D`  
-`word \w`  
-`NON word \W`  
+
+`Digit \d`  
+`NON Digit \D`  
+
+`Word Character \w`  
+`NON Word Character \W`  
+
 `Hex 2 \xYY`  
 `Hex 4 \xYYYY`  
 
