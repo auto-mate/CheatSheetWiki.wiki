@@ -8,9 +8,9 @@
 [C Plus Plus](C--plus-plus)|[CSS](CSS)|[GIT](GIT)|[HTML](HTML)
 [JavaScript](JavaScript)|[JQuery](JQuery)|[JSpreadsheet](JSpreadsheet)|[M Query](M-Query)
 [PHP](PHP)|[Powershell](Powershell)|[Python](Python)|[R](R)
-[SAP](SAP)|[SQL](SQL)|[ThingWorx](ThingWorx)|[VB .Net](VB-.Net)
-[VB VBA](VBA)|[VBS](VBS)|[VS Code Snippets](VS-Code-Snippets)|[VSC Extensions](VSC-Extension-Dev-Notes)
-[VS Snippets](VS-Snippets)|[VS Addin List](VS-Addin-List)
+[Regex](Regex)|[SAP](SAP)|[SQL](SQL)|[ThingWorx](ThingWorx)
+[VB .Net](VB-.Net)|[VB VBA](VBA)|[VBS](VBS)|[VS Code Snippets](VS-Code-Snippets)
+[VSC Extensions](VSC-Extension-Dev-Notes)|[VS Snippets](VS-Snippets)|[VS Addin List](VS-Addin-List)
 
 | Other |Sysinternals|||
 |-|-|-|-|
