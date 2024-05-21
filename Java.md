@@ -4,10 +4,10 @@
 
 ## Basics 
 
-Below is an example of using basic variables printing and reading command line, reading SQL and file reading and writing.
-Put .java files in same directory.
-Run info in file appWrapperClass.java.
-Main Entry point is **"public static void main(String[] args)" **
+Below is an example of using basic variables printing and reading command line, reading SQL and file reading and writing.  
+Put .java files in same directory.  
+Run info in file appWrapperClass.java.  
+Main Entry point is **"public static void main(String[] args)"**  
 
 File appWrapperClass.java: 
 
