@@ -17,3 +17,15 @@
                 0    0    etc				
 							
     Inverse	A*Inverse =  Identity (calculate by simultaneous equations or Gaussian elimination)				
+
+## A2 + B2 = C2 Proof   
+
+ `     ( b )  a       `  
+ `      __ __ __      `  
+ `a   |        | { b`  
+ `b { |        | {  `  
+ `   { |__ __ __| a   `  
+ `     a  ( b  )      `  
+
+Draw lines inside square to make 4 triangles of dimension a, b and c.
+
