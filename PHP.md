@@ -38,6 +38,7 @@
 [Using Data From SQL Server](#using-data-from-sql-server)    
 [Using Data From SQL Server Procedure](#using-data-from-sql-server-procedure)    
 [XML](#xml)
+[XDebug](#xdebug)  
 
 ## PHP Tags
     <?php
@@ -1876,3 +1877,18 @@ Server Page sse.php
 
     ini_set('max_execution_time', '300'); // 300 seconds = 5 minutes  
     ini_set('max_execution_time', '0');   // for infinite time of execution   
+
+## Xdebug
+To debug use 
+
+    xdebug_break(); and run listen   
+
+OR 
+
+   run listen then add as GET
+
+  ? or & XDEBUG_SESSION_START=<SOME-SESSION-NAME>
+
+  and use 
+
+  ? or & XDEBUG_SESSION_STOP to end ()
