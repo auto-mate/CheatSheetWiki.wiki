@@ -1887,8 +1887,8 @@ OR
 
    run listen then add as GET
 
-  ? or & XDEBUG_SESSION_START=<SOME-SESSION-NAME>
+  ? or & XDEBUG_SESSION_START=<SOME-SESSION-NAME> (remember to add break point)  
 
   and use 
 
-  ? or & XDEBUG_SESSION_STOP to end ()
+  ? or & XDEBUG_SESSION_STOP to end (remember to stop listener)  
