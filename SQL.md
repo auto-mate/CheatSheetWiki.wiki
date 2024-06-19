@@ -93,6 +93,7 @@ Open with Notepad and extract string
 * [Rename Database](#rename-database)  
 * [Rename Table](#rename-table)  
 * [Resource Governor](#resource-governor)  
+* [Reset Increment Counter](#reset-increment-counter)  
 * [Rollup](#rollup)
 * [Rollback](#rollback)
 * [ROW NUMBER SELECTION](#row-number-selection)
@@ -2648,3 +2649,7 @@ example outputs a non truncated sql definition to temp.txt
 
     sqlcmd -S <SERVER> -E -d <DATABASE> -Q "select  CAST(definition as varchar(max)) from sys.all_sql_modules where object_id = <SOME_ID>" -o temp.txt -y 0  
 
+## Reset Increment Counter
+
+    DBCC CHECKIDENT ('[<TableName>]', RESEED, 0);    
+    GO
