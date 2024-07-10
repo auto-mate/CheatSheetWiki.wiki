@@ -106,6 +106,7 @@ Open with Notepad and extract string
 * [SYSTEM DATA](#system-data)  
 * [TEMPORARY TABLES](#temporary-tables)
 * [Trace](#trace)  
+* [Transaction](#transaction)  
 * [TRIGGERS](#triggers)
 * [Tuning](#tuning)
 * [UPDATE](#update)   
@@ -2653,3 +2654,24 @@ example outputs a non truncated sql definition to temp.txt
 
     DBCC CHECKIDENT ('[<TableName>]', RESEED, 0);    
     GO
+
+## Transaction  
+
+    Rolls back all transactions as errors as 1/0
+    Example named transaction T001 but can be anything:
+
+    BEGIN TRY  
+    	BEGIN TRANSACTION T001  
+    	INSERT INTO [<TABLE>] ([<FIELD>]) VALUES (1)   
+    	INSERT INTO [<TABLE>] ([<FIELD>]) VALUES (1/0)   
+    	COMMIT TRANSACTION T001  
+    END TRY  
+    BEGIN CATCH  
+    	ROLLBACK TRANSACTION T001  
+    	SELECT 'ERROR ROLLBACK'  
+    END CATCH  
+
+
+
+
+
