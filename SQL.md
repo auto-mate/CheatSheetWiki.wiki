@@ -69,6 +69,7 @@ Open with Notepad and extract string
 * [OpenQuery](#openquery-and-oracle)  
 * [Oracle via SQL Server](#openquery-and-oracle)  
 * [Orphaned Accounts](#orphaned-accounts)
+* [Parameter Query on the fly](parameter-query-on-the-fly)  
 * [Password Change](#password-change)  
 * [**PERFORMANCE**](#performance)  
   * [Current Session](#current-session)  
@@ -2725,3 +2726,6 @@ example outputs a non truncated sql definition to temp.txt
 
 
 
+## Parameter Query on the fly  
+
+    exec sp_executesql N'SELECT * FROM [dbo].[<TABLE>] WHERE [<FIELD_1>]=@P1 AND [<FIELD_1>]=@P2',N'@P1 nvarchar(max),@P2 nvarchar(max)',@P1='<SOME_TEXT>',@P2='<SOME_TEXT>'
