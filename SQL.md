@@ -107,6 +107,7 @@ Open with Notepad and extract string
 * [TEMPORARY TABLES](#temporary-tables)
 * [Trace](#trace)  
 * [Transaction](#transaction)  
+* [Transaction and Rollback inc cursor](#transaction-and-rollbackr-inc-cursor)  
 * [TRIGGERS](#triggers)
 * [Tuning](#tuning)
 * [UPDATE](#update)   
@@ -2672,6 +2673,55 @@ example outputs a non truncated sql definition to temp.txt
     END CATCH  
 
 
+
+## Transaction and Rollback inc cursor  
+
+	/* SET UP */  
+	CREATE TABLE AON_TEST (  
+		TestVal  float  
+	)  
+	/* SET UP END */  
+
+	DECLARE @TEST Varchar(max)   
+	DECLARE my_cursor CURSOR FOR (  
+		SELECT 1 AS CNT UNION   
+		SELECT 0 -- change between 0 and 2 to see the effect  
+	)  
+	OPEN my_cursor    
+	FETCH NEXT FROM my_cursor INTO @TEST    
+
+	BEGIN TRANSACTION AON -- All Or Nothng!  
+
+	BEGIN TRY  
+		/* Everyting in here */  
+		INSERT INTO AON_TEST (TestVal) VALUES ( 99 );   
+
+		WHILE @@FETCH_STATUS=0   
+		BEGIN  		
+			INSERT INTO AON_TEST (TestVal) VALUES ( 1/@TEST);   
+			FETCH NEXT FROM my_cursor INTO @TEST   
+		END  
+		/* End Everyting in here */  
+	END TRY  
+
+	BEGIN CATCH  
+		ROLLBACK TRANSACTION AON  
+		Print 'Failed All Rolled Back'  
+	END CATCH  
+
+	IF @@trancount > 0  
+	BEGIN  
+		COMMIT TRANSACTION  
+		Print 'All OK'  
+	END  
+
+	CLOSE my_cursor   
+	DEALLOCATE my_cursor   
+
+	/* DISPLAY RESULT AND REM SET UP */  
+	SELECT * FROM  AON_TEST  
+	DROP     TABLE AON_TEST  
+	/* REM SET UP END */  
 
 
 
