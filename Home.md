@@ -20,6 +20,7 @@
 [Keyboard Shortcuts](#keyboard-shortcuts)  
 [My Style Guide](#my-style-guide)  
 [Narrator](#narrator)  
+[Split Files](#split-files)  
 [TinyMCE](#tinymce)    
 [Win 10 icons](#win-10-icons)  
 
@@ -210,3 +211,11 @@ Win10:
 %systemroot%\system32\wiashext.dll  
 %systemroot%\system32\comres.dll  
 %systemroot%\system32\mstsc.exe  
+
+## Split Files
+
+Use git-bash as below to split file tosplit.txt to tosplitxx.txt in chunks of 1kb/10240 bytes.  -d makes xx numeric standard is aa,ab etc  
+
+    $ split --additional-suffix .txt -d -C 10240 C:/temp/tosplit.txt c:/temp/del/tosplit  
+
+
