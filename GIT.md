@@ -8,6 +8,7 @@
 * [Excel](#excel)  
 * [gitignore](#gitignore) 
 * [git init](#git-init) 
+* [Git Config and Dubious Ownership](#git-config-and-dubious-ownership)  
 * [show changed files](#show-changed-files)
 * [show diff](#show-diff)
 * [make actual files or the working copy reflect a branch](#make-actual-files-or-the-working-copy-reflect-a-branch)
@@ -558,3 +559,14 @@ If "Less" truncates lines use
 or
 
     git --no-pager show 7ce4205:booked.php  
+
+
+## Git Config and Dubious Ownership  
+
+fatal: detected dubious ownership in repository at ....  
+look for ".config" in repo folder,   
+and ".gitconfig" in %HOMESHARE%, %HOMEDRIVE%, %HOMEPATH%, %userprofile%  
+add this to the file.
+
+    [safe]
+        directory = * 
