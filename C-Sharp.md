@@ -16,6 +16,7 @@
 [Forms From Form Project Debug Help](#forms-from-form-project-debug-help)  
 [Forms From Scratch](#forms-from-scratch)  
 [Image in picture box](#image-in-picture-box)  
+[if debug](#if-debug)  
 [LDAP](#ldap)  
 [Library Code](#code-as-a-library)  
 [List Top Level Window Handles](#list-top-level-window-handles)  
@@ -1383,3 +1384,12 @@ c# console (pick .net as multiple types) if wrong type some .net platforms don't
 
     }
 
+## if debug  
+
+Run different code for DEBUG and RELEASE  
+
+    #if DEBUG  
+        Console.WriteLine("Mode=Debug");   
+    #else  
+        Console.WriteLine("Mode=Release");  
+    #endif  
