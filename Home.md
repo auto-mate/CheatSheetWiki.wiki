@@ -168,6 +168,10 @@ CapsLock/Insert + R| Read from cursor
 CapsLock/Insert + W| Read window
 Windows logo key + Control + Enter|Open/Close
 
+## PC Directory via Network
+
+    \\<PC_NAME>\C$\<FOLDER_PATH>  
+
 
 ## TinyMCE
 
