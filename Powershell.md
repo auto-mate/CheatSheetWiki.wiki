@@ -595,6 +595,7 @@ Uses Aliases Get-Childitem (gci), Where-Object (?),Get-ItemProperty (gp), Format
 
     $VarName=Get-Date
     $Yesterday=Get-Date.AddDays(-1)
+    # Formated Date $FmtDate = get-date -Format "yyyyMMdd_HHmmss"  
 
 ## Dir
 
