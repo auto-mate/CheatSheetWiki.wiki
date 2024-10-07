@@ -20,7 +20,7 @@
 [Keyboard Shortcuts](#keyboard-shortcuts)  
 [My Style Guide](#my-style-guide)  
 [Narrator](#narrator)  
-[PC Directory via Network[(#pc-directory-via-network)  
+[PC Directory via Network](#pc-directory-via-network)  
 [Split Files](#split-files)  
 [TinyMCE](#tinymce)    
 [Win 10 icons](#win-10-icons)  
