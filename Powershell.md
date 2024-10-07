@@ -9,10 +9,11 @@
 * [Cast Convert](#cast-convert)  
 * [Close all ie browsers and open new ie as object](#close-all-ie-browsers)
 * [Clipboard](#clipboard)  
-* [Com Items List](#com-items-list)
+* [Com Items List](#com-items-list)  
 * [Cmd Dos use in PS sheduled tasks backup](#cmd-dos-use-in-ps-sheduled-tasks-backup)  
+* [Date](#date)  
 * [Delete Files By Date](#delete-files-by-date)  
-* [Date](#date)
+* [Desktop Link](#desktop_link)    
 * [Dir](#dir)  
 * [DNS Lookup](#dns-lookup)  
 * [Dot Sourcing i.e. include another ps1 file](#dot-sourcing)  
@@ -1794,3 +1795,30 @@ NB Need to set MaxBinaryLength > than filesize e.g. 20MB =  20000000
     $h = "4142434445"   
 
     -join ($h -split '(..)' | ? { $_ } | % { [char][convert]::ToUInt32($_,16) })  
+
+
+## Desktop Link  
+
+    function addLink($name, $iconName, $path) {  
+        # add if doesn't exist  
+        if  ((Test-Path ("\\" + $Computer + "\" + $public + "\Desktop\" + $name).Replace(":", "$")) -eq $false) {  
+
+            try {            
+
+                $ShortcutFile = ("\\" + $Computer + "\" + $public + "\Desktop\" + $name).Replace(":", "$")  
+                $WScriptShell = New-Object -ComObject WScript.Shell  
+                $Shortcut = $WScriptShell.CreateShortcut($ShortcutFile)  
+        
+                $Shortcut.IconLocation = ("$env:public\Documents\" + $iconName)  
+                $Shortcut.TargetPath = $path  
+
+                $Shortcut.Save()  
+            }  
+            catch {  
+                <FAIL_CODE>        }  
+        } else {  
+        <NOT_FOUND_CODE>  
+        }  
+
+}
+
