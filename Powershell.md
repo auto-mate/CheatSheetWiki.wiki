@@ -1826,14 +1826,14 @@ NB Need to set MaxBinaryLength > than filesize e.g. 20MB =  20000000
 
 ## Globals  
 
-  $n = 100;  
-  $m = 100; 
-  function useGlobal() {  
-      $global:n = 200;
-      $m        = 200;
-  }  
+    $n = 100;  
+    $m = 100; 
+    function useGlobal() {  
+        $global:n = 200;
+        $m        = 200;
+    }  
 
-  useGlobal  
-  write-host $n  
-  write-host $m  
+    useGlobal  
+    write-host $n  
+    write-host $m  
   
