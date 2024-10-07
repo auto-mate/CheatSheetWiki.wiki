@@ -29,6 +29,7 @@
 * [ForEach-Object](#foreach-object)  _example line count in files_
 * [Form - Simple](#form---simple )
 * [Functions](#functions)  
+* [Globals](#globals)  
 * [HEAD](#head)  
 * [Hex To ASCII](#hex-to-ascii)  
 * [Here Strings C Sharp Example](#here-strings-c-sharp-example)  
@@ -1823,3 +1824,16 @@ NB Need to set MaxBinaryLength > than filesize e.g. 20MB =  20000000
 
 }
 
+## Globals  
+
+  $n = 100;  
+  $m = 100; 
+  function useGlobal() {  
+      $global:n = 200;
+      $m        = 200;
+  }  
+
+  useGlobal  
+  write-host $n  
+  write-host $m  
+  
