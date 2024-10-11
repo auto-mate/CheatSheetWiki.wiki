@@ -17,6 +17,7 @@
 [Maths Notes](maths-notes)|[Sysinternals](Sysinternals)|
 
 
+[Java JRE add certificate](#java-jre-add-certificate)  
 [Keyboard Shortcuts](#keyboard-shortcuts)  
 [My Style Guide](#my-style-guide)  
 [Narrator](#narrator)  
@@ -90,6 +91,13 @@ Preffered on the line if room and v short else all at bottom with ref no's e.g.
 ## Print PDF From Chrome wait for Load
 
     chrome.exe --headless  --run-all-compositor-stages-before-draw --print-to-pdf="c:\\temp\\filename.pdf" https://address/webpage.htm  --virtual-time-budget=10000  
+
+## Java JRE add certificate
+
+    Be in the folder with cacerts and export cert from a webpage in chome with default settings then run below
+    password is "changeit".  Sey "yes" to trust cert.  
+
+    keytool -import -file <PATH_TO_CERT_SAVED_FROM_WEBSITE> -alias <YOUR_CHOICE> -keystore cacerts   
 
 
 ## NB Windows Search Examples...
