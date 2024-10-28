@@ -174,9 +174,9 @@ At Variable cont... getting var from _**SQL QUERY**_ (Example gets last user upd
     date datetimeoffset   
     datetime2 smalldatetime   
     datetime time    
-    char varchar  
+    char (fixed width - non unicode) varchar  (var width - non unicode)
     text  
-    nchar nvarchar   
+    nchar (fixed width - unicode)  nvarchar  (var width - unicode) 
     ntext   
     binary varbinary   
     image   
