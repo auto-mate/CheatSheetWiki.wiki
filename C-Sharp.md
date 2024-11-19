@@ -1397,9 +1397,9 @@ Run different code for DEBUG and RELEASE
 
 ## Settings  
 
-To use multiple different settings file 1st create additional settings files then name them e.g. SettingsLive.settings SettingsQA.settings SettingsTest.settings.  Ensure the one you want to get used is renamed to Settings.settings then to use it do the following:
+To use multiple different settings files, 1st create additional settings files then name them e.g. SettingsLive.settings, SettingsQA.settings, SettingsTest.settings.  Ensure the file you want to get used is renamed to Settings.settings then to use it do the following:
 
-  Rename settings files  Settings.settings (you may want to rename current Settings.settings to SettingsXXX.settings where XXX is live qa or whatever.)  
+  When renaming a file to Settings.settings (you may want to rename current Settings.settings to SettingsXXX.settings where XXX is Live, Qa or whatever.)  
   Delete content of the App.config file  
   Edit the now live Settings.settings file & save (this regenerates config file)  
-  Start App  
+  Start your App  
