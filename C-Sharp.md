@@ -24,6 +24,7 @@
 [Multiple Code Files](#multiple-code-files)  
 [Printing](#printing)  
 [Selenium Example](#selenium-example)  
+[Settings Multiple Files](#settings)    
 [Simple Crypto](#simple-crypto)  
 [SQL Connection](#sql-connection)  
 [Start External App](#start-external-app)  
@@ -1393,3 +1394,12 @@ Run different code for DEBUG and RELEASE
     #else  
         Console.WriteLine("Mode=Release");  
     #endif  
+
+## Settings  
+
+To use multiple different settings file 1st create additional settings files then name them e.g. SettingsLive.settings SettingsQA.settings SettingsTest.settings.  Ensure the one you want to get used is renamed to Settings.settings then to use it do the following:
+
+  Rename settings files  Settings.settings (you may want to rename current Settings.settings to SettingsXXX.settings where XXX is live qa or whatever.)  
+  Delete content of the App.config file  
+  Edit the now live Settings.settings file & save (this regenerates config file)  
+  Start App  
