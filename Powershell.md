@@ -1504,6 +1504,28 @@ Run a script when a file is created or deleted.
     Unregister-Event -SourceIdentifier c_TEMP_DELETED  
     #>  
 
+Or With EventInfo
+
+e.g. Using $Event.SourceEventArgs.FullPath to get the path of a changed file and immediately back up   
+
+    $watcher                     = [System.IO.FileSystemWatcher]::new();  
+    $watcher.Path                = "<Path on this PC>";    
+    $watcher.EnableRaisingEvents = $true;      
+
+    Register-ObjectEvent `  
+        -InputObject $watcher `  
+        -Action {  
+            $backupPath = "<path to copy to>"          
+            $path       = $Event.SourceEventArgs.FullPath  
+            copy-item -Path $path -Destination $backupPath  
+            Write-Host "File '$path' Copied to '$backupPath'"   } `  
+        -EventName Changed `  
+        -SourceIdentifier BACKUP  
+      
+    <#    
+    # TO REMOVE  
+    Unregister-Event -SourceIdentifier BACKUP  
+    #>        
 
 ## SQL With Secure String  
 
