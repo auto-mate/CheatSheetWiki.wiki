@@ -1507,6 +1507,7 @@ Run a script when a file is created or deleted.
 Or With EventInfo
 
 e.g. Using $Event.SourceEventArgs.FullPath to get the path of a changed file and immediately back up   
+NB may be able to see available $Event.SourceEventArgs by loading to a global variable - TBC
 
     $watcher                     = [System.IO.FileSystemWatcher]::new();  
     $watcher.Path                = "<Path on this PC>";    
