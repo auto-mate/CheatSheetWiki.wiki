@@ -231,4 +231,8 @@ Use git-bash as below to split file tosplit.txt to tosplitxx.txt in chunks of 1k
 
     $ split --additional-suffix .txt -d -C 10240 C:/temp/tosplit.txt c:/temp/del/tosplit  
 
+To split into XXXX with a 5 number suffix eg XXXX00001 etc in 1MB chunks (also use G or K)  NB can use -l for lines instead of -b (bytes)  
+
+    $ split -a 5 -d -b 1M c:/temp/C/tmp.txt c:/temp/C/XXXX   
+
 
