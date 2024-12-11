@@ -45,6 +45,7 @@
 * [Open A File And Write](#open-a-file-and-write)  
 * [Orphaned Processes](#orphaned-processes)  
 * [Outlook Not Spam Confirmation ](#outlook-not-spam-confirmation)  
+* [Outlook GetActiveObject](#outlook-getactiveobject)  
 * [Parse Text](#parse-text)  
 * [Parse Program For SAP Reports](#parse-program-for-sap-reports)  
 * [Pipes](#pipes)  
@@ -1860,3 +1861,6 @@ NB Need to set MaxBinaryLength > than filesize e.g. 20MB =  20000000
     write-host $n  
     write-host $m  
   
+
+## Outlook GetActiveObject  
+  $Outlook   = [System.Runtime.InteropServices.Marshal]::GetActiveObject("Outlook.Application")     
