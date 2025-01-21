@@ -4,6 +4,7 @@
 * [Install](#install-package-with)  
 * [Run](#run-.js-file-as)  
 * [Web Server](#web-server)
+* [Web Server Streaming SQL Server Data](#web-server-streaming-sql-server-data)  
 
 ## Run .js file as  
 
@@ -46,3 +47,48 @@ Put everything inside the (async () => { })() format as it returns a promise
             console.dir(err.name);  
         }  
     })()  
+
+
+## Web Server Streaming SQL Server Data  
+
+    // run as c:\...\node <ThisFileName>    
+
+    // load mssql module    
+    var sql = require('mssql')    
+
+    // load http module    
+    var http = require("http");    
+
+    // create server    
+    http.createServer(function(request, response) {    
+        // write http header for streaming/unbuffered data    
+    	response.writeHead(200, { "Content-Type": "text/event-stream" });    
+        // stream data every 2 secs    
+        setInterval(    
+        function() {     
+                // make interval function async to allow syncronise awaits on db promises       
+                (async () => {    
+                    try {    
+                    // sql.connect is promise hence await    
+                    const conn = await sql.connect('Server=<>,1433;Database=<>;User Id=<>;Password=<>;TrustServerCertificate=true')    
+                    // sql.query is promise hence await    
+                    const result = await sql.query`SELECT TOP 5 * FROM <tableNAme>`    
+                    
+                    // loop records    
+                    for (i=0;i<result.recordset.length;i++) {    
+                        // write output and send  
+                        response.write(result.recordset[i]['<fieldName>']+"\n")    
+                    }
+                    // inefficient close sql but for example only    
+                    sql.close()    
+                } catch (err) {    
+                    // output any error     
+                    console.dir(err)    
+                }    
+                })()    
+        // also write date to stream (may be out of sync so put in function ()() )    
+        response.write(Date()+"\n")
+    	}, 2000);    
+        // port for server    
+    }).listen(8080);    
+
