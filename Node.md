@@ -5,6 +5,7 @@
 * [Run](#run-.js-file-as)  
 * [Web Server](#web-server)
 * [Web Server Streaming SQL Server Data](#web-server-streaming-sql-server-data)  
+* [Web Server HTTPS](#web-server-https)  
 
 ## Run .js file as  
 
@@ -92,3 +93,21 @@ Put everything inside the (async () => { })() format as it returns a promise
         // port for server    
     }).listen(8080);    
 
+## Web Server HTTPS  
+
+    const https = require("https");    
+    const fs    = require("fs");    
+
+    const options = {    
+      key: fs.readFileSync('../certs/private-key.pem'),    
+      cert: fs.readFileSync('../certs/certificate.pem'),    
+    };    
+
+    https.createServer(options, (req, res) => {    
+      res.writeHead(200);    
+      res.end('hello world\n');    
+    }).listen(8000);    
+
+    // generate test certs with     
+    // openssl req -x509 -newkey rsa:2048 -nodes -sha256 -subj /CN=localhost -keyout private-key.pem -out certificate.pem      
+    // run using/in "mingw64/bin" in windows    
