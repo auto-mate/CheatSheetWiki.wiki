@@ -6,6 +6,7 @@
 [Code As A Library](#code-as-a-library)  
 [Constants in a Class](#constants-in-a-class)  
 [CurlIsh](#curlish)  
+[Datagrid Color](datagrid-color)  
 [Directory List Recursive](#directory-list-recursive)  
 [Dotnet Browser and VSC Debug Attach](#dotnet-browser-and-vsc-debug-attach)  
 [Encryption](#encryption)  
@@ -1403,3 +1404,18 @@ To use multiple different settings files, 1st create additional settings files t
   Delete content of the App.config file  
   Edit the now live Settings.settings file & save (this regenerates config file)  
   Start your App  
+
+
+## Datagrid Color  
+
+Assuming dgsender is from an event where the sender id a datagrid and sender has cast to datagrid as dgsender e.g.  
+
+    DataGridView dgSender = (DataGridView)sender;  
+
+Loop columns and update back color for the current row (refresh to apply)  
+
+     for (int i = 0; i < dgSender.ColumnCount; i++)  
+     {  
+         dataGridMaster.Rows[(dgSender.CurrentCell.RowIndex)].Cells[i].Style.BackColor = Color.Orange;  
+     }  
+     dataGridMaster.Refresh();  
