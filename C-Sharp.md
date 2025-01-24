@@ -6,7 +6,7 @@
 [Code As A Library](#code-as-a-library)  
 [Constants in a Class](#constants-in-a-class)  
 [CurlIsh](#curlish)  
-[Datagrid Color](datagrid-color)  
+[Datagrid Color](#datagrid-color)  
 [Directory List Recursive](#directory-list-recursive)  
 [Dotnet Browser and VSC Debug Attach](#dotnet-browser-and-vsc-debug-attach)  
 [Encryption](#encryption)  
