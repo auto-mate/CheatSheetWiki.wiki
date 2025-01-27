@@ -6,7 +6,10 @@
 [Code As A Library](#code-as-a-library)  
 [Constants in a Class](#constants-in-a-class)  
 [CurlIsh](#curlish)  
+[Datagrid AddColumn](#datagrid-addcolumn)  
+[Datagrid Add Data Manually](#datagrid-add-data-manually)  
 [Datagrid Color](#datagrid-color)  
+[Datagrid Filter](#datagrid-filter)  
 [Directory List Recursive](#directory-list-recursive)  
 [Dotnet Browser and VSC Debug Attach](#dotnet-browser-and-vsc-debug-attach)  
 [Encryption](#encryption)  
@@ -1419,3 +1422,35 @@ Loop columns and update back color for the current row (refresh to apply)
          dataGridMaster.Rows[(dgSender.CurrentCell.RowIndex)].Cells[i].Style.BackColor = Color.Orange;  
      }  
      dataGridMaster.Refresh();  
+
+## Datagrid Filter  
+
+    // requires CurrencyManager to allow update dynamically 
+    CurrencyManager cM = (CurrencyManager)BindingContext[<dataGridName>.DataSource];    
+    cM.SuspendBinding();    
+    // hide row 1     
+    <dataGridName>.Rows[1].Visible = false;   
+    cM.ResumeBinding();     
+        
+## Datagrid AddColumn  
+
+Manually add a column.  
+
+    DataGridViewColumn dGVColumn = new DataGridViewColumn();  
+    //! * make datagridview cell template   
+    dGVColumn.CellTemplate       = new DataGridViewTextBoxCell();  
+    //! * add settings  
+    dGVColumn.AutoSizeMode       = DataGridViewAutoSizeColumnMode.Fill;  
+    dGVColumn.HeaderText         = "My Header";  
+    //! * add column  
+    this.<dataGridName>.Columns.Add(dGVColumn);  
+  
+## Datagrid Add Data Manually  
+
+    List<String[]> MyVar = <Some array of arrays>;    
+
+    // loop list and add data to rows    
+    for (int i = 0; i < MyVar.Count; i++)    
+    {    
+        this.<dataGridName>.Rows.Add(MyVar[i]);    
+    }    
