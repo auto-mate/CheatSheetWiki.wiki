@@ -48,6 +48,7 @@
 * [Outlook GetActiveObject](#outlook-getactiveobject)  
 * [Parse Text](#parse-text)  
 * [Parse Program For SAP Reports](#parse-program-for-sap-reports)  
+* [phpJSMetrics](#phpjsmetrics)  
 * [Pipes](#pipes)  
 * [Ping Port](#ping-port)  
 * [Reference](#general-reference)  
@@ -1864,3 +1865,131 @@ NB Need to set MaxBinaryLength > than filesize e.g. 20MB =  20000000
 
 ## Outlook GetActiveObject  
   $Outlook   = [System.Runtime.InteropServices.Marshal]::GetActiveObject("Outlook.Application")     
+
+## phpJSMetrics
+
+    $MAX_ROW_LEN      = 120
+    $HEADER_RANGE     = 10
+    $HEADER_MIN_CMNTS = 5
+
+    function depth ($depthString) {
+        $dpth = 0
+        for ($i=0 ; $i -lt $depthString.length; $i++) {
+            if ($depthString[$i] -eq "{") { $dpth += 1 }
+            if ($depthString[$i] -eq "}") { $dpth -= 1 }
+        }
+        return $dpth
+    }
+
+    Clear-Host
+    $filenames = Get-ChildItem 
+    $extensions = @(".php", ".htm", ".html", ".js")
+
+    foreach ( $filename in $filenames ) {
+
+        if ($extensions.Contains( $filename.Extension ) ) {
+
+            $fileContent = Get-Content -Path $filename
+
+            $LINES = 0
+            $LOC = 0
+            $BLANK_ROWS = 0
+            $COMMENT_ROWS = 0
+            $IN_COMMENT = $false
+            $IN_CODE_SECTION = $false
+            $MAX_DEPTH = 0
+            $DEPTH = 0
+            $IN_FUNCTION = $false
+            $FUNCTION_NAME = ""
+
+            Write-Host ("File " + $filename)
+
+            foreach ($row in $fileContent) {
+
+                if ($row.Contains("<?php"   )     ) { $IN_CODE_SECTION = $true }
+                if ($row.Contains("<script>")     ) { $IN_CODE_SECTION = $true }
+                if ($filename.Extension -eq ".js" ) { $IN_CODE_SECTION = $true }
+
+                # count total lines
+                $LINES += 1;
+                
+                if ($row.Length -gt $MAX_ROW_LEN) {Write-Host ("Line $LINES greater than Max $MAX_ROW_LEN")}               
+
+                if ($IN_CODE_SECTION) {
+
+                    # are we in a comment
+                    if ( $row.Contains("/*") -and ( $row.Contains("*/") -eq $false) ) {
+                        $IN_COMMENT = $true   
+                    }
+                    # cout LOC 
+                    if ($IN_COMMENT -eq $false -and $row.Trim() -ne "") { $LOC += 1 } 
+
+                    # count blank lines
+                    if ($row.Trim() -eq "") { $BLANK_ROWS += 1 }
+
+                    # count comments
+                    if ($row.Contains("//") -or $IN_COMMENT) { $COMMENT_ROWS += 1 }
+
+                    if ( $row.Contains("*/") -eq $true ) { $IN_COMMENT = $false }
+                }
+
+                $DEPTH += depth $row
+                if ( $DEPTH -gt $MAX_DEPTH ) { $MAX_DEPTH = $DEPTH }  
+
+                if ( $row.Contains("function") -and ($IN_COMMENT -eq $false) ) {
+                    if ( 
+                        ($row.Contains("//") -and ( $row.IndexOf("//") -gt $row.IndexOf("function")) ) -or 
+                        ($row.Contains("//") -eq $false )
+                        )
+                    {
+                        $IN_FUNCTION       = $true
+                        $funcStart         = $row.IndexOf("function")
+                        $funcEnd           = $row.IndexOf("(",$funcStart) 
+                        $FUNCTION_NAME     = $row.Substring($funcStart,$funcEnd - $funcStart)
+                        $FUNCTION_DEPTH    = 0
+                        $MAX_FN_DEPTH      = 0
+                        $FUNCTION_ROWS     = 0
+                        $FUNCTION_COMMENTS = 0
+                    }}
+                    
+                    if ($IN_FUNCTION) {
+                        $FUNCTION_DEPTH     += depth $row
+                        $FUNCTION_ROWS      += 1
+                        if ($FUNCTION_DEPTH -gt $MAX_FN_DEPTH ) {$MAX_FN_DEPTH = $FUNCTION_DEPTH}                    
+                        If ($IN_COMMENT -or $row.Contains("//")) {$FUNCTION_COMMENTS+=1}
+                        if ($FUNCTION_DEPTH -eq 0 ) {
+                            $IN_FUNCTION = $false
+                            Write-Host $FUNCTION_NAME
+                            Write-Host "  Function Rows $FUNCTION_ROWS"
+                            Write-Host "  Function Comments $FUNCTION_COMMENTS"
+                            Write-Host "  Function Depth $MAX_FN_DEPTH"
+                        }
+                    }
+
+                
+
+
+
+                # check if in code section still
+                if ($row.Contains("?>") -and 
+                    $row.LastIndexOf("<?php") -lt $row.LastIndexOf("?>")
+                ) { $IN_CODE_SECTION = $false }
+
+                if ($row.Contains("</script>") -and 
+                    $row.LastIndexOf("<script>") -lt $row.LastIndexOf("</script>")
+                ) { $IN_CODE_SECTION = $false }
+
+                if ($LINES -eq $HEADER_RANGE -and $COMMENT_ROWS -lt $HEADER_MIN_CMNTS) {Write-Host "Posibble Missing Header Comments"}
+
+            }
+
+            # output current file analysis 
+            Write-Host ("Total Lines " + $LINES          )
+            Write-Host ("Code Lines " + $LOC             )
+            Write-Host ("Blank Lines " + $BLANK_ROWS     )
+            Write-Host ("Comment Lines " + $COMMENT_ROWS )
+            Write-Host ("Max Depth " + $MAX_DEPTH        )
+            Write-Host ("")
+
+        }
+    }
