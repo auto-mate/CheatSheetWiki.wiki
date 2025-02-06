@@ -1437,11 +1437,23 @@ Loop columns and update back color for the current row (refresh to apply)
 Manually add a column.  
 
     DataGridViewColumn dGVColumn = new DataGridViewColumn();  
+
+    // simple text col  
+    dataGridView1.Columns.Add("123", "super");  
+
+    // complex text col  
+    DataGridViewColumn cN = new DataGridViewButtonColumn();  
+    dataGridView1.Columns.Add(cN);  
+
+    -- OR -- 
+
     //! * make datagridview cell template   
     dGVColumn.CellTemplate       = new DataGridViewTextBoxCell();  
+
     //! * add settings  
     dGVColumn.AutoSizeMode       = DataGridViewAutoSizeColumnMode.Fill;  
     dGVColumn.HeaderText         = "My Header";  
+
     //! * add column  
     this.<dataGridName>.Columns.Add(dGVColumn);  
   
