@@ -2531,6 +2531,68 @@ Regularly clear backup history say to 90 days
     
 ## Extended Events  
 
+### Create Search For SQL Text
+
+	CREATE EVENT SESSION [SQL_Text_Trace] ON SERVER  
+	-- Replace <@@@YOUR_TEXT@@> with sql text to filter for  
+
+
+	ADD EVENT sqlserver.rpc_completed(  
+		WHERE ( [sqlserver].[like_i_sql_unicode_string]   
+				([sqlserver].[sql_text],N'%<@@@YOUR_TEXT@@@>%')   
+		)
+	),
+
+	ADD EVENT sqlserver.rpc_starting(  
+		WHERE ( [sqlserver].[like_i_sql_unicode_string]  
+			( [sqlserver].[sql_text],N'%<@@@YOUR_TEXT@@@>%')  
+		)  
+	),  
+
+	ADD EVENT sqlserver.sp_statement_starting(  
+		WHERE ([sqlserver].[like_i_sql_unicode_string]  
+			([sqlserver].[sql_text],N'%<@@@YOUR_TEXT@@@>%')  
+			)  
+	),  
+
+	ADD EVENT sqlserver.sql_batch_starting(  
+		SET collect_batch_text=(1)  
+		ACTION(  
+			package0.event_sequence,  
+			sqlserver.client_app_name,  
+			sqlserver.client_connection_id,  
+			sqlserver.client_hostname,  
+			sqlserver.nt_username,  
+			sqlserver.session_id,  
+			sqlserver.sql_text,  
+			sqlserver.username  
+		)  
+		WHERE ([sqlserver].[like_i_sql_unicode_string]  
+			( [sqlserver].[sql_text],N'%<@@@YOUR_TEXT@@@>%')  
+		)  
+	),  
+
+	ADD EVENT sqlserver.sql_statement_starting(  
+		WHERE ([sqlserver].[like_i_sql_unicode_string]  
+			([sqlserver].[sql_text],N'%<@@@YOUR_TEXT@@@>%')  
+			)  
+	)  
+
+	WITH (  
+		MAX_MEMORY=8192 KB,  
+		EVENT_RETENTION_MODE=ALLOW_SINGLE_EVENT_LOSS,  
+		MAX_DISPATCH_LATENCY=5 SECONDS,  
+		MAX_EVENT_SIZE=0 KB,  
+		MEMORY_PARTITION_MODE=PER_CPU,TRACK_CAUSALITY=ON,  
+		STARTUP_STATE=OFF  
+	)  
+	GO  
+
+
+
+
+
+
 ### Querying
 
 ### Read as plain
