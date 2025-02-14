@@ -3,6 +3,7 @@
 [ADO in JS](#ado-in-js)   
 [ADO - USE MSAccess in IE Javascript](#ado-use-msaccess-in-ie-javascript)  
 [Alert](#alert)  
+[Async](#async)  
 [Bookmarklet POST TESTER](#bookmarklet-post-tester)  
 [Browser Check](#browser-check#)  
 [Cast](#parseInt)  
@@ -808,3 +809,45 @@ Options 'beforeBegin', 'afterBegin', 'beforeEnd', or 'afterEnd'.
         STR += <SOME_OBJECT>[<SOME_VAR>].<SOME_NAME_OF_ITEM>;
 
     }
+
+
+## Aysync  
+
+    // Ex 1  
+    
+    async function w3() {    
+        return 10;  
+    }  
+    
+    async function af() {  
+        await w3().then(  
+            function(value) { console.debug(value) },  
+            function(error) { console.debug(error) }   
+        )  
+        console.debug("OK")  
+    }  
+    
+    
+    af()  
+    
+    
+    // Ex 2  
+    
+    async function w32() {     
+        return 20;  
+    }  
+    
+    async function af2() {  
+        await w32().then(  
+            function(value) { OK(value) },  
+            function(error) { er(error) }   
+        )  
+        console.debug("OK")  
+    }  
+    
+    
+    function OK(v) {console.debug("OK " + v)}  
+    function er(v) {console.debug("Er " + v)}  
+    
+    
+    af2()  
