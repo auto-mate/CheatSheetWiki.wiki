@@ -1,5 +1,6 @@
 ## C Sharp
 
+[Async](#async)  
 [Automation](#automation)  
 [Basic DLL](#basic-dll)  
 [Cast Convert](#cast-convert)  
@@ -1466,3 +1467,38 @@ Manually add a column.
     {    
         this.<dataGridName>.Rows.Add(MyVar[i]);    
     }    
+
+
+## Async  
+
+Use async before public/private  
+use await (only in async function)  
+to use async in sync way use **Task.Run( async() => <@@@YOUR_FUNCTION@@>() ).Result;**
+
+        static public bool hasImgSync() {  
+            return Task.Run(async () => await hasImg()).Result;  
+        }  
+
+        static async public Task<bool> hasImg()  
+        {  
+            String imgRef         = "<@@@X@@@>.png";  
+            string webAddressImg  = "<@@@ROOT@@@>" + imgRef;  
+
+            bool finalRes;  
+            HttpClientHandler httpClientHandler     = new HttpClientHandler();  
+            httpClientHandler.UseDefaultCredentials = true;  
+            HttpClient client                       = new HttpClient(httpClientHandler);  
+            HttpResponseMessage res                 = await client.GetAsync(webAddressImg);  
+
+            if (res.IsSuccessStatusCode)  
+            {  
+                finalRes = true;  
+            } else  
+            {  
+                finalRes = false;  
+            }  
+
+            client.Dispose();  
+            return finalRes;  
+        }  
+
