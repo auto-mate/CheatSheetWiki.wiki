@@ -237,3 +237,6 @@ To split into XXXX with a 5 number suffix eg XXXX00001 etc in 1MB chunks (also u
     $ split -a 5 -d -b 1M c:/temp/C/tmp.txt c:/temp/C/XXXX   
 
 
+## Icons Making
+
+In Visual Studio add Icon File Remove all and Add 16/32/48/256 24bit sizes. Edit as required and copy to new name else it will use cache. When Happy save with name you want. 
