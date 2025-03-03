@@ -17,7 +17,7 @@
 |-|-|-|-|
 [Maths Notes](maths-notes)|[Sysinternals](Sysinternals)|
 
-
+[Icons Making](#icons-making)  
 [Java JRE add certificate](#java-jre-add-certificate)  
 [Keyboard Shortcuts](#keyboard-shortcuts)  
 [My Style Guide](#my-style-guide)  
@@ -239,4 +239,4 @@ To split into XXXX with a 5 number suffix eg XXXX00001 etc in 1MB chunks (also u
 
 ## Icons Making
 
-In Visual Studio add Icon File Remove all and Add 16/32/48/256 24bit sizes. Edit as required and copy to new name else it will use cache. When Happy save with name you want. 
+In Visual Studio add Icon File Remove all and Add 16/32/48/256 24bit sizes. Edit as required and copy to new name else it will use cache. When Happy save with name you want. Try "ie4uinit.exe -show" to clear cache.
