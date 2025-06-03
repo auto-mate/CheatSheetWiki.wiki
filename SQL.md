@@ -118,6 +118,7 @@ Open with Notepad and extract string
 * [View Views](#view-views)
 * [WHILE LOOP](#while-loop)  
 * [Wonderfull With](#wonderfull-with)  
+* [XML Read](xml-read)  
 * [XPCmdShellEnabled](#xpcmdshellenabled)  
 
 ## At Variable
@@ -2791,3 +2792,28 @@ example outputs a non truncated sql definition to temp.txt
 ## Parameter Query on the fly  
 
     exec sp_executesql N'SELECT * FROM [dbo].[<TABLE>] WHERE [<FIELD_1>]=@P1 AND [<FIELD_1>]=@P2',N'@P1 nvarchar(max),@P2 nvarchar(max)',@P1='<SOME_TEXT>',@P2='<SOME_TEXT>'
+
+## XML Read  
+  
+If the xml includes NAMESPACES use WITH XMLNAMESPACES as below  
+  If the namespace has no Id delare a name then use ite each time  
+  If the namespace has an Id use the name given  
+If the xml is text cast to xml as in the example  
+First use .query and trim the query until only one value exists then use the same query with value (Note value requires field type)  
+Note () before[1] -- first value  
+Refer to as /namespacenameIfAny:tagname/namespacenameIfAny:tagname if no namespace /tagname/tagname  
+Add attribute name as /namespacenameIfAny:UserConfigurableDateTime[@name="attributeName "]   
+
+To use namespaces start with  
+
+    WITH XMLNAMESPACES ( 'http://www.etc' as nameinXmlDoc|Or|makeUpAName ,  'http://www.etc2' AS nameinXmlDoc)  
+    -- use nameinXMLDoc where in the Doc and makeUpAName elsewhere as /nameinXmlDoc:tag/... and /makeUpAName:tag/... 
+
+    Select   
+      -- use query first  
+      try_cast(xml as xml).query('/rootTag/nextTag')   -- might be /someName:rootTag/someName:nextTag/  
+      -- use value when happy  
+      try_cast(xml as xml).value('(/rootTag/nextTag)[1]','varchar(max)')   -- above returns xml this returns a value
+    From <someTableWithATextFieldCalledXmlConatiningXmlString>  
+
+    --NB use cross apply to break an Xml string with multi records into records  
