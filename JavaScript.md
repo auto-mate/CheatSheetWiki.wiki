@@ -896,10 +896,10 @@ Code to encrypt hello world form an element with onclick="sendCrypt(event)"
 
 Html for the user to select a file to read.  
 
-   <form method="post">  
-        <input type="file" id="fileToRead">  
-        <input type="submit" onclick="readFile(event)">  
-    </form>  
+    <form method="post">    
+        <input type="file" id="fileToRead">    
+        <input type="submit" onclick="readFile(event)">    
+    </form>    
 
 function to read the file when      
 
