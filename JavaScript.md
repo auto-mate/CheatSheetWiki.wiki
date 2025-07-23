@@ -16,6 +16,7 @@
 [Common Commands](#common-commands)  
 [Copy Element Text](#copy-element-text)  
 [Direct Download](#direct-download)   
+[Encyption](#encyption)  
 [Event Listener](#event-listener)   
 [getElementById](#getelementbyid)  
 [getElementsByTagName](#getelementsbytagname)  
@@ -851,3 +852,39 @@ Options 'beforeBegin', 'afterBegin', 'beforeEnd', or 'afterEnd'.
     
     
     af2()  
+
+
+## Encyption  
+
+The Html library:  
+
+    <script src="sodium.js"></script>  
+
+Code to encrypt hello world form an element with onclick="sendCrypt(event)"  
+
+    function sendCrypt(event) {  
+
+        event.preventDefault();  
+
+        if ( window.document.readyState != "complete" ) {  
+            alert( "Please try again in a moment");  
+            return;  
+        }  
+
+        let key          = sodium.crypto_secretbox_keygen()  
+        let message      = "Hello World"  
+        let nonce        = sodium.randombytes_buf(sodium.crypto_secretbox_NONCEBYTES);  
+        let cryptMessage = sodium.crypto_secretbox_easy(message,nonce,key);  
+
+        console.debug(nonce)  
+        console.debug(cryptMessage)  
+
+        let decryptMessageBytes = sodium.crypto_secretbox_open_easy(cryptMessage,nonce,key);  
+        let decryptMessage      = sodium.to_string(decryptMessageBytes)  
+
+        // send the nonce with the encrypted message if required  
+        // keep the key (make sure nonce is available somewhere does not need to be encrypted )  
+
+        console.debug(decryptMessage)  
+
+    }  
