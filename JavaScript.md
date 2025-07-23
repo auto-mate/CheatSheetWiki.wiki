@@ -18,6 +18,7 @@
 [Direct Download](#direct-download)   
 [Encyption](#encyption)  
 [Event Listener](#event-listener)   
+[File Reading](#file-reading)  
 [getElementById](#getelementbyid)  
 [getElementsByTagName](#getelementsbytagname)  
 [Inject / Reload External Script](#inject-or-reload-external-script)  
@@ -888,3 +889,39 @@ Code to encrypt hello world form an element with onclick="sendCrypt(event)"
         console.debug(decryptMessage)  
 
     }  
+
+
+## File Reading  
+
+
+Html for the user to select a file to read.  
+
+   <form method="post">  
+        <input type="file" id="fileToRead">  
+        <input type="submit" onclick="readFile(event)">  
+    </form>  
+
+function to read the file when      
+
+    <script>    
+
+        function readFile(event) {  
+            event.preventDefault();  
+            // NB can only read a file selected by user  
+            fReader  = new FileReader();  
+            fileData = document.getElementById("fileToRead").files[0];  
+            fReader  = new FileReader();  
+            fReader.readAsBinaryString( fileData );  // can read as array Array Buffer,DataUrl,and Text      
+            showFileContent();  
+        }  
+
+        function showFileContent() {  
+            if (fReader.readyState == 2) {  
+                alert(fReader.result);     
+            } else {  
+                setTimeout(function() {showFileContent()},500);  
+            }  
+        }  
+        
+    </script>  
+
