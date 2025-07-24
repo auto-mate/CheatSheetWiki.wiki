@@ -14,6 +14,7 @@
 [Selectors](#selectors)  
 [Table](#table)  
 [Text](#text)  
+[Window Size](#window-size)  
 
 ## New Box Model
 
@@ -270,3 +271,11 @@ Simple grid for centering a popup of size 500*500
 
         </div>
     </body>
+
+
+## Window Size  
+
+size of available window
+
+    window.innerWidth  
+    window.innerHeight  
