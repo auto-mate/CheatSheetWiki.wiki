@@ -17,6 +17,7 @@ Open with Notepad and extract string
 * [AD and LDAP](#ad-and-ldap)  
 * [Add Auto Increment](#add-auto-increment)  
 * [ALTER TABLE](#alter-table)  
+* [Always Encrypted](#always-encrypted)  
 * [APPEND](#append)  
   * [TABLE INTO TABLE](#table-into-table)  
   * [APPEND VALUE](#append-value)  
@@ -2817,3 +2818,37 @@ To use namespaces start with
     From <someTableWithATextFieldCalledXmlConatiningXmlString>  
 
     --NB use cross apply to break an Xml string with multi records into records  
+
+## Always Encrypted  
+
+Allows for column level encryption.  
+NB can't use joins sort or search etc unless you choose "Deterministic" rather than "Random" however this only allows direct search no LIKE > < etc.  
+A certificate is created on the users machine/account in the personal area of certificates
+This cert needt to be moved to any server useing for example IIS in its local machine personal folder and the account running the apppool mus be given access to the private key.   
+
+For php change your connection to include "ColumnEncryption" as below  
+
+    $conn = sqlsrv_connect(  
+                SQL_SERVER_NAME,  
+                array(  
+                    "DATABASE"=>SQL_DATABASE_NAME,  
+                    "TRUSTSERVERCERTIFICATE"=>true,  
+                    "APP"=>APP_NAME_FOR_SQL,  
+                    "Encrypt"=>true,  
+                    "ColumnEncryption" => "Enabled"  
+                )  
+            );  
+
+Use Parameter queries and change to include the SQL_SERVER_TYPE...  eg
+
+     $stmt = sqlsrv_query(  
+                $conn,  
+                "SELECT [FieldList] FROM <TABLE_NAME> WHERE <FIELD_X>=?",  
+                [   [  
+                        <SOME_VALUE>,  
+                        NULL, // Parameter direction (input)  
+                        NULL, // PHP type  
+                        SQLSRV_SQLTYPE_NCHAR(70) // SQL Server type use exact field type - see sqlsrv docs   
+                    ]
+                ]
+            );
