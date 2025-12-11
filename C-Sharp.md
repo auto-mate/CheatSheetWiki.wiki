@@ -1502,3 +1502,21 @@ to use async in sync way use **Task.Run( async() => <@@@YOUR_FUNCTION@@>() ).Res
             return finalRes;  
         }  
 
+sleep in seperate thread  
+
+    await Task.Run(() => { Thread.Sleep(2000); });  
+
+to await a specific website is ready  
+
+    bool notloaded = true;  
+
+    while (notloaded)  
+    {  
+        await Task.Run(() => { Thread.Sleep(2000); }); // run sleep in seperate thread so this thread can continue  
+        string loc = await this.webView2.ExecuteScriptAsync("window.location");  
+        string state = await this.webView2.ExecuteScriptAsync("window.document.readyState");  
+        if (loc.Contains(<PART OF YOUR http REF>) && state == "\"complete\"") { notloaded = false; } // ensure correct site and ready  
+    }  
+
+
+
