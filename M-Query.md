@@ -51,3 +51,7 @@ sample
 
 
 
+union tables  
+
+
+   Table.Combine( { #"<table1>", #"<table2>" } )  // a list is required and made by surrounding with {}
