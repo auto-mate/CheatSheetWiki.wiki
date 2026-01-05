@@ -1168,6 +1168,10 @@ List server users
 
 Right click on database select Facets then Server Configuration then XPCmdShellEnabled and set to true or false.
 
+run e.g.  
+
+    EXEC xp_cmdshell 'dir C:\';  
+
 ## Missing Index  
 
 Source https://blog.sqlauthority.com/2011/01/03/sql-server-2008-missing-index-script-download/  
