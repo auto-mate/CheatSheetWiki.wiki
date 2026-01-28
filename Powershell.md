@@ -63,7 +63,7 @@
 * [SQL Varbinary/Blob to File](#sql-varbinary-or-blob-to-file)  
 * [Top](#top)  
 * [User Input - Simple](#user-input---simple)  
-* [UIAutomation](#uiautomatio)  
+* [UIAutomation](#uiautomation)  
 * [VB dotnet](#vb-dotnet)
 * [Web Post](#web-post) 
 * [Change Window Title](#change-window-title)  
