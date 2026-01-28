@@ -63,6 +63,7 @@
 * [SQL Varbinary/Blob to File](#sql-varbinary-or-blob-to-file)  
 * [Top](#top)  
 * [User Input - Simple](#user-input---simple)  
+* [UIAutomation](#uiautomatio)  
 * [VB dotnet](#vb-dotnet)
 * [Web Post](#web-post) 
 * [Change Window Title](#change-window-title)  
@@ -1993,3 +1994,54 @@ NB Need to set MaxBinaryLength > than filesize e.g. 20MB =  20000000
 
         }
     }
+
+## UIAutomation  
+
+Example to write hello in an open Notepad with Title "Untitled - Notepad"  
+
+    cls;
+
+    # USE Inpect for details #
+
+    <#
+
+    Example UAI
+
+    Write "Hello" in a notepad IF notepad is open and is titled "Untitled - Notepad"
+
+
+    #>
+
+
+    # Ensure The UIA References are added
+    #############################################
+    Add-Type -AssemblyName @('UIAutomationClient', 'UIAutomationTypes');
+
+    # get the Desktop Element
+    #########################
+    $root = [System.Windows.Automation.AutomationElement]::RootElement
+
+    # Set Up a search condition 
+    ###########################
+    $condition = New-Object Windows.Automation.PropertyCondition([Windows.Automation.AutomationElement]::NameProperty, "Untitled - Notepad")
+
+    # Find the Element
+    ##################
+    $x = $root.FindFirst([Windows.Automation.TreeScope]::Descendants, $condition)
+
+
+    # Set a Search Condition for the Sub Element
+    ############################################
+    $condition2 = New-Object Windows.Automation.PropertyCondition([Windows.Automation.AutomationElement]::NameProperty, "RichEdit Control")
+
+    # Find the Sub Element
+    ######################
+    $y = $x.FindFirst([Windows.Automation.TreeScope]::Descendants, $condition2)  
+
+    # Get The Current Patern To Use
+    ###############################
+    $vp = $y.GetCurrentPattern([Windows.Automation.ValuePattern]::Pattern)
+
+    # Use The Pattern
+    #################
+    $vp.SetValue("Hello")
