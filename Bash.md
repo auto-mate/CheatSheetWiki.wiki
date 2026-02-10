@@ -31,6 +31,7 @@
   alias    |Create an alias •  
   apropos  |Search Help manual pages (man -k)  
   apt-get  |Search for and install software packages   
+  [apt-offline](#apt-offline)  |Search for and install software packages offline see below  
   aptitude |Search for and install software packages   
   aspell   |Spell Checker  
   awk      |Find and Replace text, db sort/validate/index [awk](#awk)  
@@ -472,3 +473,4 @@ msys-mpfr-4.dll
 msys-ncursesw6.dll
 msys-readline7.dll
 
+## apt-offline
