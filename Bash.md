@@ -473,4 +473,17 @@ msys-mpfr-4.dll
 msys-ncursesw6.dll
 msys-readline7.dll
 
-## apt-offline
+## apt-offline  
+
+  e.g. for vim  
+
+    #! offline machine  
+    sudo apt-offline set vim-offline.sig --install-packages vim    
+
+    #! online machine  
+    apt-offline get vim-offline.sig --bundle vim-install.zip  
+
+    #! offline machine  
+    sudo apt-offline install vim-install.zip  
+
+
