@@ -52,6 +52,7 @@
 * [Pipes](#pipes)  
 * [Ping Port](#ping-port)  
 * [Reference](#general-reference)  
+* [Regex For Html](#regex-for-html)    
 * [SAP Automation](#sap-automation)    
 * [Scriptblock](#scriptblock)  
 * [Secure String](#secure-string)  
@@ -2045,3 +2046,19 @@ Example to write hello in an open Notepad with Title "Untitled - Notepad"
     # Use The Pattern
     #################
     $vp.SetValue("Hello")
+
+
+## Regex For Html  
+
+  Test on regex 101 website.  
+
+  Test String  
+    <blah>blah blah blah</blah><blah>blah blah blah</blah><blah>blah blah blah</blah><select  id = "555"><option selected >Y</option><option>N</option>    
+    </select><blah>blah blah blah</blah><input type="abc" id="200" value="50"><blah>blah blah blah</blah><select id="666"><option>Y</option>
+    <option>N</option></select><blah>blah blah blah</blah><input type="abc" id="300" value="50"><blah>blah blah blah</blah><blah>blah blah blah</blah>
+
+
+    <select[^>]*id\W*=\W*""555""[^>]*>.*?</select> # full select with id 555  
+    <input[^>]*id\W*=\W*""300""[^>]*>              # full input for id 300  
+    (?<=id\W*=\W*""300""[^<^>]*value="")[^""]*     # value for ele with id 300  
+    <option[^>]*>.*?</option\W*>                   # match all option strings  
