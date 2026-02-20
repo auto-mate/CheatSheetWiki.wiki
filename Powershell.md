@@ -2054,8 +2054,8 @@ Example to write hello in an open Notepad with Title "Untitled - Notepad"
 
   Test String  
     <blah>blah blah blah</blah><blah>blah blah blah</blah><blah>blah blah blah</blah><select  id = "555"><option selected >Y</option><option>N</option>    
-    </select><blah>blah blah blah</blah><input type="abc" id="200" value="50"><blah>blah blah blah</blah><select id="666"><option>Y</option>
-    <option>N</option></select><blah>blah blah blah</blah><input type="abc" id="300" value="50"><blah>blah blah blah</blah><blah>blah blah blah</blah>
+    </select><blah>blah blah blah</blah><input type="abc" id="200" value="50"><blah>blah blah blah</blah><select id="666"><option>Y</option>  
+    <option>N</option></select><blah>blah blah blah</blah><input type="abc" id="300" value="50"><blah>blah blah blah</blah><blah>blah blah blah</blah>  
 
 
     <select[^>]*id\W*=\W*""555""[^>]*>.*?</select> # full select with id 555  
