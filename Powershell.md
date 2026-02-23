@@ -2059,7 +2059,7 @@ Example to write hello in an open Notepad with Title "Untitled - Notepad"
     <option>N</option></select><blah>blah blah blah</blah><input type="abc" id="300" value="50"><blah>blah blah blah</blah><blah>blah blah blah</blah>  
 
 
-    <select[^>]*id\W*=\W*""555""[^>]*>.*?</select> # full select with id 555  
-    <input[^>]*id\W*=\W*""300""[^>]*>              # full input for id 300  
-    (?<=id\W*=\W*""300""[^<^>]*value="")[^""]*     # value for ele with id 300  
-    <option[^>]*>.*?</option\W*>                   # match all option strings  
+    <select[^>]*id\s*=\s*""555""[^>]*>.*?</select> # full select with id 555  
+    <input[^>]*id\s*=\s*""300""[^>]*>              # full input for id 300  
+    (?<=id\s*=\s*""300""[^<^>]*value="")[^""]*     # value for ele with id 300  
+    <option[^>]*>.*?</option\s*>                   # match all option strings  
