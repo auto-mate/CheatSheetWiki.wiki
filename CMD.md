@@ -1,18 +1,25 @@
 # CMD
 
+## [Home](home.md)  
+
 * [Clip](#clip)
+* [Change Directory](#change-directory)
+* [Copy](#copy)
 * [Dir of Sub Dirs](#dir-of-sub-dirs)
 * [Escape Charachters](#escape-charachters)
-* [FOR List](#for_list)
+* [FOR items In a List](#for-items-in-a-list)
 * [FINDSTR](#findstr)
 * [Groups](#groups)
 * [HEAD](#head)  
+* [HELP](#help)  
 * [IF](#if)
 * [Joining Commands](#multipart-commands)
 * [Keyboard Shortcuts](#keyboard-shortcuts)
+* [Path](#path)
 * [Pipes](#pipes)
 * [Prompt - Changing](#prompt)
 * [Redirect Output](#redirect)
+* [Set](#set)
 * [Substring](#substring)
 * [Sleep](#sleep)
 * [Taskkill](#taskkill)
@@ -21,37 +28,34 @@
 * [User ACL Functions](#user-acl-functions)  
 * [Variables Set](#variables-set)
 
-### FOR List
-NB Single % at prompt %% in bat file  
+## FOR items in a List
+NB Use a single % at the command prompt but two e.g. %% in a bat file  
 
 
-**Use list which results from a command (command in single quotes '')**
+**A list which results from a command (use /F and the command in single quotes '')**
 
-    FOR /F %a IN ('dir /b') DO dir %a
-    runs dir /b (bare directory listing as a command because it's in single quotes ‘’)
-    e.g. fileA
-         fileB
-
-    then for each item then runs dir on that item.
-    e.g. Dir fileA
-         results......
-         Dir fileB
-         results......
-         etc..
+    FOR /F %a IN ('dir /b /a:d') DO dir %a
+    :: %a can be named as a,b,c etc and is the value of the itteration in the 'quoted command'
+    :: This runs dir /b /a:d (bare directory listing with attribute of directory as a command 
+    :: because it's in single quotes ‘’ unquoted and quoted in backticks have other meanings)
+    :: for each dir found it then runs dir on that item (%a).
+    
 
 NB use for /F "tokens=1*" %a in ('dir') do echo %a%b to show whole row as %a will just show first item delimited by space
  
-**Use list which is a string**
+**Using a list which is a string**
 
-    for   %a  in ("A Broken Clamp" is no good) do @echo %a
-    "A Broken Clamp"
-    is
-    no
-    good
+    FOR %a  IN ("A Broken Clamp" is no good) do @echo %a
+    :: results in
+    :: "A Broken Clamp"
+    :: is
+    :: no
+    :: good
 
     **OR**
 
-    FOR %%t IN (a b c d) DO (Echo %%t & Echo OK)  
+    FOR %%t IN (a bee cee dee) DO (Echo %%t & Echo OK)  
+    :: Note double %% indicates use in a bat file
 
     NB use %~a to remove surrounding quotes "" see FOR /? for more expansions
 
@@ -59,7 +63,7 @@ NB use for /F "tokens=1*" %a in ('dir') do echo %a%b to show whole row as %a wil
 
     ::Enter as (From,Step Size,Maximum)
 
-    for /L  %a in (1,3,12) do @echo %a
+    FOR /L  %a IN (1,3,12) do @echo %a
     1
     4
     7
@@ -67,16 +71,18 @@ NB use for /F "tokens=1*" %a in ('dir') do echo %a%b to show whole row as %a wil
 
 **Additional Examples**
 
-Update SET Variable From Counter Loop and In List Loop (Sends Value TO Subroutine) [In a bat file]
+:: Create an SQL string to make a 56 field table each field named as its number
 
-    REM Counts FROM 2 to 56 interval of 1 & Calls :SubroutineOne with variable %%x OR %1 when it is in the sub
-    REM ######################################################################################################
+    :: Counts FROM 2 to 56 in intervals of 1 & Calls :SubroutineOne with variable %%x OR %1 
+    :: Returns a (SET type) var SQL as ,[2] varchar(max),[3] varchar(max)....,[56] varchar(max)
+    
     FOR /L %%x IN (2,1,56) DO CALL :SubroutineOne %%x
+    
+    :: Set SQL var to be a new value plus the old SQL var by writing it as %SQL% in some new text
     SET SQL=USE Database; CREATE TABLE Database.dbo.%TEMPTABLE% ([1] Varchar(MAX) %SQL% )
 
-    REM Chooses Items in List & Calls :SubroutineTwo with variable %%i OR %1 when it is in the sub
-    REM ##########################################################################################
-    FOR %%i in (6,7,8,35,36,39,40,48,49,50,51,52,53,54,55) DO CALL :SubroutineNegVals %%i
+    :: For only items in the list it calls :SubroutineTwo with variable %%i OR %1 to remove spaces
+    FOR %%i in (6,7,8,35,36,39,40,48,49,50,51,52,53,54,55) DO CALL :SubroutineTwo %%i
 
     goto:eof
 
@@ -85,8 +91,9 @@ Update SET Variable From Counter Loop and In List Loop (Sends Value TO Subroutin
        ::  goto:eof is like end of file or end of subroutine!
        goto:eof
 
+       
     :SubroutineTwo
-       sqlcmd -S SERVER\SQLEXPRESS -E -Q "update Database.dbo.TABLEname SET [%1]='A Value' WHERE [%1]='Some Criteria'"
+       :: for supplied value remove any spaces
        sqlcmd -S SERVER\SQLEXPRESS -E -Q "update Database.dbo.TABLEname	SET [%1]= replace([%1],' ','')"
        goto:eof
 
@@ -95,17 +102,22 @@ Update SET Variable From Counter Loop and In List Loop (Sends Value TO Subroutin
 
 ## IF
 
+Used to test errorlevels, file exists and comparisons 
+
     IF [NOT] string1==string2 (  
       CMD1....   
     ) ELSE (  
       CMD2....  
     )  
 
-    IF DEFINED variable cmd
+    :: Test SET variable
+    IF DEFINED variable cmd  
+    :: Test string comparison
     IF string1 comp string2 cmd
-    comp values EQU NEQ LSS LEQ GTR GEQ
+    :: comparison values EQU NEQ LSS LEQ GTR GEQ
 
-    /I case insensitive
+    :: use flag /I for case insensitive
+    :: NB it is sensitive to line endings etc
        
     
 ### Multipart Commands  
@@ -123,29 +135,33 @@ NB no space after ^ and space on new line!
 
 ### Prompt  
 
-    Prompt $P$G creates std prompt _"drive:\path...>"_  **WHERE** $P=Path $G =>
+    :: creates std prompt _"drive:\path...>"_  **WHERE** $P=Path $G =>
+    Prompt $P$G 
 
 ### Redirect
 
-    _COMMAND_ 1> newfile.txt = STDOUT to newfile.txt  
-
-    _COMMAND_ 2> errfile.txt = STDERR to errfile.txt
+    ::STDOUT to newfile.txt  
+    _COMMAND_ 1> newfile.txt 
+    
+    ::STDERR to errfile.txt     
+    _COMMAND_ 2> errfile.txt
 
 ### VARIABLES SET
 
     SET X=SOMETHING
-    REM Substitue as follows
+    USE X as follows
     ECHO %X%
 
 ### Substring
 
-    REM Echos THING
+    :: To get THING FROM SOMETHING
     SET X=SOMETHING
     ECHO %X:~4,5%
 
 ## Pipes  
 
-Below will return all lines in directory listing containing "txt"
+Pipes redirect the output of one command into anther.  
+The below will return all lines in directory listing containing "txt"  
 
     DIR | FINDSTR /C:"txt"  
 
@@ -153,7 +169,7 @@ Below will return all lines of tasks containing "iexplore"
 
     TASKLIST | find "iexplore"  
 
-View a list of exe file in notepad
+View a list of exe file(s) in the notepad app
 
     dir /b | find ".exe" > findlist.txt | notepad findlist.txt
 
@@ -161,11 +177,11 @@ View a list of exe file in notepad
 
 Kill a PID  with /T terminate child processes and /F Force
 
-    Taskkill /PID 1234 /T /F
+    taskkill /PID 1234 /T /F
 
 Kill all where FI (filter) equals 'iexplore.exe*'  
 
-taskkill /F /FI "Imagename eq iexplore.exe*"  
+    taskkill /F /FI "Imagename eq iexplore.exe*"  
 
 Kill every instance of notepad NB backquotes allow command to be looped, "delims == " i.e. space chops on whitespace.
 
@@ -187,7 +203,7 @@ Copies to clipboard
 
     clip < file.txt  
 
-Or  
+Or say
 
     dir | clip    
 
@@ -215,9 +231,11 @@ Or
     ctrl+left  skip to previous word in command
 
 ## FINDSTR
-
-   FINDSTR    "my search" a_file.txt  ::finds rows with "my" OR "search" in them
-   FINDSTR /C:"my search" a_file.txt  ::finds rows with "my search" in them
+   ::finds rows with "my" OR "search" in them  
+   FINDSTR    "my search" a_file.txt  
+   
+   ::finds rows with "my search" in them
+   FINDSTR /C:"my search" a_file.txt  
 
     Main Switches
     /B match pattern at beginning of row
@@ -301,3 +319,42 @@ NB No \ after folder name
 
 ## HEAD
 powershell -command "& {get-content \"c:\Temp\somefile.txt\" -first 10}"
+
+## Change Directory
+
+use cd or chdir to change directory
+
+## HELP
+
+type HELP for main help
+use /? after a command for help on that command
+
+## Copy
+
+    :: use 
+    copy "path from" "path to"  
+
+    :: also see  
+    xcopy /?
+    robocopy /?
+    
+## Path
+
+    :: displays the search path when looking for a file to execute
+    path
+    
+## Set 
+
+Set or shoe environmental variable(s)
+
+    :: Show all environmental variables
+    SET
+    
+    :: Set an environmental variable
+    SET MYVAR=HELLO
+
+    :: Set an environmental variable with a prompt
+    SET /P MYVAR=Enter a Value for MYVAR 
+    
+    :: See a value (e.g. variable MYVAR) with 
+    ECHO %MYVAR%
