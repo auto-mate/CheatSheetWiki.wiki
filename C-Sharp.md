@@ -4,6 +4,7 @@
 [Automation](#automation)  
 [Basic DLL](#basic-dll)  
 [Cast Convert](#cast-convert)  
+[Chart](#chart)  
 [Code As A Library](#code-as-a-library)  
 [Constants in a Class](#constants-in-a-class)  
 [CurlIsh](#curlish)  
@@ -1520,3 +1521,99 @@ to await a specific website is ready
 
 
 
+## Chart  
+
+2 Series Bar Chart with all descriptions Added.  
+
+    using System;  
+    using System.Collections.Generic;  
+    using System.ComponentModel;  
+    using System.Data;  
+    using System.Drawing;  
+    using System.Linq;  
+    using System.Text;  
+    using System.Threading.Tasks;  
+    using System.Windows.Forms;  
+    using System.Windows.Forms.DataVisualization;  
+    using System.Windows.Forms.DataVisualization.Charting;  
+
+    namespace Tests  
+    {  
+        public partial class Form2 : Form  
+        {  
+            public Form2()  
+            {  
+                InitializeComponent();  
+           
+                chart1.Name = "C1";  
+                chart1.Titles.Add("T1");  
+                chart1.ChartAreas[0].AxisX.Title = "X";  
+                chart1.ChartAreas[0].AxisY.Title = "Y";  
+                chart1.Legends.Add("L1");  
+                chart1.Legends[0].Title="L1";  
+
+                chart1.Series[0].Name = "S1";  
+            
+
+                for (int i = 0; i < 6; i++) {  
+                    chart1.Series[0].Points.Add(i);  
+                }  
+
+                chart1.Series.Add("S2");  
+            
+
+                for (int i = 0; i < 6; i++)  
+                {  
+                    chart1.Series[1].Points.Add(6-i);  
+                }  
+
+            }  
+        }  
+    }  
+
+NB might need to edit the Dwsigner.cs page  
+
+        private void InitializeComponent()
+        {
+            System.Windows.Forms.DataVisualization.Charting.ChartArea chartArea1 = new System.Windows.Forms.DataVisualization.Charting.ChartArea();
+            System.Windows.Forms.DataVisualization.Charting.Series series1 = new System.Windows.Forms.DataVisualization.Charting.Series();
+            this.chart1 = new System.Windows.Forms.DataVisualization.Charting.Chart();
+            ((System.ComponentModel.ISupportInitialize)(this.chart1)).BeginInit();
+            this.SuspendLayout();
+            // 
+            // chart1
+            // 
+            this.chart1.AccessibleRole = System.Windows.Forms.AccessibleRole.OutlineButton;
+            chartArea1.Name = "ChartArea1";
+            this.chart1.ChartAreas.Add(chartArea1);
+            this.chart1.Location = new System.Drawing.Point(83, 70);
+            this.chart1.Name = "chart1";
+            series1.ChartArea = "ChartArea1";
+            series1.IsVisibleInLegend = true;  // Became hidden had to unhide manually  
+            series1.IsXValueIndexed = true;
+            //series1.Legend = "Legend1"; // Manually Removed added after editing visual chart but not auto removed  
+            //series1.LegendText = "LT1"; // Manually Removed added after editing visual chart but not auto removed  
+            series1.Name = "Series1";
+            this.chart1.Series.Add(series1);
+            this.chart1.Size = new System.Drawing.Size(604, 319);
+            this.chart1.TabIndex = 0;
+            this.chart1.Text = "TC 1";
+            // 
+            // Form2
+            // 
+            this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
+            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+            this.ClientSize = new System.Drawing.Size(800, 450);
+            this.Controls.Add(this.chart1);
+            this.Name = "Form2";
+            this.Text = "Form2";
+            ((System.ComponentModel.ISupportInitialize)(this.chart1)).EndInit();
+            this.ResumeLayout(false);
+
+            }
+
+            #endregion
+
+            private System.Windows.Forms.DataVisualization.Charting.Chart chart1;
+    }
+    }
