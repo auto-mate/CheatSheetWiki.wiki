@@ -7,6 +7,7 @@
 * [Args](args)  
 * [Bypass Policy](#bypass-policy)
 * [Cast Convert](#cast-convert)  
+* [Certificate Signing](#certificate-signing)  
 * [Close all ie browsers and open new ie as object](#close-all-ie-browsers)
 * [Clipboard](#clipboard)  
 * [Com Items List](#com-items-list)  
@@ -2063,3 +2064,22 @@ Example to write hello in an open Notepad with Title "Untitled - Notepad"
     <input[^>]*id\s*=\s*""300""[^>]*>              # full input for id 300  
     (?<=id\s*=\s*""300""[^<^>]*value="")[^""]*     # value for ele with id 300  
     <option[^>]*>.*?</option\s*>                   # match all option strings  
+
+
+
+## Certificate Signing  
+
+Create a certificate for code signing and import then run 
+
+    cls  
+    $TSS = "http://timestamp.digicert.com"  
+    $cert = (Get-ChildItem Cert:\CurrentUser\My)[<***ARRAY REF NO OF CERT TO USE***>]  
+
+    $allPS1 = Get-ChildItem -Path <***ROOT OF ALL PS1 FILES TO SIGN***> -Recurse *.ps1 
+
+    for ( $i=0;$i -lt $allPS1.Length;$i++ ) {  
+
+        Set-AuthenticodeSignature -Certificate $cert -TimestampServer $TSS -FilePath $allPS1[$i].FullName  
+
+    } 
+
