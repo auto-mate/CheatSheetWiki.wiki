@@ -4,6 +4,7 @@
 * [Special](#special_commands)  
 * [Lookahead Behind](#lookahead_behind)  
 * [Logical](#logical)  
+* [Greedy](#greedy)  
 
 For more info and testing see [regex101.com](https://regex101.com/)  
 
@@ -84,3 +85,7 @@ For more info and testing see [regex101.com](https://regex101.com/)
 
 `a|b matches a or b`  
 `(foo)|(fu{2}) matches foo and fuu in foobar fuubar`  
+
+## Greedy
+
+This can match too many characters make "lazy" not "greedy" in .net by changing .* to .*?
