@@ -26,6 +26,7 @@
 [Split Files](#split-files)  
 [TinyMCE](#tinymce)    
 [Win 10 icons](#win-10-icons)  
+[Add self signed cert to Chrome etc](#add-self-signed-cert-to-chrome)
 
 ## My Style Guide
 
@@ -240,3 +241,8 @@ To split into XXXX with a 5 number suffix eg XXXX00001 etc in 1MB chunks (also u
 ## Icons Making
 
 In Visual Studio add Icon File Remove all and Add 16/32/48/256 24bit sizes. Edit as required and copy to new name else it will use cache. When Happy save with name you want. Try "ie4uinit.exe -show" to clear cache.
+
+## Add self signed cert to chrome
+
+Look in connection details on chrome location bar to find and export cert
+Open cert and import to "Trusted Root Certification Authorities"
